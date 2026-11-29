@@ -3,7 +3,7 @@ import { QuartzComponent, QuartzComponentProps } from "./types"
 import HeaderConstructor from "./Header"
 import BodyConstructor from "./Body"
 import { JSResourceToScriptElement, StaticResources } from "../util/resources"
-import { FullSlug, RelativeURL, joinSegments, normalizeHastElement } from "../util/path"
+import { FullSlug, RelativeURL, joinSegments, normalizeHastElement, pathToRoot } from "../util/path"
 import { clone } from "../util/clone"
 import { visit } from "unist-util-visit"
 import { Root, Element, ElementContent } from "hast"
@@ -263,6 +263,16 @@ export function renderPage(
     <html lang={lang} dir={direction}>
       <Head {...componentData} />
       <body data-slug={slug}>
+        <div class="ec-identidad">
+          <a class="ec-marca" href="https://elverchaparrolab.wordpress.com/">
+            <img src={`${pathToRoot(slug)}/static/identidad/logo.svg`} alt="" />
+            Elver Chaparro Cardozo
+          </a>
+          <nav aria-label="Ecosistema de Elver Chaparro">
+            <a href="https://elverchaparrolab.wordpress.com/#laboratorios">Laboratorios</a>
+            <a href="https://elverchaparrolab.wordpress.com/">Sitio principal</a>
+          </nav>
+        </div>
         <div id="quartz-root" class="page">
           <Body {...componentData}>
             {LeftComponent}
@@ -292,6 +302,7 @@ export function renderPage(
           </Body>
         </div>
       </body>
+      <script src={`${pathToRoot(slug)}/static/identidad/barra.js`} defer></script>
       {pageResources.js
         .filter((resource) => resource.loadTime === "afterDOMReady")
         .map((res) => JSResourceToScriptElement(res, true))}
