@@ -22,7 +22,7 @@
   --line: rgba(40, 44, 60, 0.14);
   --band: #15161c;
   --band-fg: #e7e8ef;
-  --accent: #2f6fd6;
+  --accent: #1f5fa6;
   --accent-soft: #6fa8ff;
   --c-core: #111111;
   --c-cual: #1f9a78;
@@ -104,7 +104,7 @@ header {
   background: var(--surface-2); border: 1px solid var(--line); color: var(--fg); border-radius: 8px;
   padding: 7px 11px; font: 500 0.78rem var(--font-body); cursor: pointer;
 }
-.btn[aria-pressed="true"] { border-color: var(--c-ia); color: var(--c-ia); }
+.btn[aria-pressed="true"] { border-color: var(--c-ia); color: var(--accent); }
 main { position: relative; flex: 1; min-height: 0; }
 svg { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
 svg:active { cursor: grabbing; }
@@ -165,7 +165,9 @@ svg:active { cursor: grabbing; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 
-</head>
+<link id="ec-identidad-css" data-tema="auto" rel="stylesheet" href="identidad/identidad.css">
+<script>if(new URLSearchParams(location.search).get('integrado')==='1'){document.documentElement.classList.add('ec-embed');document.documentElement.dataset.theme='dark'}</script>
+<style>.ec-embed{--bg:#111112;--surface:#202022;--surface-2:#29292c;--fg:#f2f0ea;--edge:rgba(242,240,234,.24);--edge-hi:#f2f0ea;--font-display:Figtree,Arial,sans-serif;--font-body:Inter,Arial,sans-serif}.ec-embed .sitebar,.ec-embed .brand{display:none}.ec-embed header{border:0;padding:10px 0 18px}.ec-embed .panel{background:#202022}.ec-embed .node text{fill:#f2f0ea}.ec-embed body{background:#111112}</style></head>
 <body>
 <div class="sitebar" role="navigation" aria-label="Sitio principal">
   <a class="logo" href="https://elverchaparrolab.wordpress.com/" target="_top"><span class="mark" aria-hidden="true">EC</span>Elver Chaparro LAB</a>
