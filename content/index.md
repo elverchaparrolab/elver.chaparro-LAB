@@ -6,7 +6,7 @@ title: El jardín digital de Elver Chaparro
 
 Bienvenido a mi jardín digital. Aquí publico notas en proceso sobre investigación cualitativa, estudios visuales y creación. No son artículos terminados: son ideas que crecen, se conectan entre sí y cambian con el tiempo.
 
-Soy Elver Chaparro, investigador y docente. Mi sitio principal está en [elverchaparroLAB.wordpress.com](https://elverchaparrolab.wordpress.com/).
+Soy Elver Chaparro, investigador y docente. Mi sitio principal está en [elverchaparroLAB.wordpress.com](https://elverchaparro.com/).
 
 > [!note] Un jardín en proceso
 > Este espacio reúne notas que se revisan, crecen y se conectan. Puedes empezar por [[ahora|lo que estoy trabajando ahora]] o por [[acerca|cómo leer este jardín]].

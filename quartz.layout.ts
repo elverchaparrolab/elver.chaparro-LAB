@@ -9,7 +9,7 @@ export const sharedPageComponents: SharedLayout = {
   afterBody: [],
   footer: Component.Footer({
     links: {
-      "Sitio web": "https://elverchaparrolab.wordpress.com/",
+      "Sitio web": "https://elverchaparro.com/",
       GitHub: "https://github.com/elverchaparrolab",
       "Google Scholar": "https://scholar.google.com/citations?hl=es&user=ZXOKubwAAAAJ",
       LinkedIn: "https://www.linkedin.com/in/elver-chaparro-26544a100/",

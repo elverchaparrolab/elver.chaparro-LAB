@@ -264,13 +264,13 @@ export function renderPage(
       <Head {...componentData} />
       <body data-slug={slug}>
         <div class="ec-identidad">
-          <a class="ec-marca" href="https://elverchaparrolab.wordpress.com/">
+          <a class="ec-marca" href="https://elverchaparro.com/">
             <img src={`${pathToRoot(slug)}/static/identidad/logo.svg`} alt="" />
             Elver Chaparro Cardozo
           </a>
           <nav aria-label="Ecosistema de Elver Chaparro">
-            <a href="https://elverchaparrolab.wordpress.com/#laboratorios">Laboratorios</a>
-            <a href="https://elverchaparrolab.wordpress.com/">Sitio principal</a>
+            <a href="https://elverchaparro.com/#laboratorios">Laboratorios</a>
+            <a href="https://elverchaparro.com/">Sitio principal</a>
           </nav>
         </div>
         <div id="quartz-root" class="page">

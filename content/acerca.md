@@ -18,7 +18,7 @@ Las notas son provisionales: pueden cambiar de forma y adquirir nuevas conexione
 
 Soy licenciado en Artes Plásticas, magíster en Educación por la UPTC y candidato a doctor en Educación y Sociedad por la Universidad de La Salle. Soy docente en la Universidad Nacional Abierta y a Distancia (UNAD).
 
-[Perfil y contacto en mi sitio principal](https://elverchaparrolab.wordpress.com/acerca-de/).
+[Perfil y contacto en mi sitio principal](https://elverchaparro.com/acerca-de/).
 
 ## Derechos y licencia
 

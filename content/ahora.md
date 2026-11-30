@@ -28,4 +28,4 @@ El [[commonplace/index|Commonplace Book]] reúne mis notas de lectura y material
 
 - [Laboratorio de modelos de análisis cualitativo](https://elverchaparrolab.github.io/qualitative-analysis/).
 - [Laboratorio de análisis fenomenológico](https://elverchaparrolab.github.io/MOOC-analisis-fenomenologico/).
-- [Contenidos y herramientas en mi sitio principal](https://elverchaparrolab.wordpress.com/contenido/).
+- [Contenidos y herramientas en mi sitio principal](https://elverchaparro.com/contenido/).
