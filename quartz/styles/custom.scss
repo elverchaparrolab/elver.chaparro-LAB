@@ -17,9 +17,22 @@ article img { max-width: 100%; height: auto; border-radius: 8px; }
 footer { font-size: 1rem; }
 footer p { line-height: 1.55; }
 @media (max-width: 800px) {
-  .garden-identity { text-align: left; }
-  .garden-portrait { width: 84px; height: 84px; }
-  .garden-navigation { justify-content: flex-start; }
+  .garden-identity {
+    text-align: left;
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 2px 12px;
+    align-items: center;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--lightgray);
+  }
+  .garden-back { display: none; }
+  .garden-portrait-link { grid-row: 1 / 3; }
+  .garden-portrait { width: 44px; height: 44px; margin: 0; }
+  .garden-identity .page-title { font-size: 1.05rem; line-height: 1.2; }
+  .garden-subtitle { display: none; }
+  .garden-navigation { justify-content: flex-start; font-size: 0.85rem; gap: 0.2rem 0.7rem; }
   h1.article-title { font-size: 2.2rem; }
 }
 
@@ -79,7 +92,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .ec-identidad img{width:32px;height:32px;object-fit:contain;margin:0;border-radius:0}
 .ec-identidad nav{display:flex;gap:18px;flex-wrap:wrap}.ec-identidad a:hover{text-decoration:underline}
 .ec-identidad a:focus-visible{outline-color:#bfd4ed}
-@media(max-width:600px){.ec-identidad{padding:12px 18px;flex-wrap:wrap}.ec-identidad nav{font-size:.8125rem;gap:16px}h1{overflow-wrap:break-word}}
+@media(max-width:600px){.ec-identidad{padding:8px 14px;gap:6px 12px;flex-wrap:wrap}.ec-identidad .ec-marca{font-size:.9rem}.ec-identidad img{width:24px;height:24px}.ec-identidad nav{font-size:.78rem;gap:10px;overflow-x:auto;flex-wrap:nowrap;max-width:100%}.ec-identidad .ec-contador{display:none}h1{overflow-wrap:break-word}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{transition:none!important}}
 
 /* Tarjetas de laboratorios: paleta solicitada para la portada. */
