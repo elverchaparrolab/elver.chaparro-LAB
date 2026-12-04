@@ -4,10 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Mapa interactivo de las seis fases de una investigación y de cómo la IA acompaña cada una: qué produce cada fase, qué hace cada herramienta, qué decide el investigador y qué dejar registrado.">
-<title>La IA en cada fase</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<title>IA en las fases de la investigación</title>
 <style>
 /* Mapa vivo del proyecto: anillo de seis fases, satélites de IA, retornos y panel de detalle. Mismo lenguaje que el sitio: franja oscura, Inter, colores de las líneas. */
 :root {
@@ -94,12 +91,51 @@ h1 { font-size: clamp(30px, 4.4vw, 48px); font-weight: 700; letter-spacing: -.02
 .ias li>span:first-child {display:flex;flex-wrap:wrap;gap:5px;min-width:0;}
 .chip {white-space:normal;}
 </style>
+<style>
+/* Identidad de elverchaparro.com (2026-12-04): papel hueso, tinta, Alegreya; el mapa sobre grafito, no negro puro. */
+@font-face{font-family:"Alegreya";src:url("identidad/alegreya.woff2") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Alegreya";src:url("identidad/alegreya-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url("identidad/alegreya-sans-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url("identidad/alegreya-sans-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url("identidad/alegreya-sans-700.woff2") format("woff2");font-weight:600 800;font-display:swap}
+:root{--bg:#F4F2ED;--fg:#1E1F22;--muted:#5E5C57;--line:#D8D4CC;--card:#FBFAF7;--accent:#1F4A7A}
+html,body{background:#F4F2ED;color:#2C2D30;font-family:"Alegreya Sans",Arial,sans-serif}
+.wrap{padding-top:0}
+.topnav{margin:0 -16px 34px;padding:18px 16px;border-bottom:2px solid #1F4A7A;font-size:16px;gap:12px 28px}
+.topnav a{color:#1E1F22}
+.eyebrow{font-family:"Alegreya",Georgia,serif;font-style:italic;text-transform:none;letter-spacing:0;font-weight:400;font-size:17px;color:#5E5C57}
+h1{font-family:"Alegreya",Georgia,serif;font-weight:500;letter-spacing:0;color:#1E1F22}
+.lead{color:#2C2D30;font-size:18px}
+.legend{color:#55585E;font-size:16px}.legend strong{color:#1E1F22}
+.stage{--bg:#26272B;--fg:#EEECE6;--muted:#ABA9A2;--line:rgba(238,236,230,.16);--card:rgba(255,255,255,.04);background:#26272B;color:#EEECE6;padding:30px 26px;border-radius:4px}
+.stage .retorno{stroke:rgba(238,236,230,.24)}
+.stage .sat{fill:rgba(238,236,230,.2)}
+.stage .capa{background:#313236;color:#8E8C86}
+.stage .panel p,.stage .panel li{color:#DDDAD3}
+.stage .vuelve{color:#CFCCC5}
+.panel h2{font-family:"Alegreya",Georgia,serif;font-weight:500}
+.panel .n{font-family:"Alegreya Sans",Arial,sans-serif;font-weight:500}
+.lbl,.centro .t{text-transform:none;letter-spacing:0;font-size:13px;font-style:italic;font-family:"Alegreya",Georgia,serif;font-weight:400}
+.chip{font-weight:500}
+.pista{color:#ABA9A2}
+.support{border-color:#D8D4CC;background:#FBFAF7}
+.support h2,.support h3{font-family:"Alegreya",Georgia,serif;font-weight:500;color:#1E1F22;font-size:22px;margin-bottom:6px}
+.support p,.support a{color:#2C2D30}
+.pie{color:#5E5C57}.pie a{color:#1E1F22}
+a:focus-visible,.fase:focus-visible{outline:2px solid #B23A2E;outline-offset:3px}
+.stage .support{background:rgba(255,255,255,.05);border-color:rgba(238,236,230,.16)}
+.stage .support :is(h2,h3,p,a){color:#EEECE6}
+.stage .support p{color:#DDDAD3}
+body{font-variant-numeric:lining-nums}
+@media(max-width:860px){.stage{padding:22px 10px}}
+@media(max-width:520px){.centro{width:44%}.capas{gap:2px;margin-top:4px}.capa{font-size:8.5px;line-height:1.2;padding:2px 4px}.centro .t{font-size:11px}}
+</style>
 </head>
 <body>
 <div class="wrap">
   <nav class="topnav" aria-label="Volver al laboratorio"><a href="https://elverchaparro.com/ia-en-la-investigacion/" target="_top">Volver a IA en la investigación</a><a href="https://elverchaparro.com/" target="_top">Inicio de Elver Chaparro LAB</a></nav>
-  <div class="eyebrow">Mapa del proyecto</div>
-  <h1>La IA en cada fase de la investigación</h1>
+  <div class="eyebrow">Formación en investigación · Mapa del proyecto</div>
+  <h1>IA en las fases de la investigación</h1>
   <p class="lead">El proyecto es un organismo que crece: cada fase lo alimenta con un producto que la siguiente retoma, y a veces obliga a volver atrás. Pase el cursor (o toque) una fase para ver qué produce, qué herramientas pueden acompañarla, qué decide usted y qué dejar registrado.</p>
 
   <p class="legend"><strong>Cómo leer el mapa:</strong> los satélites representan una selección de herramientas con funciones de IA, no métodos de investigación. Los métodos y sus laboratorios aparecen en los recursos metodológicos. <strong>Obsidian acompaña las seis fases</strong> como espacio de notas y conexiones; su uso básico no es IA ni requiere activarla.</p>
@@ -109,7 +145,7 @@ h1 { font-size: clamp(30px, 4.4vw, 48px); font-weight: 700; letter-spacing: -.02
         <svg viewBox="0 0 560 560" role="group" aria-label="Seis fases de la investigación">
           <defs>
             <linearGradient id="flujo" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#4fc3a1"/><stop offset=".5" stop-color="#6fa8ff"/><stop offset="1" stop-color="#ec7a9a"/>
+              <stop offset="0" stop-color="#2fa8e0"/><stop offset=".5" stop-color="#c9d930"/><stop offset="1" stop-color="#f4b400"/>
             </linearGradient>
           </defs>
           <circle class="ring" cx="280" cy="280" r="182"/>
@@ -140,7 +176,7 @@ const U = {"ChatGPT": "https://chatgpt.com/", "Claude": "https://claude.ai/", "C
 const F = [
   {
     "t": "Formular la pregunta",
-    "c": "#4fc3a1",
+    "c": "#2fa8e0",
     "capa": "Pregunta y objetivos",
     "prod": "Pregunta situada, alcance y objetivos.",
     "retoma": "Punto de partida: su inquietud.",
@@ -179,7 +215,7 @@ const F = [
   },
   {
     "t": "Revisar la literatura",
-    "c": "#6fa8ff",
+    "c": "#6fd5c0",
     "capa": "Tabla de evidencia y vacío",
     "prod": "Tabla de evidencia, criterios de selección y vacío argumentado.",
     "retoma": "Retoma la pregunta.",
@@ -241,7 +277,7 @@ const F = [
   },
   {
     "t": "Diseñar la metodología",
-    "c": "#a78bfa",
+    "c": "#b7a8f0",
     "capa": "Diseño e instrumentos",
     "prod": "Enfoque, método, muestreo, técnicas e instrumentos justificados.",
     "retoma": "Retoma la pregunta y la literatura.",
@@ -273,7 +309,7 @@ const F = [
   },
   {
     "t": "Recoger los datos",
-    "c": "#f0b44c",
+    "c": "#c9d930",
     "capa": "Corpus con consentimientos",
     "prod": "Corpus documentado, transcripciones revisadas y consentimientos.",
     "retoma": "Retoma los instrumentos.",
@@ -318,7 +354,7 @@ const F = [
   },
   {
     "t": "Analizar los datos",
-    "c": "#ec7a9a",
+    "c": "#f4b400",
     "capa": "Interpretaciones y evidencia",
     "prod": "Interpretaciones y hallazgos con evidencia, según el método elegido.",
     "retoma": "Retoma el corpus revisado.",
@@ -375,7 +411,7 @@ const F = [
   },
   {
     "t": "Escribir y revisar",
-    "c": "#9a9db2",
+    "c": "#ff9e8c",
     "capa": "Informe y declaración de IA",
     "prod": "Argumento, informe y declaración del uso de IA.",
     "retoma": "Retoma las interpretaciones y su evidencia.",
