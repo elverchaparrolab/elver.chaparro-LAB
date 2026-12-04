@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="ec-rediseno">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -111,7 +111,7 @@ footer { padding-block: 28px; color: var(--muted); font-size: 0.85rem; }
 footer .wrap { display: flex; gap: 10px 24px; flex-wrap: wrap; justify-content: space-between; }
 @media (prefers-reduced-motion: reduce) { .mod { transition: none; } .mod:hover { transform: none; } }
 </style>
-<link id="ec-identidad-css" data-tema="auto" rel="stylesheet" href="identidad/identidad.css"></head>
+<link id="ec-identidad-css" data-tema="auto" rel="stylesheet" href="identidad/identidad.css"><link rel="stylesheet" href="identidad/rediseno.css?v=20261204"></head>
 <body><div class="ec-identidad"><a class="ec-marca" href="https://elverchaparro.com/"><img src="identidad/logo.svg" alt="">Elver Chaparro Cardozo</a><nav aria-label="Ecosistema de Elver Chaparro"><a href="https://elverchaparro.com/#laboratorios">Laboratorios</a><a href="https://elverchaparro.com/">Sitio principal</a></nav></div>
 <div class="sitebar ec-navegacion" role="navigation" aria-label="Sitio principal">
   <div class="wrap">
@@ -131,7 +131,7 @@ footer .wrap { display: flex; gap: 10px 24px; flex-wrap: wrap; justify-content: 
 <header class="hero ec-portada">
   <div class="wrap">
     <p class="eyebrow">Aplicación · Versión 2.2</p>
-    <h1>Análisis Crítico del Discurso v2.2</h1>
+    <h1>Análisis crítico del discurso</h1>
     <p class="autoria">Aplicación desarrollada por <strong>Elver Chaparro Cardozo</strong> · Aplicación © 2026 · Textos de esta página CC BY-NC-SA 4.0</p>
     <p class="lead">Analiza discursos, entrevistas e imágenes en dos niveles. En el microestructural: quién habla y en nombre de quién, con qué metáforas y qué acontecimientos relata. En el macroestructural: de qué trata globalmente el discurso y con qué estrategias nombra, califica y argumenta. Indicadores reproducibles y una IA que propone, mientras tú decides.</p>
     <div class="cta">
@@ -223,16 +223,16 @@ const MODULOS = [
   { id: "ctx", n: "02", nv: "Corpus", t: "Modelos de contexto", c: "--c-ctx", autores: "van Dijk (enfoque sociocognitivo)",
     texto: "Una ficha por documento registra el modelo de contexto: género, medio, fecha, lugar, hablante y su rol, audiencia, propósito y conocimiento que se supone compartido.",
     puntos: ["Se integra en la síntesis del modelo mental y en el informe Word", "Base para las dimensiones interpretativa y explicativa"],
-    ejemplo: '«Devolver <mark>la</mark> seguridad a las familias» presupone que <mark>hubo seguridad</mark> y que <mark>alguien la quitó</mark>.',
+    ejemplo: '“Devolver <mark>la</mark> seguridad a las familias” presupone que <mark>hubo seguridad</mark> y que <mark>alguien la quitó</mark>.',
     nota: "Presuposición: lo que el lector debe creer para aceptar el enunciado.", tab: "Pestaña 1 · Ficha de contexto" },
   { id: "ind", n: "03", nv: "Micro", t: "Indicadores lingüísticos", c: "--c-text", autores: "Fairclough · Halliday (transitividad)",
     texto: "Mide de forma reproducible la modalidad (obligación, certeza), las pasivas que ocultan o muestran al agente, las nominalizaciones, el léxico de conflicto y de legitimación, y las voces citadas.",
     puntos: ["Sin IA: el mismo texto da siempre el mismo resultado", "Comparación entre documentos por cada 1000 palabras"],
     ejemplo: 'La reforma <mark>fue aprobada</mark> ayer. <mark>Se tomarán</mark> medidas para la <mark>recuperación</mark> del orden.',
-    nota: "Pasiva sin agente · impersonal con «se» · nominalización: tres formas de borrar quién actúa.", tab: "Pestaña 2 · Nivel microestructural" },
+    nota: "Pasiva sin agente · impersonal con “se” · nominalización: tres formas de borrar quién actúa.", tab: "Pestaña 2 · Nivel microestructural" },
   { id: "dx", n: "04", nv: "Micro", t: "Deixis y enunciación", c: "--c-text", autores: "Benveniste · Kerbrat-Orecchioni",
     texto: "Muestra cómo el hablante se inscribe en el discurso: a quién incluye en el nosotros, desde qué lugar y tiempo habla, con qué distancia trata a los demás y dónde borra su responsabilidad.",
-    puntos: ["Persona (también el nosotros del verbo), espacio, tiempo y tratamiento", "Subjetivemas y borrado del enunciador («hay que», «es sabido»)"],
+    puntos: ["Persona (también el nosotros del verbo), espacio, tiempo y tratamiento", "Subjetivemas y borrado del enunciador (“hay que”, “es sabido”)"],
     ejemplo: '<mark>Aquí</mark>, en <mark>este país</mark>, <mark>hoy</mark> <mark>decimos</mark> basta; <mark>ustedes</mark> <mark>allá</mark> no entienden.',
     nota: "La frontera entre el lugar propio y el ajeno se construye con deícticos.", tab: "Pestaña 2 · Nivel microestructural" },
   { id: "ret", n: "05", nv: "Micro", t: "Estructuras retóricas y metáforas", c: "--c-text", autores: "Lakoff y Johnson · Pragglejaz (MIP)",
@@ -248,7 +248,7 @@ const MODULOS = [
   { id: "mac", n: "07", nv: "Macro", t: "Macroproposiciones y topología", c: "--c-cre", autores: "van Dijk (macroestructuras y macrorreglas)",
     texto: "Agrupa los términos en temas globales y sugiere qué macrorregla aplicar en cada segmento: supresión, generalización o construcción. La topología muestra dónde aparece cada tema, con cuáles coocurre y cómo progresa.",
     puntos: ["La macroproposición la escribe el investigador en la tabla, con su evidencia", "Detecta temas que aparecen solo al final: conclusiones o giros"],
-    ejemplo: '<b>M1</b> «La memoria se transmite en la obra» ← S2, S3, S5 · <b>T1</b> ■■·■· · <b>T2</b> ····■',
+    ejemplo: '<b>M1</b> “La memoria se transmite en la obra” ← S2, S3, S5 · <b>T1</b> ■■·■· · <b>T2</b> ····■',
     nota: "El mapa de temas por segmento hace visible la progresión del discurso.", tab: "Pestaña 3 · Nivel macroestructural" },
   { id: "est", n: "08", nv: "Macro", t: "Estrategias discursivas", c: "--c-cre", autores: "Wodak · Reisigl y Wodak",
     texto: "Responde las cinco preguntas del enfoque histórico-discursivo: cómo se nombra a personas y grupos, qué atributos se les adjudican, con qué argumentos se justifica la inclusión o la exclusión, desde qué perspectiva se habla y si se intensifica o se mitiga.",
@@ -261,14 +261,14 @@ const MODULOS = [
     ejemplo: '<mark>No tenemos nada contra los migrantes, pero</mark> cada migrante le sale caro al contribuyente.',
     nota: "Negación aparente: presentación negativa del otro protegida por un descargo.", tab: "Pestaña 3 · Nivel macroestructural" },
   { id: "top", n: "10", nv: "Macro", t: "Topoi y argumentación", c: "--c-cre", autores: "Reisigl y Wodak",
-    texto: "Un topos es la regla que conecta un argumento con su conclusión. La herramienta busca primero la estructura argumentativa y solo ahí propone el topos, con su regla «si…, entonces…».",
+    texto: "Un topos es la regla que conecta un argumento con su conclusión. La herramienta busca primero la estructura argumentativa y solo ahí propone el topos, con su regla “si…, entonces…”.",
     puntos: ["Catálogo de 15 topoi: peligro, carga, utilidad, justicia, historia…", "Las palabras sueltas se muestran como pistas, no como topoi"],
     ejemplo: '<mark>Si no</mark> cerramos la frontera ahora, mañana será <mark>demasiado tarde</mark> para nuestros hijos.',
     nota: "Topos del peligro: si algo representa un peligro, hay que actuar contra ello.", tab: "Pestaña 3 · Nivel macroestructural" },
   { id: "ia", n: "11", nv: "Codificación", t: "Codificación con IA", c: "--c-ia", autores: "IA con criterio",
     texto: "Modelos abiertos proponen códigos con cita literal verificada y categoría validada contra el libro de códigos. Tú aceptas, modificas o rechazas; la app calcula el acuerdo IA–investigador.",
     puntos: ["Ocho tareas: general, cuadrado, topoi, presuposiciones, metáforas, esquemas y modelos mentales, macroproposiciones y estrategias de Wodak", "Trazabilidad: modelo, temperatura, fecha y prompt en el informe"],
-    ejemplo: 'Cita: «<mark>esa gente no representa al pueblo</mark>» → <b>Presentación negativa del otro</b> · cita verificada · pendiente de validar',
+    ejemplo: 'Cita: “<mark>esa gente no representa al pueblo</mark>” → <b>Presentación negativa del otro</b> · cita verificada · pendiente de validar',
     nota: "La IA es un segundo codificador, no el analista.", tab: "Pestaña 4 · Codificación con IA" },
   { id: "vis", n: "12", nv: "Imagen", t: "Imágenes (multimodal)", c: "--c-vis", autores: "Kress y van Leeuwen · Machin y Mayr",
     texto: "Analiza fotos, carteles y portadas en nueve dimensiones: representación, actores sociales, mirada, plano, ángulo, modalidad, composición, relación imagen–texto y connotación.",
@@ -325,5 +325,5 @@ document.getElementById("btn-full").addEventListener("click", () => {
   });
 });
 </script>
-<script src="identidad/barra.js" defer></script></body>
+<script src="identidad/barra.js?v=20261204" defer></script></body>
 </html>
