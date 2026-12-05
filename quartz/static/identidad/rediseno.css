@@ -51,21 +51,35 @@ html.ec-rediseno .recorrido .n{background:#ECE9E2!important;color:#1E1F22!import
 html.ec-rediseno a.saltar{background:#1E1F22;color:#FBFAF7}
 html.ec-rediseno:not([data-theme=dark]):not([saved-theme=dark]) .toc .n{color:#1E1F22!important}
 
-/* Barra común: clara, con la marca del sitio y el nombre del laboratorio sobre su color */
-html.ec-rediseno .ec-identidad{background:#F4F2ED!important;color:#1E1F22!important;border-bottom:1px solid #D8D4CC!important;font-family:"Alegreya Sans",Arial,sans-serif!important}
-html.ec-rediseno .ec-identidad a,html.ec-rediseno .ec-identidad .ec-marca{color:#1E1F22!important}
-html.ec-rediseno .ec-identidad .ec-marca{font-family:"Alegreya",Georgia,serif!important;font-size:1.15rem!important;font-weight:500!important}
-html.ec-rediseno .ec-identidad .ec-marca img{filter:invert(1)!important}
-html.ec-rediseno .ec-identidad nav{font-size:.95rem}
+/* Barra común: clara, con hilo conductor verde #2E6B47, marca Investigium Lab sin recuadro y color propio del laboratorio */
+html.ec-rediseno .ec-identidad{background:#F4F2ED!important;color:#1E1F22!important;border-top:4px solid #2E6B47!important;border-bottom:1px solid #D8D4CC!important;font-family:"Alegreya Sans",Arial,sans-serif!important}
+html.ec-rediseno .ec-identidad a,html.ec-rediseno .ec-identidad .ec-marca{color:#1E1F22!important;min-height:44px;display:inline-flex;align-items:center}
+html.ec-rediseno .ec-identidad .ec-marca{font-family:"Alegreya",Georgia,serif!important;font-size:1.2rem!important;font-weight:600!important;gap:0!important;letter-spacing:-.01em}
+html.ec-rediseno .ec-identidad .ec-marca img,html.ec-rediseno .ec-identidad .ec-marca svg.ec-logo-vec{height:28px;width:auto;filter:none!important}
+html.ec-rediseno .ec-identidad nav{font-size:.95rem;align-items:center;gap:10px 14px}
+html.ec-rediseno .ec-identidad nav a{padding:0 8px;border-radius:6px}
+html.ec-rediseno .ec-identidad nav a[href*="metodologias"]{background:#2E6B47!important;color:#FBFAF7!important;padding:0 14px!important;border-radius:999px!important;font-weight:600!important;text-decoration:none!important}
+html.ec-rediseno .ec-identidad nav a[href*="metodologias"]:hover{background:#245538!important}
 html.ec-rediseno .ec-identidad nav a em{color:#B23A2E;font-style:italic}
 html.ec-rediseno .ec-identidad .ec-contador{display:none!important}
+html.ec-rediseno .ec-lab-banda{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 24px;background:var(--lab);color:#1E1F22;padding:12px max(20px,calc((100vw - 1280px)/2));border-bottom:1px solid rgba(30,31,34,.14)}
+html.ec-rediseno .ec-lab-banda .ec-lab-titulo{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0}
+html.ec-rediseno .ec-lab-banda .ec-lab-kicker{font-family:"Alegreya Sans",Arial,sans-serif;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(30,31,34,.72)}
+html.ec-rediseno .ec-lab-banda .ec-lab-nombre{font-family:"Alegreya",Georgia,serif;font-size:1.35rem;font-weight:600;line-height:1.2;color:#1E1F22}
+html.ec-rediseno .ec-lab-banda .ec-contador-top{display:inline-flex;align-items:center;gap:16px;background:#FBFAF7;color:#1E1F22;padding:6px 16px;border-radius:999px;border:1px solid rgba(30,31,34,.15)}
+html.ec-rediseno .ec-lab-banda .ec-c{display:inline-flex;align-items:baseline;gap:6px;font-size:.92rem;color:#5E5C57}
+html.ec-rediseno .ec-lab-banda .ec-c svg{width:17px;height:17px;color:#2E6B47;vertical-align:-2px;align-self:center}
+html.ec-rediseno .ec-lab-banda .ec-c b{font-family:"Alegreya",Georgia,serif;font-size:1.3rem;font-weight:700;color:#2E6B47;font-variant-numeric:tabular-nums;line-height:1}
+html.ec-rediseno .ec-lab-banda .ec-c small{font-size:.82rem;color:#5E5C57;font-weight:500}
+html.ec-rediseno .portada .contador{display:none!important}
 html.ec-rediseno .ec-identidad .ec-idioma{background:transparent!important;border:1px solid #D8D4CC!important}
 html.ec-rediseno .ec-identidad .ec-idioma svg{color:#5E5C57!important}
-html.ec-rediseno .ec-identidad .ec-idioma a{color:#1E1F22!important}
+html.ec-rediseno .ec-identidad .ec-idioma a{color:#1E1F22!important;min-height:36px;padding:0 10px;display:inline-flex;align-items:center}
 html.ec-rediseno .ec-identidad .ec-idioma a[aria-current]{background:#1E1F22!important;color:#FBFAF7!important}
-html.ec-rediseno .ec-lab-chip{display:inline-block;background:var(--lab);color:#1E1F22;padding:3px 12px;border-radius:999px;font-size:.88rem;line-height:1.5;white-space:nowrap}
+html.ec-rediseno .ec-lab-chip{display:inline-flex;align-items:center;background:var(--lab);color:#1E1F22;padding:4px 12px;border-radius:999px;font-size:.88rem;line-height:1.4;white-space:nowrap}
 html.ec-rediseno .ec-identidad{justify-content:flex-start!important}
 html.ec-rediseno .ec-identidad nav{margin-left:auto}
+html.ec-rediseno .brand svg,html.ec-rediseno .brand .brand-icon{display:none!important}
 @media(max-width:600px){html.ec-rediseno .ec-lab-chip{font-size:.8rem;padding:2px 10px}}
 
 /* Etiquetas: sin mayúsculas sostenidas ni monoespaciado */
@@ -136,8 +150,55 @@ html.ec-rediseno .contador.al-pie :is(.cnum,[id^=vis]){font-size:.9rem!important
 html.ec-rediseno .contador.al-pie :is(.clab){color:#5E5C57!important;font-size:.85rem!important;margin-right:8px}
 html.ec-rediseno:not([data-theme=dark]):not([saved-theme=dark]) :is(footer,.lab-footer) :is(strong,b){color:#1E1F22!important}
 
+/* Creative Commons en negro editorial uniforme (diseño unificado en todos los laboratorios) */
+html.ec-rediseno :is(footer,.lab-footer) :is(.cc:not(span),.lic,.license-notice){display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px;padding:16px 18px;border:1px solid #D8D4CC!important;border-radius:8px;background:#FBFAF7!important;color:#1E1F22!important}
+html.ec-rediseno :is(footer,.lab-footer) :is(.cc,.lic,.license-notice) p{margin:0;flex:1 1 320px;font-size:.9rem;line-height:1.5;color:#1E1F22!important;background:transparent!important}
+html.ec-rediseno :is(footer,.lab-footer) :is(.cc,.lic,.license-notice) a{color:#1E1F22!important}
+html.ec-rediseno :is(footer,.lab-footer) .cc-badge rect{fill:#1E1F22!important}
+html.ec-rediseno :is(footer,.lab-footer) .cc-badge circle{fill:#FBFAF7!important}
+html.ec-rediseno :is(footer,.lab-footer) .cc-badge text{fill:#FBFAF7!important}
+html.ec-rediseno :is(footer,.lab-footer) .cc-badge text:first-of-type{fill:#1E1F22!important}
+html.ec-rediseno :is(footer,.lab-footer) .lic>span.cc,html.ec-rediseno :is(footer,.lab-footer) .cc-pill{display:inline-block;background:#1E1F22!important;color:#FBFAF7!important;padding:8px 14px;border-radius:6px;font-weight:700;font-size:.82rem;letter-spacing:.03em;white-space:nowrap;text-decoration:none!important;flex:0 0 auto!important}
+
+/* Calendario unificado con el color del laboratorio */
+html.ec-rediseno .ec-cal-wrap{display:flex;justify-content:flex-end;margin:12px auto 0;max-width:1280px;padding:0 20px}
+html.ec-rediseno .ec-cal-auto{width:250px;background:#FBFAF7;border:1px solid #D8D4CC;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(30,31,34,.06);font-family:"Alegreya Sans",Arial,sans-serif;color:#1E1F22}
+html.ec-rediseno .ec-cal-auto .cal-hoy{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--lab)!important;color:#1E1F22!important}
+html.ec-rediseno .ec-cal-auto .cal-num{font-family:"Alegreya",Georgia,serif;font-size:2rem;font-weight:700;line-height:1}
+html.ec-rediseno .ec-cal-auto .cal-dsem{display:block;font-weight:700;font-size:.95rem;text-transform:capitalize}
+html.ec-rediseno .ec-cal-auto .cal-mes{display:block;font-size:.82rem;opacity:.88}
+html.ec-rediseno .ec-cal-auto .cal-cab{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;font-weight:700;font-size:.9rem}
+html.ec-rediseno .ec-cal-auto .cal-cab button{background:none;border:0;color:#1E1F22;cursor:pointer;min-width:32px;min-height:32px;font-size:1.1rem;border-radius:6px}
+html.ec-rediseno .ec-cal-auto .cal-sem,html.ec-rediseno .ec-cal-auto .cal-dias{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;padding:0 10px}
+html.ec-rediseno .ec-cal-auto .cal-sem{font-size:.72rem;font-weight:700;color:#5E5C57;padding-bottom:4px}
+html.ec-rediseno .ec-cal-auto .cal-dias{padding-bottom:12px;gap:2px;font-size:.82rem}
+html.ec-rediseno .ec-cal-auto .cal-dias span{padding:4px 0;border-radius:999px}
+html.ec-rediseno .ec-cal-auto .cal-dias span.es-hoy{background:var(--lab)!important;color:#1E1F22!important;font-weight:700}
+@media(max-width:760px){html.ec-rediseno .ec-cal-wrap{justify-content:flex-start}}
+
 /* Sello Investigium Lab (2026-12-04) */
 html.ec-rediseno .ec-investigium{display:flex;align-items:center;gap:24px;max-width:760px;margin:40px auto 8px;padding:28px 0 8px;border-top:1px solid #d9d6ce;text-align:left}
-html.ec-rediseno .ec-investigium img{width:150px;height:auto;flex:0 0 auto;filter:none}
-html.ec-rediseno .ec-investigium p{margin:0;font-size:15px;line-height:1.55;color:#3a3a38}
+html.ec-rediseno .ec-investigium img{width:210px;height:auto;flex:0 0 auto;filter:none}
+html.ec-rediseno .ec-investigium p{margin:0;font-size:15px;line-height:1.55;color:#1E1F22}
 @media(max-width:560px){html.ec-rediseno .ec-investigium{flex-direction:column;text-align:center;gap:12px}}
+
+/* Ajustes UX y tactiles para iPadOS y tablets Android (2026-12-05) */
+html.ec-rediseno .pv{overflow:clip!important}
+html.ec-rediseno .bot-panel{max-height:calc(100dvh - 120px)!important}
+html.ec-rediseno .side{max-height:calc(100dvh - 30px)!important}
+html.ec-rediseno .confirm-dialog{max-height:calc(100dvh - 32px)!important}
+
+@media(max-width:1180px),(pointer:coarse){
+ html.ec-rediseno :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){font-size:max(16px,1rem)!important;min-height:44px}
+ html.ec-rediseno :is(.ec-identidad .ec-idioma a,.idioma button,.idioma a,#tema,.tema,.az button,.zoomctl button,.cal-nav,.bot-cerrar,.bot-abrir,.ayuda-btn,.btn.peq,.tabs button,[role=tab],.lab-header nav a,.ec-identidad nav a){min-height:44px!important;min-width:44px;display:inline-flex!important;align-items:center;justify-content:center}
+ html.ec-rediseno .bot-abrir{bottom:calc(20px + env(safe-area-inset-bottom))!important}
+ html.ec-rediseno .voz-mini{bottom:calc(16px + env(safe-area-inset-bottom))!important}
+}
+
+@media(max-width:1080px){
+ html.ec-rediseno :is(.tabs,[role=tablist],nav.top ul){flex-wrap:wrap!important;overflow-x:visible!important}
+}
+
+@media(hover:none){
+ html.ec-rediseno :is(.circ,.herr,.paso-r>a,.ubox,.pj-map .n,.m-nodo):hover{transform:none!important}
+}

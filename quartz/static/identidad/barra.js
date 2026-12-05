@@ -73,17 +73,26 @@
   [/\/qualitative-analysis/, '#f4b400', 'Modelos de análisis cualitativo'],
   [/\/MOOC-analisis-fenomenologico/, '#ff9e8c', 'Análisis fenomenológico'],
   [/\/ruta-teoria-fundamentada/, '#c9d930', 'Teoría fundamentada'],
-  [/\/static\/acd/, '#6fd5c0', 'Análisis crítico del discurso'],
+  [/\/static\/acd|\/acd\.html/, '#6fd5c0', 'Análisis crítico del discurso'],
   [/\/rizoma-e-investigacion/, '#b7a8f0', 'Investigación rizomática']
  ];
  var root = document.documentElement;
  var url = location.hostname + location.pathname, lab = null;
  for (var i = 0; i < LABS.length; i++) if (LABS[i][0].test(url)) { lab = LABS[i]; break; }
+ if (!lab) {
+  var ttl = (document.title || '').toLowerCase();
+  if (/teor[ií]a fundamentada|codificaci[oó]n/.test(ttl)) lab = LABS[3];
+  else if (/discurso|\bacd\b/.test(ttl)) lab = LABS[4];
+  else if (/rizom/.test(ttl)) lab = LABS[5];
+  else if (/fenomenol/.test(ttl)) lab = LABS[2];
+  else if (/modelos de an[aá]lisis/.test(ttl)) lab = LABS[1];
+  else if (/prompts|ruta de investigaci/.test(ttl)) lab = LABS[0];
+ }
  if (!lab) return; /* solo en los laboratorios */
  var src = (document.currentScript && document.currentScript.src) || '';
  var base = src ? src.replace(/barra\.js.*$/, '') : '';
  if (base && !document.querySelector('link[href*="rediseno.css"]')) {
-  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + 'rediseno.css?v=20261204b';
+  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + 'rediseno.css?v=20261205b';
   document.head.appendChild(l);
  }
  root.classList.add('ec-rediseno');
@@ -96,27 +105,70 @@
    var marca = barra.querySelector('.ec-marca');
    if (marca) {
     marca.href = 'https://elverchaparro.com/';
-    var t = [].filter.call(marca.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); })[0];
-    if (t) t.textContent = 'Elver Chaparro LAB';
+    marca.setAttribute('aria-label', 'Investigium Lab · Elver Chaparro Cardozo');
+    marca.innerHTML = '<svg class="ec-logo-vec" viewBox="0 0 185 30" width="166" height="27" role="img" aria-hidden="true"><text x="0" y="22" font-family="Alegreya, Georgia, serif" font-size="22" font-weight="600" letter-spacing="-0.2" fill="#1E1F22">Investigium <tspan font-style="italic" font-weight="500" fill="#2E6B47">Lab</tspan></text></svg>';
    }
    var nav = barra.querySelector('nav');
    if (nav) nav.innerHTML = '<a href="https://elverchaparro.com/metodologias/">Laboratorios</a><a href="https://atlasiconoclash.org/">Atlas Icono<em>clash</em></a><a href="https://elverchaparro.com/">Sitio principal</a>';
-   if (lab && marca) {
-    var chip = document.createElement('span');
-    chip.className = 'ec-lab-chip'; chip.textContent = lab[2];
-    marca.insertAdjacentElement('afterend', chip);
+   if (lab && !document.querySelector('.ec-lab-banda')) {
+    var banda = document.createElement('div');
+    banda.className = 'ec-lab-banda';
+    banda.innerHTML = '<p class="ec-lab-titulo"><span class="ec-lab-kicker">Laboratorio</span><span class="ec-lab-nombre">' + lab[2] + '</span></p><div class="ec-contador-top" aria-label="Visitas de este laboratorio"></div>';
+    barra.insertAdjacentElement('afterend', banda);
    }
   }
   /* Enlaces viejos al sitio */
   [].forEach.call(document.querySelectorAll('a[href^="https://elverchaparrolab.wordpress.com"]'), function (a) {
    a.href = a.href.replace('https://elverchaparrolab.wordpress.com', 'https://elverchaparro.com');
   });
-  /* Contador al pie */
-  var cont = document.querySelector('.ec-contador'), pie = document.querySelector('footer') || document.querySelector('main') || document.body;
-  if (cont && pie && !cont.classList.contains('al-pie')) { cont.classList.add('al-pie'); (pie.querySelector('.wrap,.container,.inner') || pie).appendChild(cont); }
-  /* La Ruta de IA tiene su propio contador en la portada: también al pie */
-  var c2 = document.querySelector('.contador');
-  if (c2 && pie && !c2.classList.contains('al-pie')) { c2.classList.add('al-pie'); (pie.querySelector('.wrap,.container,.inner') || pie).appendChild(c2); }
+  /* Contador arriba en la franja de color del laboratorio */
+  var cont = document.querySelector('.ec-contador'), topBox = document.querySelector('.ec-contador-top');
+  if (cont && topBox && cont.parentNode !== topBox) { topBox.appendChild(cont); }
+  /* Si es la Ruta IA (tiene #visTotal propio en portada), enlazar sus cifras en la franja superior */
+  var vt = document.getElementById('visTotal'), vh = document.getElementById('visHoy');
+  if (!cont && topBox && vt && !topBox.dataset.ruta) {
+   topBox.dataset.ruta = '1';
+   var ojo = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+   var cal = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg>';
+   topBox.innerHTML = '<span class="ec-c">' + ojo + '<b data-r="t">' + (vt.textContent || '—') + '</b><small>Visitas</small></span><span class="ec-c">' + cal + '<b data-r="h">' + (vh ? vh.textContent : '—') + '</b><small>Hoy</small></span>';
+   var sync = function () {
+    var bt = topBox.querySelector('[data-r=t]'), bh = topBox.querySelector('[data-r=h]');
+    if (bt && vt) bt.textContent = vt.textContent;
+    if (bh && vh) bh.textContent = vh.textContent;
+   };
+   setTimeout(sync, 1200); setTimeout(sync, 3000);
+  }
+  /* Calendario en el color del laboratorio si la pagina no trae #cal propio */
+  if (!document.getElementById('cal') && !document.querySelector('.ec-cal-auto')) {
+   var bandaEl = document.querySelector('.ec-lab-banda');
+   var destino = document.querySelector('main') || (bandaEl && bandaEl.parentNode);
+   if (destino) {
+    var meses = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+    var diasSem = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+    var hoy = new Date(), vY = hoy.getFullYear(), vM = hoy.getMonth();
+    var w = document.createElement('div'); w.className = 'ec-cal-wrap';
+    var box = document.createElement('section'); box.className = 'ec-cal-auto'; box.setAttribute('aria-label', 'Calendario');
+    w.appendChild(box);
+    if (destino.tagName === 'MAIN') destino.insertAdjacentElement('beforebegin', w);
+    else if (bandaEl) bandaEl.insertAdjacentElement('afterend', w);
+    var pintarCal = function () {
+     var primero = new Date(vY, vM, 1), offset = (primero.getDay() + 6) % 7, total = new Date(vY, vM + 1, 0).getDate();
+     var celdas = '';
+     for (var k = 0; k < offset; k++) celdas += '<span></span>';
+     for (var d = 1; d <= total; d++) {
+      var esHoy = (vY === hoy.getFullYear() && vM === hoy.getMonth() && d === hoy.getDate());
+      celdas += '<span' + (esHoy ? ' class="es-hoy"' : '') + '>' + d + '</span>';
+     }
+     box.innerHTML = '<div class="cal-hoy"><span class="cal-num">' + hoy.getDate() + '</span><div><span class="cal-dsem">' + diasSem[hoy.getDay()] + '</span><span class="cal-mes">' + meses[hoy.getMonth()] + ' de ' + hoy.getFullYear() + '</span></div></div>' +
+      '<div class="cal-cab"><button type="button" data-cal="-1" aria-label="Mes anterior">‹</button><span>' + meses[vM] + ' de ' + vY + '</span><button type="button" data-cal="1" aria-label="Mes siguiente">›</button></div>' +
+      '<div class="cal-sem" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>' +
+      '<div class="cal-dias">' + celdas + '</div>';
+     box.querySelector('[data-cal="-1"]').onclick = function () { vM--; if (vM < 0) { vM = 11; vY--; } pintarCal(); };
+     box.querySelector('[data-cal="1"]').onclick = function () { vM++; if (vM > 11) { vM = 0; vY++; } pintarCal(); };
+    };
+    pintarCal();
+   }
+  }
  }
  function revelar() {
   if (!('IntersectionObserver' in window)) return;
@@ -134,13 +186,13 @@
 (function () {
  if (!document.documentElement.classList.contains('ec-rediseno') && !/investigium\.github\.io|ruta-investigacion-ia|libro-prompts-matriz|qualitative-analysis|MOOC-analisis-fenomenologico|ruta-teoria-fundamentada|static\/acd|rizoma-e-investigacion/.test(location.hostname + location.pathname)) return;
  var src = (document.currentScript && document.currentScript.src) || '';
- var base = src ? src.replace(/barra\.js.*$/, '') : '';
+ var base = src ? src.replace(/barra\.js.*$/, '') : 'identidad/';
  function sello() {
-  if (!base || document.querySelector('.ec-investigium')) return;
+  if (document.querySelector('.ec-investigium')) return;
   var pies = [].filter.call(document.querySelectorAll('footer'), function (f) { return !f.closest('article,.excard,.card,details'); });
   var pie = pies[pies.length - 1] || document.querySelector('main') || document.body;
   var d = document.createElement('div'); d.className = 'ec-investigium';
-  d.innerHTML = '<img src="' + base + 'logo-investigium-lab.png" alt="Investigium Lab, consultoría en investigación cualitativa" width="150" height="135">' +
+  d.innerHTML = '<img src="' + base + 'logo-investigium-lab.svg" alt="Investigium Lab, consultoría en investigación cualitativa" width="210" height="34">' +
    '<p>Este laboratorio hace parte de <b>Investigium Lab</b>, la línea de servicios de investigación académica de Elver Chaparro Cardozo.</p>';
   (pie.querySelector('.wrap,.container,.inner') || pie).appendChild(d);
  }
