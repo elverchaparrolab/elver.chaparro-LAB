@@ -30,7 +30,7 @@ jobs:
       - name: Construir con Quartz
         run: npx quartz build
       - name: Subir el sitio
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: public
 
