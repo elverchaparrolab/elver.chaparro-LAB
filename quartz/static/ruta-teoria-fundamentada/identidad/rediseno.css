@@ -51,7 +51,7 @@ html.ec-rediseno .recorrido .n{background:#ECE9E2!important;color:#1E1F22!import
 html.ec-rediseno a.saltar{background:#1E1F22;color:#FBFAF7}
 html.ec-rediseno:not([data-theme=dark]):not([saved-theme=dark]) .toc .n{color:#1E1F22!important}
 
-/* Barra común: clara, con hilo conductor verde #2E6B47, marca Investigium Lab sin recuadro y color propio del laboratorio */
+/* Barra común: clara, con hilo conductor verde #2E6B47, marca Investiga Lab sin recuadro y color propio del laboratorio */
 html.ec-rediseno .ec-identidad{background:#F4F2ED!important;color:#1E1F22!important;border-top:4px solid #2E6B47!important;border-bottom:1px solid #D8D4CC!important;font-family:"Alegreya Sans",Arial,sans-serif!important}
 html.ec-rediseno .ec-identidad a,html.ec-rediseno .ec-identidad .ec-marca{color:#1E1F22!important;min-height:44px;display:inline-flex;align-items:center}
 html.ec-rediseno .ec-identidad .ec-marca{font-family:"Alegreya",Georgia,serif!important;font-size:1.2rem!important;font-weight:600!important;gap:0!important;letter-spacing:-.01em}
@@ -180,7 +180,7 @@ html.ec-rediseno .ec-cal-auto .cal-dias span{padding:4px 0;border-radius:999px}
 html.ec-rediseno .ec-cal-auto .cal-dias span.es-hoy{background:var(--lab)!important;color:#1E1F22!important;font-weight:700}
 @media(max-width:760px){html.ec-rediseno .ec-cal-wrap{justify-content:flex-start}}
 
-/* Sello Investigium Lab (2026-12-04) */
+/* Sello Investiga Lab (2026-12-04) */
 html.ec-rediseno .ec-investigium{display:flex;align-items:center;gap:24px;max-width:760px;margin:40px auto 8px;padding:28px 0 8px;border-top:1px solid #d9d6ce;text-align:left}
 html.ec-rediseno .ec-investigium img{width:210px;height:auto;flex:0 0 auto;filter:none}
 html.ec-rediseno .ec-investigium p{margin:0;font-size:15px;line-height:1.55;color:#1E1F22}
