@@ -107,25 +107,33 @@ html,body{background:#F4F2ED;color:#2C2D30;font-family:"Alegreya Sans",Arial,san
 h1{font-family:"Alegreya",Georgia,serif;font-weight:500;letter-spacing:0;color:#1E1F22}
 .lead{color:#2C2D30;font-size:18px}
 .legend{color:#55585E;font-size:16px}.legend strong{color:#1E1F22}
-.stage{--bg:#26272B;--fg:#EEECE6;--muted:#ABA9A2;--line:rgba(238,236,230,.16);--card:rgba(255,255,255,.04);background:#26272B;color:#EEECE6;padding:30px 26px;border-radius:4px}
-.stage .retorno{stroke:rgba(238,236,230,.24)}
-.stage .sat{fill:rgba(238,236,230,.2)}
-.stage .capa{background:#313236;color:#8E8C86}
-.stage .panel p,.stage .panel li{color:#DDDAD3}
-.stage .vuelve{color:#CFCCC5}
-.panel h2{font-family:"Alegreya",Georgia,serif;font-weight:500}
-.panel .n{font-family:"Alegreya Sans",Arial,sans-serif;font-weight:500}
-.lbl,.centro .t{text-transform:none;letter-spacing:0;font-size:13px;font-style:italic;font-family:"Alegreya",Georgia,serif;font-weight:400}
+.stage{--bg:#FFFFFF;--fg:#1E1F22;--muted:#5E5C57;--line:#D8D4CC;--card:#FBFAF7;background:#FFFFFF;color:#1E1F22;padding:30px 26px;border-radius:8px;border:1px solid #D8D4CC}
+.stage .ring{stroke:#D8D4CC}
+.stage .retorno{stroke:rgba(30,31,34,.22)}
+.stage .sat{fill:rgba(30,31,34,.18)}
+.stage .satlbl{fill:#FFFFFF}
+.stage .fase .nodo{fill:#FFFFFF}
+.stage .fase.on .num{fill:#FFFFFF}
+.stage .capa{background:#F4F2ED;color:#5E5C57;border:1px solid #E5E1D8}
+.stage .capa.llena{background:color-mix(in srgb,var(--c) 14%,#FFFFFF);color:#1E1F22}
+.stage .panel{background:#FBFAF7;border:1px solid #D8D4CC}
+.stage .panel p,.stage .panel li{color:#2C2D30}
+.stage .chip{background:color-mix(in srgb,var(--c) 15%,#FFFFFF);color:#1E1F22;border:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
+.stage .chip:hover{background:var(--c);color:#FFFFFF}
+.stage .vuelve{color:#4A4843}
+.panel h2{font-family:"Alegreya",Georgia,serif;font-weight:500;color:#1E1F22}
+.panel .n{font-family:"Alegreya Sans",Arial,sans-serif;font-weight:600}
+.lbl,.centro .t{text-transform:none;letter-spacing:0;font-size:13px;font-style:italic;font-family:"Alegreya",Georgia,serif;font-weight:400;color:#5E5C57}
 .chip{font-weight:500}
-.pista{color:#ABA9A2}
+.pista{color:#5E5C57}
 .support{border-color:#D8D4CC;background:#FBFAF7}
 .support h2,.support h3{font-family:"Alegreya",Georgia,serif;font-weight:500;color:#1E1F22;font-size:22px;margin-bottom:6px}
 .support p,.support a{color:#2C2D30}
 .pie{color:#5E5C57}.pie a{color:#1E1F22}
 a:focus-visible,.fase:focus-visible{outline:2px solid #B23A2E;outline-offset:3px}
-.stage .support{background:rgba(255,255,255,.05);border-color:rgba(238,236,230,.16)}
-.stage .support :is(h2,h3,p,a){color:#EEECE6}
-.stage .support p{color:#DDDAD3}
+.stage .support{background:#FFFFFF;border-color:#D8D4CC}
+.stage .support :is(h2,h3,p,a){color:#1E1F22}
+.stage .support p{color:#2C2D30}
 body{font-variant-numeric:lining-nums}
 @media(max-width:860px){.stage{padding:22px 10px}}
 @media(max-width:520px){.centro{width:44%}.capas{gap:2px;margin-top:4px}.capa{font-size:8.5px;line-height:1.2;padding:2px 4px}.centro .t{font-size:11px}}
@@ -176,7 +184,7 @@ const U = {"ChatGPT": "https://chatgpt.com/", "Claude": "https://claude.ai/", "C
 const F = [
   {
     "t": "Formular la pregunta",
-    "c": "#2fa8e0",
+    "c": "#1d87b8",
     "capa": "Pregunta y objetivos",
     "prod": "Pregunta situada, alcance y objetivos.",
     "retoma": "Punto de partida: su inquietud.",
@@ -215,7 +223,7 @@ const F = [
   },
   {
     "t": "Revisar la literatura",
-    "c": "#6fd5c0",
+    "c": "#1e8e75",
     "capa": "Tabla de evidencia y vacío",
     "prod": "Tabla de evidencia, criterios de selección y vacío argumentado.",
     "retoma": "Retoma la pregunta.",
@@ -277,7 +285,7 @@ const F = [
   },
   {
     "t": "Diseñar la metodología",
-    "c": "#b7a8f0",
+    "c": "#6d55b8",
     "capa": "Diseño e instrumentos",
     "prod": "Enfoque, método, muestreo, técnicas e instrumentos justificados.",
     "retoma": "Retoma la pregunta y la literatura.",
@@ -309,7 +317,7 @@ const F = [
   },
   {
     "t": "Recoger los datos",
-    "c": "#c9d930",
+    "c": "#9c6b12",
     "capa": "Corpus con consentimientos",
     "prod": "Corpus documentado, transcripciones revisadas y consentimientos.",
     "retoma": "Retoma los instrumentos.",
@@ -354,7 +362,7 @@ const F = [
   },
   {
     "t": "Analizar los datos",
-    "c": "#f4b400",
+    "c": "#b83d62",
     "capa": "Interpretaciones y evidencia",
     "prod": "Interpretaciones y hallazgos con evidencia, según el método elegido.",
     "retoma": "Retoma el corpus revisado.",
@@ -411,7 +419,7 @@ const F = [
   },
   {
     "t": "Escribir y revisar",
-    "c": "#ff9e8c",
+    "c": "#992b25",
     "capa": "Informe y declaración de IA",
     "prod": "Argumento, informe y declaración del uso de IA.",
     "retoma": "Retoma las interpretaciones y su evidencia.",
