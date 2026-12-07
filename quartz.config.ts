@@ -12,7 +12,7 @@ const config: QuartzConfig = {
     pageTitleSuffix: "",
     enableSPA: true,
     enablePopovers: true,
-    analytics: null,
+    analytics: { provider: "umami", websiteId: "4dc54185-777d-4341-b65d-beb87c32fab5", host: "https://cloud.umami.is" },
     locale: "es-ES",
     baseUrl: "elverchaparrolab.github.io/elver.chaparro-LAB",
     ignorePatterns: ["private", "privado", "borradores", "templates", "plantillas", ".obsidian"],
