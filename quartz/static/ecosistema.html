@@ -352,7 +352,14 @@ const root = svg.append("g");
 const linkG = root.append("g");
 const nodeG = root.append("g");
 let zoomK = 1;
-const zoom = d3.zoom().scaleExtent([0.3, 4]).on("zoom", e => { root.attr("transform", e.transform); zoomK = e.transform.k; updateLabels(); });
+// Equipos táctiles o con movimiento reducido: el grafo se calcula de una vez, sin animación continua.
+const LOW = matchMedia("(pointer: coarse)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches;
+const bucket = k => k >= 1.05 ? 2 : k >= 0.8 ? 1 : 0;
+const zoom = d3.zoom().scaleExtent([0.3, 4]).on("zoom", e => {
+  root.attr("transform", e.transform);
+  const b0 = bucket(zoomK); zoomK = e.transform.k;
+  if (bucket(zoomK) !== b0) updateLabels(); // solo al cruzar un umbral, no en cada cuadro
+});
 svg.call(zoom).on("dblclick.zoom", null);
 
 const sim = d3.forceSimulation(NODES)
@@ -366,7 +373,9 @@ const sim = d3.forceSimulation(NODES)
   .force("charge", d3.forceManyBody().strength(d => d.kind === "core" ? -700 : d.kind === "pole" ? -700 : d.kind === "line" ? -450 : -150))
   .force("collide", d3.forceCollide().radius(d => radius(d) + 8))
   .force("center", d3.forceCenter(0, 0))
-  .force("x", d3.forceX(0).strength(0.03)).force("y", d3.forceY(0).strength(0.04));
+  .force("x", d3.forceX(0).strength(0.03)).force("y", d3.forceY(0).strength(0.04))
+  .stop();
+let booted = false;
 
 let linkSel = linkG.selectAll("line"), nodeSel = nodeG.selectAll("g");
 
@@ -383,19 +392,19 @@ function render() {
   const vLinks = links.filter(l => vIds.has(l.source.id || l.source) && vIds.has(l.target.id || l.target));
 
   linkSel = linkG.selectAll("line").data(vLinks, l => (l.source.id || l.source) + ">" + (l.target.id || l.target))
-    .join(enter => enter.append("line").attr("stroke-opacity", 0).call(e => e.transition().duration(500).attr("stroke-opacity", 1)))
+    .join(enter => LOW ? enter.append("line") : enter.append("line").attr("stroke-opacity", 0).call(e => e.transition().duration(500).attr("stroke-opacity", 1)))
     .attr("class", l => "link " + (l.type === "cross" ? "cross" : l.type === "expansion" ? "expansion" : l.type === "eje" ? "eje" : ""));
 
   nodeSel = nodeG.selectAll("g.node").data(vNodes, d => d.id)
     .join(enter => {
       const g = enter.append("g").attr("tabindex", 0).attr("role", "button").attr("aria-label", d => d.label);
-      g.append("circle").attr("r", 0).transition().duration(500).attr("r", radius);
+      if (LOW) g.append("circle").attr("r", radius); else g.append("circle").attr("r", 0).transition().duration(500).attr("r", radius);
       g.append("text").attr("dy", d => radius(d) + 13).attr("text-anchor", "middle").text(d => d.label);
       g.on("mouseenter", (e, d) => highlight(d)).on("mouseleave", () => highlight(state.selected))
        .on("click", (e, d) => { e.stopPropagation(); select(d); })
        .on("keydown", (e, d) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(d); } })
        .call(d3.drag()
-         .on("start", (e, d) => { if (!e.active) sim.alphaTarget(0.25).restart(); d.fx = d.x; d.fy = d.y; })
+         .on("start", (e, d) => { if (!e.active) sim.alphaTarget(LOW ? 0.1 : 0.25).restart(); d.fx = d.x; d.fy = d.y; })
          .on("drag", (e, d) => { d.fx = e.x; d.fy = e.y; })
          .on("end", (e, d) => { if (!e.active) sim.alphaTarget(0); if (PIN[d.id]) { [d.fx, d.fy] = [d.x, d.y]; PIN[d.id] = [d.x, d.y]; } else { d.fx = null; d.fy = null; } }));
       return g;
@@ -405,15 +414,22 @@ function render() {
 
   sim.nodes(vNodes);
   sim.force("link").links(vLinks);
-  sim.alpha(0.6).restart();
+  if (LOW || !booted) {
+    // calcula la posición final sin dibujar cada paso intermedio
+    sim.stop(); sim.alpha(booted ? 0.6 : 1);
+    const n = Math.ceil(Math.log(sim.alphaMin()) / Math.log(1 - sim.alphaDecay()));
+    for (let i = 0; i < n; i++) sim.tick();
+    draw();
+  } else sim.alpha(0.6).restart();
   highlight(state.selected && vIds.has(state.selected.id) ? state.selected : null);
   updateLabels();
 }
 
-sim.on("tick", () => {
+function draw() {
   linkSel.attr("x1", l => l.source.x).attr("y1", l => l.source.y).attr("x2", l => l.target.x).attr("y2", l => l.target.y);
   nodeSel.attr("transform", d => `translate(${d.x},${d.y})`);
-});
+}
+sim.on("tick", draw);
 
 function updateLabels() {
   const focus = state.selected || state.hover;
@@ -521,13 +537,14 @@ function fit() {
   const k = Math.min(1, Math.max(0.55, Math.min(width, height) / 760));
   svg.call(zoom.transform, d3.zoomIdentity.translate(width / 2, height / 2).scale(k));
 }
-window.addEventListener("resize", fit);
+// En Android la barra del navegador cambia el alto al desplazar: solo se reencuadra si cambia el ancho.
+let lastW = innerWidth;
+window.addEventListener("resize", () => { if (innerWidth !== lastW) { lastW = innerWidth; fit(); } });
 // reaplica colores al cambiar el tema
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => nodeSel.select("circle").attr("fill", colorOf));
 new MutationObserver(() => nodeSel.select("circle").attr("fill", colorOf)).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
-render(); fit(); intro();
-sim.tick(120); sim.alpha(0.3).restart();
+render(); booted = true; fit(); intro();
 </script>
 
 </body>
