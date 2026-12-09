@@ -4,7 +4,7 @@ title: Licencia de los contenidos
 
 © 2026 Elver Chaparro Cardozo.
 
-Los textos, fotografías y demás contenidos originales de Elver Chaparro Cardozo publicados en los sitios enumerados a continuación se comparten bajo la licencia [Creative Commons Atribución–NoComercial–CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es).
+Los textos, imágenes y demás contenidos originales de Elver Chaparro Cardozo publicados en los sitios enumerados a continuación se comparten bajo la licencia [Creative Commons Atribución–NoComercial–CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es).
 
 ## Sitios a los que se refiere este aviso
 
@@ -22,4 +22,6 @@ Puede compartir y adaptar estos contenidos citando al autor, enlazando la licenc
 
 Las citas, imágenes, logotipos, textos de otros autores y demás materiales de terceros conservan sus derechos y licencias originales. Esta licencia no atribuye a Elver Chaparro Cardozo la autoría de esos materiales.
 
-La licencia de los contenidos no reemplaza la licencia MIT del software Quartz ni las licencias de sus dependencias.
+Las fotografías en las que aparecen personas, incluido el retrato del autor, no se incluyen en esta licencia.
+
+El código propio de los laboratorios tiene su licencia en el archivo `LICENSE` de cada repositorio. La licencia de los contenidos no reemplaza la licencia MIT del software Quartz ni las licencias de sus dependencias.
