@@ -11,7 +11,7 @@ export const sharedPageComponents: SharedLayout = {
     links: {
       "Sitio web": "https://elverchaparro.com/",
       GitHub: "https://github.com/elverchaparrolab",
-      "Google Scholar": "https://scholar.google.com/citations?hl=es&user=ZXOKubwAAAAJ",
+      "Google Scholar": "https://scholar.google.com/citations?user=ZXOKubwAAAAJ&hl=es",
       LinkedIn: "https://www.linkedin.com/in/elver-chaparro-26544a100/",
     },
   }),
