@@ -10,7 +10,7 @@ Los textos, imágenes y demás contenidos originales de Elver Chaparro Cardozo p
 
 - [El jardín digital de Elver Chaparro](https://elverchaparrolab.github.io/elver.chaparro-LAB/).
 - [Laboratorio de modelos de análisis cualitativo](https://elverchaparrolab.github.io/qualitative-analysis/).
-- [Ruta de investigación con IA](https://investigium.github.io/ruta-investigacion-ia/), incluida su página de prompts y agentes.
+- [Ruta de investigación+IA](https://investigium.github.io/ruta-investigacion-ia/), incluida su página de prompts y agentes.
 - [Libro de prompts. Procesos de investigación](https://investigium.github.io/libro-prompts-matriz/).
 - [Laboratorio de análisis fenomenológico](https://elverchaparrolab.github.io/MOOC-analisis-fenomenologico/).
 

@@ -12,6 +12,6 @@ Sirve para detectar a tiempo lo que no encaja. Si un objetivo no tiene técnica 
 ## Herramientas abiertas
 
 - [Libro de prompts · Matriz de coherencia](https://investigium.github.io/libro-prompts-matriz/): diecinueve fichas para construirla con IA.
-- [Ruta de investigación con IA](https://investigium.github.io/ruta-investigacion-ia/): siete pasos para planear una tesis.
+- [Ruta de investigación+IA](https://investigium.github.io/ruta-investigacion-ia/): siete pasos para planear una tesis.
 
 Relacionado: [[notas/ia-con-criterio|IA con criterio]].
