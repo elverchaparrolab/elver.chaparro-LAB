@@ -239,6 +239,96 @@
       font-size: 18px;
     }
 
+    /* Galería generativa de instantes */
+    .galeria-editorial {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 54px 24px 48px;
+      border-top: 1px solid var(--line);
+    }
+    .galeria-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .galeria-head h2 {
+      font-family: "Bebas Neue", Impact, sans-serif;
+      font-size: clamp(28px, 3.6vw, 42px);
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      line-height: 0.96;
+      background: linear-gradient(95deg, #ebe3d3 0%, #c6a56a 60%, #7c602e 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .galeria-sub {
+      font-family: "Alegreya", Georgia, serif;
+      font-size: 17px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .galeria-vacia {
+      border: 1px dashed var(--line);
+      padding: 28px 20px;
+      text-align: center;
+      font-family: "Alegreya", Georgia, serif;
+      font-size: 17.5px;
+      color: var(--muted);
+    }
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .lamina-card {
+      background: rgba(16, 13, 11, 0.85);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+    }
+    .lamina-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+      background: #070606;
+      border-bottom: 1px solid var(--line);
+    }
+    .lamina-body {
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .lamina-meta {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .lamina-prompt {
+      font-family: "Alegreya", Georgia, serif;
+      font-size: 14.5px;
+      line-height: 1.42;
+      color: rgba(235, 228, 216, 0.78);
+    }
+    .lamina-acciones {
+      margin-top: auto;
+      padding-top: 6px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lamina-acciones .btn-hud {
+      padding: 5px 9px;
+      font-size: 9.5px;
+    }
+
     /* Ficha editorial inferior (comportamiento como estructura) */
     .ficha-editorial {
       max-width: 760px;
@@ -380,6 +470,21 @@
         <button type="button" class="btn-hud" id="btn-ruptura">[ Espacio ] Ruptura</button>
       </footer>
     </div>
+  </section>
+
+  <section class="galeria-editorial" id="galeria-editorial" aria-label="Archivo vivo de instantes generados">
+    <div class="galeria-head">
+      <div>
+        <h2>Archivo de instantes · <span id="galeria-total">0</span> láminas</h2>
+        <p class="galeria-sub">Cada instante archivado guarda su imagen y un prompt listo para continuar en modelos de difusión (Img2Img / FLUX).</p>
+      </div>
+      <div class="hud-ctrl">
+        <button type="button" class="btn-hud" id="btn-auto-captura" aria-pressed="false">Captura automática: off</button>
+        <button type="button" class="btn-hud" id="btn-limpiar-galeria">Limpiar galería</button>
+      </div>
+    </div>
+    <div class="galeria-vacia" id="galeria-vacia">Aún no hay láminas archivadas en esta sesión. Pulsa <strong>Archivar instante (PNG)</strong> sobre el campo o activa <strong>Captura automática</strong> para construir la serie.</div>
+    <div class="galeria-grid" id="galeria-grid"></div>
   </section>
 
   <section class="ficha-editorial" aria-label="Ficha de comportamiento de la obra">
@@ -1077,14 +1182,137 @@
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }
 
-      btnArchivar.addEventListener('click', () => {
+      const CLAVE_GALERIA = 'atlas_palimpsesto_galeria_v1';
+      const galeriaGrid = document.getElementById('galeria-grid');
+      const galeriaVacia = document.getElementById('galeria-vacia');
+      const galeriaTotal = document.getElementById('galeria-total');
+      const btnAutoCaptura = document.getElementById('btn-auto-captura');
+      const btnLimpiarGaleria = document.getElementById('btn-limpiar-galeria');
+      let autoCapturaTimer = null;
+
+      function leerGaleria() {
+        try { return JSON.parse(localStorage.getItem(CLAVE_GALERIA)) || []; } catch (_) { return []; }
+      }
+      function guardarGaleria(items) {
+        try { localStorage.setItem(CLAVE_GALERIA, JSON.stringify(items.slice(0, 12))); } catch (_) {}
+      }
+
+      function construirPromptImg2Img(palabra, temp, sonidoTxt, nHuellas, nEntropia) {
+        const clima = temp < 0.35 ? 'deep abyssal indigo and cold mineral cyan atmosphere'
+          : temp > 0.68 ? 'warm incandescent amber, burnished copper and carmine glow'
+          : 'archival sepia, bronze and muted gold chiaroscuro';
+        const ritmo = sonidoTxt.includes('Urbano') ? 'urban low-frequency vibration, rain-slicked asphalt resonance'
+          : sonidoTxt.includes('Natural') ? 'organic wind currents, fluid botanical drift'
+          : sonidoTxt.includes('Interestelar') ? 'deep cosmic harmonic drone, pulsar interference waves'
+          : 'silent tactile fluid field';
+        const tema = palabra ? `, conceptual echo of "${palabra}"` : '';
+        return `abstract generative palimpsest field, ${clima}, ${ritmo}, ${nHuellas} accumulated gesture scars, ${Math.round(nEntropia)}% entropy${tema}, WebGL subsurface relief, fine archival film grain`;
+      }
+
+      function renderGaleria() {
+        const items = leerGaleria();
+        galeriaTotal.textContent = String(items.length);
+        galeriaVacia.style.display = items.length ? 'none' : 'block';
+        galeriaGrid.innerHTML = '';
+        items.forEach((it, idx) => {
+          const card = document.createElement('article');
+          card.className = 'lamina-card';
+
+          const img = document.createElement('img');
+          img.src = it.thumb;
+          img.alt = 'Instante ' + (items.length - idx) + (it.palabra ? ' · ' + it.palabra : '');
+
+          const body = document.createElement('div');
+          body.className = 'lamina-body';
+
+          const meta = document.createElement('div');
+          meta.className = 'lamina-meta';
+          meta.textContent = `#${String(items.length - idx).padStart(2, '0')} · T=${it.temp} · ${it.sonido} · ${it.huellas} huellas`;
+
+          const pr = document.createElement('p');
+          pr.className = 'lamina-prompt';
+          pr.textContent = it.prompt;
+
+          const acc = document.createElement('div');
+          acc.className = 'lamina-acciones';
+
+          const btnCop = document.createElement('button');
+          btnCop.type = 'button';
+          btnCop.className = 'btn-hud';
+          btnCop.textContent = 'Copiar prompt';
+          btnCop.addEventListener('click', async () => {
+            try {
+              await navigator.clipboard.writeText(it.prompt);
+              btnCop.textContent = 'Copiado';
+              setTimeout(() => { btnCop.textContent = 'Copiar prompt'; }, 1500);
+            } catch (_) {}
+          });
+
+          const btnBajar = document.createElement('a');
+          btnBajar.className = 'btn-hud';
+          btnBajar.href = it.thumb;
+          btnBajar.download = 'instante-palimpsesto-' + it.ts + '.jpg';
+          btnBajar.textContent = 'Descargar';
+
+          acc.append(btnCop, btnBajar);
+          body.append(meta, pr, acc);
+          card.append(img, body);
+          galeriaGrid.appendChild(card);
+        });
+      }
+
+      function registrarInstanteEnGaleria() {
         renderFrame(performance.now() * 0.001, 0.016);
+        const mini = document.createElement('canvas');
+        const mw = 480;
+        const mh = Math.max(240, Math.round(mw * (canvas.height / Math.max(1, canvas.width))));
+        mini.width = mw; mini.height = mh;
+        mini.getContext('2d').drawImage(canvas, 0, 0, mw, mh);
+        const thumb = mini.toDataURL('image/jpeg', 0.86);
+        const palabra = inputPalabra.value.trim();
+        const temp = parseFloat(inputTemp.value).toFixed(2);
+        const sonidoTxt = sonidoActivo ? btnSonido.textContent.replace('Mapa sonoro: ', '') : 'Silencio';
+        const prompt = construirPromptImg2Img(palabra, parseFloat(temp), btnSonido.textContent, huellas, entropia);
+
+        const items = leerGaleria();
+        items.unshift({ ts: Date.now(), thumb, palabra, temp, sonido: sonidoTxt, huellas, prompt });
+        guardarGaleria(items);
+        renderGaleria();
+      }
+
+      btnArchivar.addEventListener('click', () => {
+        registrarInstanteEnGaleria();
         const url = canvas.toDataURL('image/png');
         const a = document.createElement('a');
         a.download = 'palimpsesto-webgl-' + Date.now() + '.png';
         a.href = url;
         a.click();
+        btnArchivar.textContent = 'Archivado en galería';
+        setTimeout(() => { btnArchivar.textContent = 'Archivar instante (PNG)'; }, 1800);
       });
+
+      btnAutoCaptura.addEventListener('click', () => {
+        if (autoCapturaTimer) {
+          clearInterval(autoCapturaTimer);
+          autoCapturaTimer = null;
+          btnAutoCaptura.classList.remove('activo');
+          btnAutoCaptura.setAttribute('aria-pressed', 'false');
+          btnAutoCaptura.textContent = 'Captura automática: off';
+        } else {
+          registrarInstanteEnGaleria();
+          autoCapturaTimer = setInterval(registrarInstanteEnGaleria, 10000);
+          btnAutoCaptura.classList.add('activo');
+          btnAutoCaptura.setAttribute('aria-pressed', 'true');
+          btnAutoCaptura.textContent = 'Captura automática: 10s';
+        }
+      });
+
+      btnLimpiarGaleria.addEventListener('click', () => {
+        try { localStorage.removeItem(CLAVE_GALERIA); } catch (_) {}
+        renderGaleria();
+      });
+
+      renderGaleria();
 
       let ultimoMs = performance.now();
       function loop(ahora) {
