@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De los tokens a la imagen técnica · Atlas Iconoclash</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alegreya:ital,wght@0,500;1,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rojo: #B0121B;
+    --tinta: #17181A;
+    --papel: #FFFFFF;
+    --gris: #55585E;
+    --filete: #C9C5BB;
+    --suave: #F7F6F3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--papel);
+    color: var(--tinta);
+    font-family: "Alegreya Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 17px;
+    line-height: 1.55;
+    overflow-x: clip;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
+
+  /* Cabecera */
+  header.top {
+    border-bottom: 1px solid var(--filete);
+    padding: 18px 0;
+  }
+  header.top .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--tinta);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .back:hover { color: var(--rojo); text-decoration: underline; text-underline-offset: 4px; }
+  .marca {
+    font-family: "Alegreya", Georgia, serif;
+    font-size: 18px;
+    color: var(--gris);
+  }
+  .marca strong { color: var(--tinta); font-weight: 500; }
+
+  /* Intro */
+  .hero { padding: 40px 0 28px; border-bottom: 1px solid var(--filete); }
+  .eyebrow { font-size: 14px; color: var(--rojo); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 8px; }
+  h1 {
+    font-family: "Alegreya", Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(36px, 4.6vw, 60px);
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    margin-bottom: 14px;
+  }
+  h1 em { color: var(--rojo); font-style: italic; font-weight: 700; }
+  .lede { font-size: 19px; color: var(--gris); max-width: 66ch; }
+
+  /* Layout principal: chat a la izquierda, lienzo y salida a la derecha */
+  .lab {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 36px;
+    padding: 36px 0 48px;
+    align-items: start;
+  }
+
+  /* Chat */
+  .chat-box {
+    border: 1px solid var(--filete);
+    display: flex;
+    flex-direction: column;
+    min-height: 540px;
+    background: var(--papel);
+  }
+  .chat-head {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--filete);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: var(--suave);
+  }
+  .chat-head strong { font-size: 15px; }
+  .chat-head span { font-size: 13.5px; color: var(--gris); }
+  .chat-log {
+    flex: 1;
+    padding: 20px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-height: 460px;
+    overflow-y: auto;
+  }
+  .msg { display: flex; flex-direction: column; gap: 6px; }
+  .msg-rol { font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gris); }
+  .msg.user .msg-rol { color: var(--rojo); }
+  .msg-txt {
+    padding: 12px 14px;
+    background: var(--suave);
+    border-left: 2px solid var(--tinta);
+    font-size: 15.5px;
+  }
+  .msg.user .msg-txt {
+    background: #FFFFFF;
+    border: 1px solid var(--filete);
+    border-left: 3px solid var(--rojo);
+  }
+  .tokens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .tok {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    padding: 3px 8px;
+    border: 1px solid var(--filete);
+    background: #FFFFFF;
+    font-size: 13.5px;
+  }
+  .tok b { color: var(--tinta); font-weight: 700; }
+  .tok small { color: var(--rojo); font-size: 11.5px; font-family: ui-monospace, monospace; }
+
+  .sugerencias {
+    padding: 10px 18px;
+    border-top: 1px solid var(--filete);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    background: var(--suave);
+  }
+  .sug-lbl { font-size: 13px; color: var(--gris); margin-right: 4px; }
+  .chip {
+    background: #FFFFFF;
+    border: 1px solid var(--filete);
+    color: var(--tinta);
+    padding: 6px 10px;
+    min-height: 36px;
+    font-family: inherit;
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+  .chip:hover { border-color: var(--rojo); color: var(--rojo); }
+
+  .chat-form {
+    padding: 14px 18px;
+    border-top: 1px solid var(--filete);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .controles-fila {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    font-size: 14px;
+    color: var(--gris);
+  }
+  .controles-fila input[type="range"] { accent-color: var(--rojo); cursor: pointer; }
+  .input-fila { display: flex; gap: 8px; }
+  .input-fila input[type="text"] {
+    flex: 1;
+    min-height: 46px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 16px;
+    border: 1px solid var(--tinta);
+    background: #FFFFFF;
+    color: var(--tinta);
+  }
+  .btn {
+    min-height: 46px;
+    padding: 0 20px;
+    background: var(--tinta);
+    color: #FFFFFF;
+    border: 0;
+    font-family: inherit;
+    font-size: 15.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--rojo); }
+  .btn-sec {
+    background: #FFFFFF;
+    color: var(--tinta);
+    border: 1px solid var(--tinta);
+  }
+  .btn-sec:hover { background: var(--tinta); color: #FFFFFF; }
+
+  /* Panel de imagen generada */
+  .visor {
+    border: 1px solid var(--filete);
+    padding: 18px;
+    background: var(--papel);
+  }
+  .visor-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 12px;
+  }
+  .visor-head h2 {
+    font-family: "Alegreya", Georgia, serif;
+    font-weight: 500;
+    font-size: 24px;
+  }
+  .semilla { font-size: 13px; color: var(--gris); font-family: ui-monospace, monospace; }
+  canvas {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    display: block;
+    background: #17181A;
+    border: 1px solid var(--tinta);
+  }
+  .ficha-img {
+    margin-top: 12px;
+    font-size: 13.5px;
+    color: var(--gris);
+    min-height: 40px;
+  }
+  .visor-acciones {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* Bloque crítico y guía Hugging Face */
+  .critica {
+    border-top: 1px solid var(--filete);
+    padding: 40px 0 64px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+  }
+  .critica h3 {
+    font-family: "Alegreya", Georgia, serif;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+  .critica p { font-size: 15.5px; color: var(--gris); margin-bottom: 10px; }
+  .critica code {
+    font-family: ui-monospace, monospace;
+    font-size: 13.5px;
+    background: var(--suave);
+    padding: 2px 5px;
+    color: var(--tinta);
+  }
+  .critica a { color: var(--rojo); text-underline-offset: 4px; }
+
+  @media (max-width: 900px) {
+    .lab { grid-template-columns: 1fr; }
+    .critica { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="back" href="https://elverchaparro.com/creacion/atlas-iconoclash/">← Volver a Atlas Iconoclash</a>
+      <span class="marca"><strong>Atlas Iconoclash</strong> · Laboratorio de imagen técnica</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Ejercicio interactivo · Tokens, máquina y predictibilidad</p>
+      <h1>De los tokens a la <em>imagen</em></h1>
+      <p class="lede">Escribe una palabra o frase para observar cómo un sistema algorítmico la fragmenta en tokens numéricos, calcula probabilidades y compone una imagen única que puedes iterar y descargar como creación propia.</p>
+    </section>
+
+    <section class="lab" aria-label="Chat y generador de imágenes">
+      <div class="chat-box">
+        <div class="chat-head">
+          <strong>Consola de tokenización e imagen</strong>
+          <span>Ejecución 100 % local en tu navegador</span>
+        </div>
+        <div class="chat-log" id="log" aria-live="polite">
+          <div class="msg">
+            <span class="msg-rol">Sistema</span>
+            <div class="msg-txt">Introduce una palabra o concepto (por ejemplo: <em>archivo</em>, <em>palimpsesto</em>, <em>ruina</em>). Descompondré tu entrada en tokens y generaré una composición algorítmica única.</div>
+          </div>
+        </div>
+        <div class="sugerencias">
+          <span class="sug-lbl">Probar:</span>
+          <button type="button" class="chip" data-w="palimpsesto">palimpsesto</button>
+          <button type="button" class="chip" data-w="archivo y memoria">archivo y memoria</button>
+          <button type="button" class="chip" data-w="ruina algorítmica">ruina algorítmica</button>
+          <button type="button" class="chip" data-w="captcha humano">captcha humano</button>
+        </div>
+        <form class="chat-form" id="form">
+          <div class="controles-fila">
+            <label for="temp">Aleatoriedad (temperatura): <strong id="temp-val">0.65</strong></label>
+            <input id="temp" type="range" min="0.10" max="1.00" step="0.05" value="0.65">
+          </div>
+          <div class="input-fila">
+            <input id="prompt" type="text" placeholder="Escribe una palabra o frase..." autocomplete="off" required>
+            <button type="submit" class="btn">Generar</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="visor">
+        <div class="visor-head">
+          <h2>Imagen generada</h2>
+          <span class="semilla" id="semilla-txt">semilla: —</span>
+        </div>
+        <canvas id="lienzo" width="800" height="800"></canvas>
+        <p class="ficha-img" id="ficha">Escribe una palabra en el chat para generar tu primera composición.</p>
+        <div class="visor-acciones">
+          <button type="button" class="btn btn-sec" id="iterar" disabled>Iterar de nuevo</button>
+          <button type="button" class="btn" id="descargar" disabled>Descargar PNG</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="critica" aria-label="Marco conceptual y opciones avanzadas">
+      <div>
+        <h3>1. Del CAPTCHA a la visión artificial</h3>
+        <p>El primer contacto masivo entre escritura humana y entrenamiento de máquinas fue el CAPTCHA (y luego reCAPTCHA): millones de personas transcribieron palabras borrosas de libros digitalizados y etiquetaron semáforos o fachadas para validar que no eran robots, alimentando bases de datos de visión por computador.</p>
+      </div>
+      <div>
+        <h3>2. Qué hace un token y qué es la predictibilidad</h3>
+        <p>Un modelo de lenguaje o de difusión no “entiende” la palabra <em>memoria</em>: la parte en subunidades (<strong>tokens</strong>) con un número entero, proyecta esos números en un espacio vectorial y predice qué fragmento o píxel es estadísticamente más probable. Al subir la <em>temperatura</em>, la máquina rompe su ruta predecible e introduce variación.</p>
+      </div>
+      <div>
+        <h3>3. Opciones avanzadas en tu computador (Hugging Face)</h3>
+        <p>Para experimentar con modelos neuronales reales sin depender de servidores comerciales, puedes descargar modelos abiertos desde <a href="https://huggingface.co/models" target="_blank" rel="noopener noreferrer">Hugging Face</a> y correrlos en local (por ejemplo con <code>Diffusers</code> en Python o <code>Transformers.js</code> en navegador).</p>
+        <p><strong>Ejemplo de prompt para probar:</strong> <em>“archival photograph fragments, black and white, high contrast, red geometric cut, Benjaminian montage”</em>.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const log = document.getElementById('log');
+    const form = document.getElementById('form');
+    const input = document.getElementById('prompt');
+    const tempInput = document.getElementById('temp');
+    const tempVal = document.getElementById('temp-val');
+    const canvas = document.getElementById('lienzo');
+    const ctx = canvas.getContext('2d');
+    const ficha = document.getElementById('ficha');
+    const semillaTxt = document.getElementById('semilla-txt');
+    const btnIterar = document.getElementById('iterar');
+    const btnDescargar = document.getElementById('descargar');
+
+    let ultimoPrompt = '';
+    let ultimaSemilla = 0;
+
+    tempInput.addEventListener('input', () => {
+      tempVal.textContent = Number(tempInput.value).toFixed(2);
+    });
+
+    // Tokenización pedagógica en sub-palabras con IDs deterministas
+    function tokenizar(texto) {
+      const palabras = texto.trim().split(/\s+/).filter(Boolean);
+      const lista = [];
+      for (const p of palabras) {
+        if (p.length <= 5) {
+          lista.push(p);
+        } else {
+          const corte = Math.ceil(p.length * 0.55);
+          lista.push(p.slice(0, corte), '##' + p.slice(corte));
+        }
+      }
+      return lista.map(t => {
+        let h = 2166136261;
+        for (let i = 0; i < t.length; i++) {
+          h ^= t.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return { texto: t, id: Math.abs(h) % 50257 };
+      });
+    }
+
+    // Generador pseudoaleatorio Mulberry32
+    function crearPRNG(seed) {
+      let a = seed >>> 0;
+      return function() {
+        a |= 0; a = a + 0x6D2B79F5 | 0;
+        let t = Math.imul(a ^ a >>> 15, 1 | a);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+    }
+
+    function dibujar(tokens, seed, temp, promptTexto) {
+      const rand = crearPRNG(seed);
+      const W = canvas.width, H = canvas.height;
+
+      // Fondo base
+      const fondoOscuro = rand() > 0.35;
+      ctx.fillStyle = fondoOscuro ? '#17181A' : '#F4F2ED';
+      ctx.fillRect(0, 0, W, H);
+
+      // Retícula algorítmica derivada del primer token
+      const cols = 4 + (tokens[0].id % 6);
+      const cellW = W / cols;
+      const cellH = H / cols;
+
+      // Capas de fragmentos por cada token
+      const pasos = Math.max(18, Math.round(28 * (0.4 + temp)));
+      for (let i = 0; i < pasos; i++) {
+        const tok = tokens[i % tokens.length];
+        const x = Math.floor(rand() * cols) * cellW + (rand() - 0.5) * temp * 60;
+        const y = Math.floor(rand() * cols) * cellH + (rand() - 0.5) * temp * 60;
+        const w = cellW * (0.5 + rand() * (1.2 + temp));
+        const h = cellH * (0.5 + rand() * (1.2 + temp));
+
+        const r = rand();
+        if (r < 0.16) {
+          ctx.fillStyle = 'rgba(176, 18, 27, ' + (0.35 + rand() * 0.55).toFixed(2) + ')';
+        } else if (r < 0.58) {
+          ctx.fillStyle = fondoOscuro
+            ? 'rgba(255, 255, 255, ' + (0.06 + rand() * 0.22).toFixed(2) + ')'
+            : 'rgba(23, 24, 26, ' + (0.08 + rand() * 0.25).toFixed(2) + ')';
+        } else {
+          ctx.fillStyle = 'rgba(10, 10, 12, ' + (0.35 + rand() * 0.5).toFixed(2) + ')';
+        }
+        ctx.fillRect(x, y, w, h);
+
+        // Micro-trama tipo imagen técnica / halftoning
+        if (tok.id % 2 === 0 && rand() > 0.4) {
+          ctx.strokeStyle = rand() > 0.7 ? '#B0121B' : (fondoOscuro ? 'rgba(255,255,255,0.22)' : 'rgba(23,24,26,0.25)');
+          ctx.lineWidth = 1;
+          ctx.strokeRect(x + 4, y + 4, Math.max(12, w - 8), Math.max(12, h - 8));
+        }
+      }
+
+      // Líneas de escaneo y coordenadas
+      ctx.strokeStyle = fondoOscuro ? 'rgba(255,255,255,0.14)' : 'rgba(23,24,26,0.14)';
+      ctx.lineWidth = 1;
+      for (let g = 1; g < cols; g++) {
+        ctx.beginPath(); ctx.moveTo(g * cellW, 0); ctx.lineTo(g * cellW, H); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, g * cellH); ctx.lineTo(W, g * cellH); ctx.stroke();
+      }
+
+      // Huella tipográfica de los tokens en el lienzo
+      ctx.font = '600 13px monospace';
+      tokens.slice(0, 6).forEach((t, idx) => {
+        ctx.fillStyle = idx % 2 === 0 ? '#B0121B' : (fondoOscuro ? '#FFFFFF' : '#17181A');
+        ctx.fillText('[' + t.id + '] ' + t.texto, 24 + (idx % 2) * 260, H - 64 + Math.floor(idx / 2) * 18);
+      });
+
+      // Sello discreto inferior
+      ctx.fillStyle = fondoOscuro ? 'rgba(255,255,255,0.65)' : 'rgba(23,24,26,0.65)';
+      ctx.font = '500 12px sans-serif';
+      ctx.fillText('Atlas Iconoclash · "' + promptTexto.slice(0, 36) + '" · semilla ' + seed, 24, 30);
+    }
+
+    function ejecutar(texto, forzarNuevaSemilla = true) {
+      const tokens = tokenizar(texto);
+      const temp = parseFloat(tempInput.value);
+      const base = tokens.reduce((acc, t) => acc + t.id, 0);
+      const seed = forzarNuevaSemilla
+        ? (base + Math.floor(Math.random() * 99999))
+        : base;
+
+      ultimoPrompt = texto;
+      ultimaSemilla = seed;
+
+      // Mensaje usuario
+      const mUser = document.createElement('div');
+      mUser.className = 'msg user';
+      mUser.innerHTML = '<span class="msg-rol">Tú</span><div class="msg-txt"></div>';
+      mUser.querySelector('.msg-txt').textContent = texto;
+      log.appendChild(mUser);
+
+      // Mensaje sistema con tokens
+      const mBot = document.createElement('div');
+      mBot.className = 'msg';
+      const tokHtml = tokens.map(t => `<span class="tok"><b>${t.texto}</b><small>#${t.id}</small></span>`).join('');
+      mBot.innerHTML = `<span class="msg-rol">Máquina (tokens → composición)</span><div class="msg-txt">Entrada fragmentada en <strong>${tokens.length}</strong> token(s) con temperatura <strong>${temp.toFixed(2)}</strong> y semilla <code>${seed}</code>:<div class="tokens">${tokHtml}</div></div>`;
+      log.appendChild(mBot);
+      log.scrollTop = log.scrollHeight;
+
+      dibujar(tokens, seed, temp, texto);
+      semillaTxt.textContent = 'semilla: ' + seed;
+      ficha.textContent = 'Pieza generada a partir de ' + tokens.length + ' token(s) · temperatura ' + temp.toFixed(2) + '. Puedes iterar otra variación o descargar el PNG.';
+      btnIterar.disabled = false;
+      btnDescargar.disabled = false;
+    }
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!input.value.trim()) return;
+      ejecutar(input.value.trim(), true);
+      input.value = '';
+    });
+
+    document.querySelectorAll('.chip').forEach(c => {
+      c.addEventListener('click', () => ejecutar(c.dataset.w, true));
+    });
+
+    btnIterar.addEventListener('click', () => {
+      if (ultimoPrompt) ejecutar(ultimoPrompt, true);
+    });
+
+    btnDescargar.addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.download = 'atlas-iconoclash-' + ultimaSemilla + '.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    });
+
+    // Estado inicial con ejemplo visible
+    dibujar(tokenizar('archivo'), 41029, 0.65, 'archivo');
+  </script>
+</body>
+</html>
