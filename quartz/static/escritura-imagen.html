@@ -1087,7 +1087,33 @@
       setTimeout(() => URL.revokeObjectURL(url), 1500);
     });
 
-    ejecutarIteracion(true);
+    // Cargar obra enviada desde Consola 2D ("Escribir desde esta obra")
+    let inicioDiferido = false;
+    try {
+      const params = new URLSearchParams(location.search);
+      const palUrl = params.get('palabra');
+      const rawObra = sessionStorage.getItem('atlas-iconoclash-obra');
+      if (rawObra) {
+        const obra = JSON.parse(rawObra);
+        if (obra && obra.palabra) inputPalabra.value = obra.palabra;
+        if (obra && obra.img) {
+          inicioDiferido = true;
+          const img = new Image();
+          img.onload = () => {
+            imagenCargada = img;
+            rasgosImagen.nombre = 'Obra de Consola 2D';
+            ejecutarIteracion(true);
+            estadoIter.textContent = `Obra cargada desde Consola 2D (“${limpiarPalabra(inputPalabra.value)}”).`;
+          };
+          img.onerror = () => ejecutarIteracion(true);
+          img.src = obra.img;
+        }
+      } else if (palUrl) {
+        inputPalabra.value = palUrl;
+      }
+    } catch (_) {}
+
+    if (!inicioDiferido) ejecutarIteracion(true);
   })();
   </script>
 </body>

@@ -1571,7 +1571,7 @@
     $('btn-escribir').addEventListener('click', () => {
       try { sessionStorage.setItem('atlas-iconoclash-obra', JSON.stringify({ palabra: actual.palabra, img: renderizar(actual).toDataURL('image/jpeg', 0.9) })); } catch (_) {}
       if (recorrido.length > 1 && !confirm('Vas a pasar al laboratorio de escritura y el recorrido se perderá. ¿Continuar?')) return;
-      location.href = 'escritura-imagen.html';
+      location.href = 'escritura-imagen.html?palabra=' + encodeURIComponent(actual.palabra || '');
     });
     $('btn-prompt').addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(promptDifusion(actual)); $('btn-prompt').textContent = 'Copiado'; }
