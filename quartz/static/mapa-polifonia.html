@@ -331,7 +331,7 @@
         <h1>Cartografías sonoras y <em>derivas algorítmicas</em></h1>
       </div>
       <div class="cab-lado">
-        <p class="lede">Mapa sonoro y visual de Colombia. Marca puntos o pega enlaces de Google Maps, adjunta fotografías y audios en cada estación (alojados en Hugging Face o en tu mapa particular local), alterna entre registros y genera cartografías y textos de deriva.</p>
+        <p class="lede">Cartografiar un territorio con sonidos e imágenes supone leer el espacio más allá de sus límites administrativos. Inspirado en la <em>deriva</em> y la <em>psicogeografía</em> de Guy Debord, este laboratorio explora cómo se construye la ciudad contemporánea entre el cuerpo que camina y las capas de datos de las ciudades algorítmicas: marca puntos en Colombia, adjunta registros visuales y sonoros, alterna o mezcla polifonías y genera cartografías y textos itinerantes.</p>
         <div class="ctrl-grupo">
           <a class="btn btn-sec" href="https://elverchaparro.com/">← Página principal</a>
           <a class="btn btn-sec" href="https://elverchaparro.com/laboratorio-creacion-artistica-algoritmica/">Sobre los laboratorios</a>
@@ -530,14 +530,34 @@
           </div>
         </article>
       </section>
+
+      <section aria-label="Marco conceptual: psicogeografía y ciudades algorítmicas" style="border-top:2px solid var(--tinta);padding:34px 0 36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;">
+        <div>
+          <h2 style="font-family:'Alegreya',Georgia,serif;font-weight:500;font-size:23px;line-height:1.15;margin-bottom:8px;">1. Cartografías sonoras y psicogeografía</h2>
+          <p style="font-size:15.5px;color:var(--gris);">A mediados del siglo XX, Guy Debord propuso la <em>psicogeografía</em> para estudiar cómo la arquitectura, las calles y las atmósferas urbanas afectan las emociones y los comportamientos de quienes las habitan. Su método era la <em>deriva</em>: recorrer la ciudad sin seguir la ruta útil del trabajo o el consumo, dejándose guiar por el azar, los cruces y la escucha. Una cartografía sonora traslada esa práctica al registro acústico para trazar un archivo vivo de campanas, tráfico, quebradas, voces y silencios situados.</p>
+        </div>
+        <div>
+          <h2 style="font-family:'Alegreya',Georgia,serif;font-weight:500;font-size:23px;line-height:1.15;margin-bottom:8px;">2. Nuevo urbanismo y ciudades algorítmicas</h2>
+          <p style="font-size:15.5px;color:var(--gris);">Hoy la experiencia urbana no depende solo del trazado físico de las calles. El nuevo urbanismo convive con ciudades algorítmicas gobernadas por aplicaciones de navegación, coordenadas GPS, sensores y sistemas de recomendación que deciden por dónde caminamos y qué lugares aparecen visibles. Frente a esa geometría optimizada, registrar un punto con su propia fotografía y sonido devuelve densidad histórica y cotidiana a cada coordenada.</p>
+        </div>
+        <div>
+          <h2 style="font-family:'Alegreya',Georgia,serif;font-weight:500;font-size:23px;line-height:1.15;margin-bottom:8px;">3. La deriva algorítmica</h2>
+          <p style="font-size:15.5px;color:var(--gris);">Hablar de deriva algorítmica significa usar el propio cálculo, las coordenadas y la mezcla polifónica para interrumpir el trayecto previsible. Al combinar puntos de Colombia en capas de color, superponer sonidos y traducir ese recorrido en una imagen cartográfica y un texto aleatorio, el algoritmo deja de ordenar el paso y se convierte en un instrumento para desviar la mirada y reescribir el territorio.</p>
+        </div>
+      </section>
+
+      <section aria-label="Autoría y arquitectura técnica" style="border-top:1px solid var(--filete-suave);padding:20px 0 28px;font-size:14.5px;color:var(--gris);">
+        <p style="margin-bottom:6px;color:var(--tinta);"><strong>Aplicación desarrollada por Elver Chaparro Cardozo · Versión 1.2</strong></p>
+        <p>Construida con HTML5, CSS3 y JavaScript (ES6+), mapa interactivo con <strong>Leaflet</strong> y teselas abiertas de <strong>OpenStreetMap</strong>, síntesis sonora mediante <strong>Web Audio API</strong>, renderizado cartográfico en <strong>Canvas 2D</strong>, publicación continua desde <strong>GitHub / GitHub Pages</strong> y almacenamiento multimedia abierto en <strong>Hugging Face Datasets</strong> (<a href="https://huggingface.co/Elvervisual" target="_blank" rel="noopener noreferrer" style="color:var(--rojo);">Elvervisual</a>).</p>
+      </section>
     </main>
   </div>
 
   <footer class="pie-sitio" aria-label="Información legal y licencias">
     <div class="wrap">
       <p><a href="https://elverchaparro.com/">Inicio</a> · <a href="https://elverchaparrolab.github.io/elver.chaparro-LAB/" target="_blank" rel="noreferrer noopener">Mi Jardín digital ↗</a> · <a href="https://elverchaparro.com/mapa-del-sitio/">Mapa del sitio y ayuda</a> · <a href="https://elverchaparro.com/politica-de-privacidad/">Política de privacidad y cookies</a></p>
-      <p>Tratamiento de datos y cookies: la aplicación funciona en GitHub Pages y en tu navegador (Leaflet, Web Audio API y Canvas) sin instalar cookies publicitarias; los mapas particulares exportados quedan en tu equipo o en Hugging Face Datasets bajo tu decisión.</p>
-      <p>© 2026 Elver Chaparro Cardozo · Investigación cualitativa · Estudios visuales · Contenidos bajo licencia <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noreferrer noopener">CC BY-NC-SA 4.0</a></p>
+      <p>Tratamiento de datos y cookies: esta aplicación se ejecuta localmente en tu navegador (Leaflet, Web Audio API y Canvas 2D) sin recopilar datos personales ni instalar cookies publicitarias o de rastreo; los mapas particulares, fotografías y audios exportados en formato .json permanecen bajo tu control en tu equipo o en los conjuntos de datos de Hugging Face que decidas publicar.</p>
+      <p>© 2026 Elver Chaparro Cardozo · Aplicación desarrollada por Elver Chaparro Cardozo (v1.2) · Contenidos bajo licencia <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noreferrer noopener">Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0)</a></p>
       <p class="pie-visitas"><img src="https://hits.sh/elverchaparro.com.svg?style=flat-square&amp;label=Visitas&amp;color=2E6B47&amp;labelColor=1E1F22" alt="Contador de visitas de elverchaparro.com" height="20" style="vertical-align:middle"></p>
     </div>
   </footer>
