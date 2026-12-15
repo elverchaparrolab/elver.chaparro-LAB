@@ -498,12 +498,12 @@
       </div>
       <div>
         <h3>2. Morfología y montaje visual</h3>
-        <p>Como en las mesas de montaje de Aby Warburg, reunir formas, fotografías y coordenadas fuera de un orden cronológico permite ver relaciones nuevas. En tiempos de posverdad y relatos automatizados, probar distintas morfologías visuales (veladuras, trazos gestuales, figuras y geometrías de distintos campos) ayuda a desarmar cómo se fabrica una imagen creíble y qué decisiones quedan detrás.</p>
+        <p>Como en los paneles del Atlas Mnemosyne de Aby Warburg, reunir formas, fotografías y coordenadas fuera de un orden cronológico permite ver relaciones nuevas. En tiempos de posverdad y relatos automatizados, probar distintas morfologías visuales (veladuras, trazos gestuales, figuras y geometrías de distintos campos) ayuda a desarmar cómo se fabrica una imagen creíble y qué decisiones quedan detrás.</p>
       </div>
       <div>
         <h3>3. Modelos neuronales reales y creación artística</h3>
         <p>En un modelo de difusión real, la imagen parte de ruido y se aclara paso a paso según las palabras que ingresas. Quien crea orienta ese proceso mediante prompts, guías, semillas o modelos afinados (<em>LoRA</em>), dentro de los sesgos propios de cada archivo de entrenamiento.</p>
-        <p>Este lienzo funciona directo en tu navegador. Si quieres pasar a modelos abiertos de difusión (como <em>FLUX</em> o <em>Stable Diffusion</em>, en flujos de texto a imagen o <em>Img2Img</em> y con complementos como <em>ControlNet</em>), puedes descargarlos desde <a href="https://huggingface.co/models" target="_blank" rel="noopener noreferrer">Hugging Face</a> y correrlos en local con <code>Diffusers</code>, <code>ComfyUI</code> o <code>Transformers.js</code>.</p>
+        <p>Este lienzo funciona directo en tu navegador. Si quieres pasar a modelos abiertos de difusión (como <em>FLUX</em> o <em>Stable Diffusion</em>, en flujos de texto a imagen o <em>Img2Img</em> y con complementos como <em>ControlNet</em>), puedes descargarlos desde <a href="https://huggingface.co/models" target="_blank" rel="noopener noreferrer">Hugging Face</a> y correrlos en local con <code>Diffusers</code> o <code>ComfyUI</code>.</p>
         <p><strong>Ejemplo de prompt:</strong> <em>“expressive abstract composition, sinuous organic forms, warm amber and crimson palette, archival texture”</em>.</p>
       </div>
     </section>
@@ -577,11 +577,19 @@
       { keys: ['archivo', 'memoria', 'palimpsesto', 'mapa', 'atlas', 'huella', 'fragmento', 'indice', 'tiempo', 'archive', 'memory', 'palimpsest', 'map', 'trace', 'fragment', 'index', 'time', 'grid', 'reticula'], muestras: ['archivo', 'memoria', 'palimpsesto', 'huella', 'archive', 'memory', 'palimpsest', 'trace'], temp: 0.55, sat: 75, etiqueta: 'neutra · montaje' }
     ];
 
+    // Raíces que deben coincidir como prefijo (alegr → alegría, alegre…)
+    const RAICES = ['alegr', 'celebr', 'happi', 'seren', 'respir', 'melancol', 'melanchol', 'contempla'];
+    function coincideClave(p, k) {
+      if (RAICES.includes(k) || k.length >= 7) return p.startsWith(k);
+      // Claves cortas: palabra completa o su plural (mar/mares, luz/luces)
+      return p === k || p === k + 's' || p === k + 'es' || (k.endsWith('z') && p === k.slice(0, -1) + 'ces');
+    }
+
     function detectarTermino(texto) {
       const norm = texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
       const palabras = norm.split(/[^a-z]+/).filter(Boolean);
       for (const item of LEXICO_EMOCIONAL) {
-        if (item.keys.some(k => palabras.some(p => p.startsWith(k)))) return item;
+        if (item.keys.some(k => palabras.some(p => coincideClave(p, k)))) return item;
       }
       return null;
     }
@@ -1373,7 +1381,7 @@
         dibujarGestualDeKooningPollock(W, H, tokens, rand, temp, sat, dens);
       }
 
-      aplicarTexturaMateria(W, H, tokens, rand, temp, sat, dens);
+      const texturaUsada = aplicarTexturaMateria(W, H, tokens, rand, temp, sat, dens);
 
       ctx.filter = 'none';
       ctx.globalCompositeOperation = 'overlay';
@@ -1382,7 +1390,7 @@
       if (pat) { ctx.fillStyle = pat; ctx.fillRect(0, 0, W, H); }
       ctx.restore();
 
-      ficha.textContent = 'Lenguaje: ' + formaActiva + ' · textura: ' + texturaActiva + ' · T=' + temp.toFixed(2) + ' · saturación ' + sat + '% · semilla #' + seed;
+      ficha.textContent = 'Lenguaje: ' + formaActiva + ' · textura: ' + texturaUsada + ' · T=' + temp.toFixed(2) + ' · saturación ' + sat + '% · semilla #' + seed;
       campoBaseCtx.clearRect(0, 0, W, H);
       campoBaseCtx.drawImage(canvas, 0, 0);
     }
@@ -1501,6 +1509,7 @@
         }
       }
       ctx.restore();
+      return tex;
     }
 
     function ejecutar(texto, forzarNuevaSemilla = true, aplicarDiccionario = true) {
