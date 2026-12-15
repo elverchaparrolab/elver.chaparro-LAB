@@ -300,6 +300,9 @@
       .mesa-principal { grid-template-columns: 1fr; }
       .visor-compacto { position: static; max-width: 420px; }
     }
+    @media (max-width: 900px) {
+      .btn, .campo-ui input[type="text"], .campo-ui select, .visor-acciones-fila select { min-height: 44px; }
+    }
     @media (max-width: 640px) {
       .wrap { padding: 0 14px; }
       .panel-entradas { grid-template-columns: 1fr; }
@@ -605,18 +608,46 @@
       return { modo: modos[modoIdx], figuras, pal };
     }
 
-    // Léxico y matrices literarias ampliadas
+    // Léxico y matrices literarias ampliadas con concordancia de género y número
     const LEX = {
       sustantivos: [
-        'archivo', 'margen', 'tinta', 'sombra', 'cicatriz', 'mesa', 'huella', 'vidrio', 'polvo',
-        'retícula', 'voz', 'relámpago', 'pliego', 'memoria', 'fractura', 'lente', 'eco', 'paso',
-        'cuerpo', 'ciudad', 'bosque', 'código', 'piedra', 'ventana', 'mapa', 'gesto', 'página',
-        'espejo', 'hilo', 'cartografía', 'silencio', 'bruma', 'estación', 'pulso', 'umbral', 'signo'
+        { w: 'archivo', g: 'm' }, { w: 'margen', g: 'm' }, { w: 'tinta', g: 'f' }, { w: 'sombra', g: 'f' },
+        { w: 'cicatriz', g: 'f' }, { w: 'mesa', g: 'f' }, { w: 'huella', g: 'f' }, { w: 'vidrio', g: 'm' },
+        { w: 'polvo', g: 'm' }, { w: 'retícula', g: 'f' }, { w: 'voz', g: 'f' }, { w: 'relámpago', g: 'm' },
+        { w: 'pliego', g: 'm' }, { w: 'memoria', g: 'f' }, { w: 'fractura', g: 'f' }, { w: 'lente', g: 'm' },
+        { w: 'eco', g: 'm' }, { w: 'paso', g: 'm' }, { w: 'cuerpo', g: 'm' }, { w: 'ciudad', g: 'f' },
+        { w: 'bosque', g: 'm' }, { w: 'código', g: 'm' }, { w: 'piedra', g: 'f' }, { w: 'ventana', g: 'f' },
+        { w: 'mapa', g: 'm' }, { w: 'gesto', g: 'm' }, { w: 'página', g: 'f' }, { w: 'espejo', g: 'm' },
+        { w: 'hilo', g: 'm' }, { w: 'cartografía', g: 'f' }, { w: 'silencio', g: 'm' }, { w: 'bruma', g: 'f' },
+        { w: 'estación', g: 'f' }, { w: 'pulso', g: 'm' }, { w: 'umbral', g: 'm' }, { w: 'signo', g: 'm' }
       ],
       adjetivos: [
-        'precario', 'lento', 'áspero', 'abierto', 'mudo', 'férreo', 'nocturno', 'mínimo', 'tenso',
-        'legible', 'roto', 'antiguo', 'vivo', 'turbio', 'nítido', 'seco', 'errante', 'profundo',
-        'exacto', 'húmedo', 'anónimo', 'invisible', 'obstinado', 'lateral', 'breve', 'desnudo'
+        { m: 'precario', f: 'precaria', mp: 'precarios', fp: 'precarias' },
+        { m: 'lento', f: 'lenta', mp: 'lentos', fp: 'lentas' },
+        { m: 'áspero', f: 'áspera', mp: 'ásperos', fp: 'ásperas' },
+        { m: 'abierto', f: 'abierta', mp: 'abiertos', fp: 'abiertas' },
+        { m: 'mudo', f: 'muda', mp: 'mudos', fp: 'mudas' },
+        { m: 'férreo', f: 'férrea', mp: 'férreos', fp: 'férreas' },
+        { m: 'nocturno', f: 'nocturna', mp: 'nocturnos', fp: 'nocturnas' },
+        { m: 'mínimo', f: 'mínima', mp: 'mínimos', fp: 'mínimas' },
+        { m: 'tenso', f: 'tensa', mp: 'tensos', fp: 'tensas' },
+        { m: 'legible', f: 'legible', mp: 'legibles', fp: 'legibles' },
+        { m: 'roto', f: 'rota', mp: 'rotos', fp: 'rotas' },
+        { m: 'antiguo', f: 'antigua', mp: 'antiguos', fp: 'antiguas' },
+        { m: 'vivo', f: 'viva', mp: 'vivos', fp: 'vivas' },
+        { m: 'turbio', f: 'turbia', mp: 'turbios', fp: 'turbias' },
+        { m: 'nítido', f: 'nítida', mp: 'nítidos', fp: 'nítidas' },
+        { m: 'seco', f: 'seca', mp: 'secos', fp: 'secas' },
+        { m: 'errante', f: 'errante', mp: 'errantes', fp: 'errantes' },
+        { m: 'profundo', f: 'profunda', mp: 'profundos', fp: 'profundas' },
+        { m: 'exacto', f: 'exacta', mp: 'exactos', fp: 'exactas' },
+        { m: 'húmedo', f: 'húmeda', mp: 'húmedos', fp: 'húmedas' },
+        { m: 'anónimo', f: 'anónima', mp: 'anónimos', fp: 'anónimas' },
+        { m: 'invisible', f: 'invisible', mp: 'invisibles', fp: 'invisibles' },
+        { m: 'obstinado', f: 'obstinada', mp: 'obstinados', fp: 'obstinadas' },
+        { m: 'lateral', f: 'lateral', mp: 'laterales', fp: 'laterales' },
+        { m: 'breve', f: 'breve', mp: 'breves', fp: 'breves' },
+        { m: 'desnudo', f: 'desnuda', mp: 'desnudos', fp: 'desnudas' }
       ],
       verbos: [
         'inscribe', 'corta', 'guarda', 'tiembla', 'revela', 'desarma', 'sostiene', 'cruza', 'borra',
@@ -628,6 +659,11 @@
         'entre dos pliegos sin numerar', 'en el borde de la fotografía', 'sobre el muro húmedo',
         'al final de la calle vacía', 'en la memoria del disco', 'frente al archivo abierto'
       ],
+      lugaresDestino: [
+        'la mesa de montaje', 'el vidrio esmerilado', 'la lámpara fría',
+        'el borde de la fotografía', 'el muro húmedo', 'la calle vacía',
+        'la memoria del disco', 'el archivo abierto'
+      ],
       sonidos: {
         silencio: ['un silencio de papel', 'la quietud del cuarto', 'el peso mudo de la tinta'],
         urbano: ['un motor lejano en la avenida', 'el roce metálico del tráfico', 'voces sueltas bajo la lluvia'],
@@ -635,6 +671,13 @@
         interestelar: ['un zumbido de estática solar', 'el pulso grave de una órbita', 'un eco suspendido en el vacío']
       }
     };
+
+    const artDef = (s) => (s.g === 'f' ? 'la ' : 'el ') + s.w;
+    const artIndef = (s) => (s.g === 'f' ? 'una ' : 'un ') + s.w;
+    const deArt = (s) => (s.g === 'f' ? 'de la ' : 'del ') + s.w;
+    const aArt = (s) => (s.g === 'f' ? 'a la ' : 'al ') + s.w;
+    const adj = (a, s) => a[s.g];
+    const cap = (txt) => txt[0].toUpperCase() + txt.slice(1);
 
     function construirVerso(rng, palabra, modoSon, coord, ancho) {
       const s1 = pick(LEX.sustantivos, rng);
@@ -646,14 +689,14 @@
       const latTxt = coord.lat.toFixed(2) + '°';
 
       const plantillas = [
-        () => `Sobre la ${s1} ${a1}, ${palabra} ${v1} ${lug}`,
-        () => `No es ${s1} sino ${s2}: lo que ${v1} ${sonTxt}`,
-        () => `Cada línea en ${latTxt} ${v1} un ${s1} ${a1}`,
-        () => `Donde ${palabra} calla, la ${s2} ${v1} su propio ${s1}`,
-        () => `${s1[0].toUpperCase() + s1.slice(1)} y ${s2} se cruzan sin pedir permiso`,
-        () => `Alguien dejó ${sonTxt} pegado a la ${s1}`,
-        () => `Volver a ${palabra} es leer otra vez el ${s2} ${a1}`,
-        () => `Un trazo ${a1} ${v1} la distancia entre ${s1} y ${s2}`
+        () => `Sobre ${artDef(s1)} ${adj(a1, s1)}, ${palabra} ${v1} ${lug}`,
+        () => `No es ${s1.w} sino ${s2.w}: lo que ${v1} ${sonTxt}`,
+        () => `Cada línea en ${latTxt} ${v1} ${artIndef(s1)} ${adj(a1, s1)}`,
+        () => `Donde ${palabra} calla, ${artDef(s2)} ${v1} ${s1.g === 'f' ? 'su propia ' : 'su propio '}${s1.w}`,
+        () => `${cap(s1.w)} y ${s2.w} se cruzan sin pedir permiso`,
+        () => `Alguien dejó ${sonTxt} pegado ${aArt(s1)}`,
+        () => `Volver a ${palabra} es leer otra vez ${artDef(s2)} ${adj(a1, s2)}`,
+        () => `Un trazo ${a1.m} ${v1} la distancia entre ${s1.w} y ${s2.w}`
       ];
       let v = pick(plantillas, rng)();
       if (ancho === 'corto') {
@@ -737,7 +780,7 @@
       const limiteMax = 995;
 
       const aperturas = [
-        `La primera vez que apareció la palabra «${palabra}» en el registro, la mesa estaba cubierta de pruebas descartadas y recortes sin fecha.`,
+        `La primera vez que apareció la palabra “${palabra}” en el registro, la mesa estaba cubierta de pruebas descartadas y recortes sin fecha.`,
         `Nadie recordaba quién había traído esa imagen al taller, pero bastó fijar la coordenada ${coord.lat.toFixed(3)}, ${coord.lon.toFixed(3)} para que el archivo empezara a reordenarse.`,
         `Sobre la lámina de ${metaImg.modo.toLowerCase()}, ${sonDesc} marcaba el ritmo de una lectura que nadie había previsto.`
       ];
@@ -758,13 +801,14 @@
           const a2 = pick(LEX.adjetivos, rng);
           const v1 = pick(LEX.verbos, rng);
           const lug = pick(LEX.lugares, rng);
+          const lugDest = pick(LEX.lugaresDestino, rng);
           const moldes = [
-            `Cada vez que el sistema recalculaba la posición de ${s1}, un detalle ${a1} emergía ${lug} y contradecía la versión anterior.`,
-            `Quien miraba la escena desde el borde notaba cómo ${palabra} ${v1} la superficie del ${s2}, dejando apenas un rastro ${a2}.`,
-            `No se trataba de ilustrar un recuerdo previo, sino de comprobar qué ocurre cuando una máquina ${v1} ${sonDesc} junto a un ${s1} ${a1}.`,
-            `En la carpeta siguiente aparecían anotaciones al margen: fechas tachadas, medidas de ${s2} y preguntas sobre si la ${s1} pertenecía al mismo cuerpo o a otro montaje.`,
-            `A medida que avanzaba la iteración número ${iteracion}, las líneas del fondo parecían desplazarse hacia ${lug}, como si el archivo buscara otra forma de decir «${palabra}».`,
-            `El investigador anotó en su cuaderno que ninguna imagen permanece quieta cuando se la somete a una lectura ${a2}: siempre queda una hendidura por donde entra otra historia.`
+            `Cada vez que el sistema recalculaba la posición ${deArt(s1)}, un detalle ${a1.m} emergía ${lug} y contradecía la versión anterior.`,
+            `Quien miraba la escena desde el borde notaba cómo ${palabra} ${v1} la superficie ${deArt(s2)}, dejando apenas un rastro ${a2.m}.`,
+            `Una máquina ${v1} ${sonDesc} junto a ${artIndef(s1)} ${adj(a1, s1)}, y ese cruce bastaba para alterar la memoria del archivo.`,
+            `En la carpeta siguiente aparecían anotaciones al margen: fechas tachadas, medidas de ${s2.w} y preguntas sobre si ${artDef(s1)} pertenecía al mismo cuerpo o a otro montaje.`,
+            `A medida que avanzaba la iteración ${iteracion}, las líneas del fondo parecían desplazarse hacia ${lugDest}, como si el archivo buscara otra forma de decir “${palabra}”.`,
+            `El investigador anotó en su cuaderno que ninguna imagen permanece quieta cuando se la somete a una lectura ${a2.f}: siempre queda una hendidura por donde entra otra historia.`
           ];
           const fr = pick(moldes, rng);
           const nPal = fr.split(/\s+/).length;
@@ -782,7 +826,7 @@
         palabrasTotales += cierre.split(/\s+/).length;
       }
 
-      tituloActual = `Relato desde «${palabra}»`;
+      tituloActual = `Relato desde “${palabra}”`;
       metaGenero.textContent = 'Relato / minificción (hasta 1000 palabras)';
       metaNorma.textContent = 'Prosa narrativa de montaje';
       metaConteo.textContent = `${palabrasTotales} palabras · ${parrafos.length} párrafos`;
@@ -820,19 +864,19 @@
         const voz = voces[i % voces.length];
 
         const giros = [
-          `El ${s1} ${a1} bebe tinta de un reloj sin agujas mientras ${palabra} ${v1} la cerradura.`,
-          `Una escalera de ${s2} sube hacia ${son} y deja caer llaves ${a2}s sobre el mantel.`,
+          `${cap(artDef(s1))} ${adj(a1, s1)} bebe tinta de un reloj sin agujas mientras ${palabra} ${v1} la cerradura.`,
+          `Una escalera de ${s2.w} sube hacia ${son} y deja caer llaves ${a2.fp} sobre el mantel.`,
           `En la latitud ${coord.lat.toFixed(1)}, los pájaros de vidrio ${v1}n cartas que nadie escribió.`,
-          `Quien abre la caja encuentra ${s1} vestido de invierno y una frase cortada a la mitad: «${palabra}».`,
-          `El espejo ${a1} prefiere recordar ${s2} antes que repetir el rostro del visitante.`,
-          `Bajo la lluvia de ${s1}, un telegrama ${a2} anuncia que ${son} ha cambiado de dueño.`
+          `Quien abre la caja encuentra ${artIndef(s1)} ${s1.g === 'f' ? 'vestida' : 'vestido'} de invierno y una frase cortada a la mitad: “${palabra}”.`,
+          `El espejo ${a1.m} prefiere recordar ${artDef(s2)} antes que repetir el rostro del visitante.`,
+          `Bajo la lluvia de ${s1.w}, un telegrama ${a2.m} anuncia que ${son} ha cambiado de dueño.`
         ];
         const texto = pick(giros, rng);
         totalPalabras += texto.split(/\s+/).length;
         fragmentos.push({ voz, texto });
       }
 
-      tituloActual = `Cadáver exquisito · «${palabra}»`;
+      tituloActual = `Cadáver exquisito · “${palabra}”`;
       metaGenero.textContent = 'Cadáver exquisito extenso';
       metaNorma.textContent = 'Yuxtaposición surrealista a cuatro voces';
       metaConteo.textContent = `${totalPalabras} palabras · ${fragmentos.length} fragmentos`;
@@ -1043,18 +1087,6 @@
       setTimeout(() => URL.revokeObjectURL(url), 1500);
     });
 
-    // Obra que llega desde la Consola: se usa una vez y se borra
-    let obraConsola = null;
-    try {
-      obraConsola = JSON.parse(sessionStorage.getItem('atlas-iconoclash-obra'));
-      sessionStorage.removeItem('atlas-iconoclash-obra');
-    } catch (_) {}
-    if (obraConsola && obraConsola.palabra) inputPalabra.value = obraConsola.palabra;
-    if (obraConsola && /^data:image\//.test(obraConsola.img || '')) {
-      const img = new Image();
-      img.onload = () => { imagenCargada = img; rasgosImagen.nombre = 'obra de la Consola'; ejecutarIteracion(true); };
-      img.src = obraConsola.img;
-    }
     ejecutarIteracion(true);
   })();
   </script>
