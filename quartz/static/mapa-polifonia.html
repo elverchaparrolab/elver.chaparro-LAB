@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cartografías sonoras y derivas algorítmicas · Art-Lab Algorítmico · Elver Chaparro Cardozo</title>
+  <title>Cartografías sonoras y derivas algorítmicas | Art-Lab Algorítmico</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
@@ -326,9 +326,12 @@
 <body>
   <div class="wrap">
     <header class="cab">
-      <div>
-        <p class="eyebrow">04 / Atlas Iconoclash · GitHub + Hugging Face</p>
-        <h1>Cartografías sonoras y <em>derivas algorítmicas</em></h1>
+      <div style="display:flex;align-items:flex-start;gap:16px;">
+        <a href="https://elverchaparro.com/" aria-label="Volver a Elver Chaparro Cardozo" style="flex:0 0 auto;display:inline-flex;align-items:center;"><img src="https://elverchaparro.com/wp-content/uploads/2026/12/logo-rostro-rojo.png?w=112" width="56" height="56" alt="Elver Chaparro Cardozo" style="border-radius:50%;display:block;"></a>
+        <div>
+          <p class="eyebrow">04 / Atlas Iconoclash, GitHub y Hugging Face</p>
+          <h1>Cartografías sonoras y <em>derivas algorítmicas</em></h1>
+        </div>
       </div>
       <div class="cab-lado">
         <p class="lede">Cartografiar un territorio con sonidos e imágenes supone leer el espacio más allá de sus límites administrativos. Inspirado en la <em>deriva</em> y la <em>psicogeografía</em> de Guy Debord, este laboratorio explora cómo se construye la ciudad contemporánea entre el cuerpo que camina y las capas de datos de las ciudades algorítmicas: marca puntos en cualquier lugar del mapa, adjunta registros visuales y sonoros, alterna o mezcla polifonías y genera cartografías y textos itinerantes.</p>
@@ -342,7 +345,7 @@
     </header>
 
     <main>
-      <section class="zona-top" aria-label="Mapa de Colombia y ficha del punto">
+      <section class="zona-top" aria-label="Mapa y ficha del punto">
         <div class="caja">
           <div class="caja-head">
             <h2>1. Mapa y recorrido</h2>
@@ -434,7 +437,7 @@
       <section class="zona-media" aria-label="Alternador de puntos, mapa particular y polifonía">
         <div class="caja">
           <div class="caja-head">
-            <h2>Puntos registrados · Alternar audios</h2>
+            <h2>Puntos registrados y alternador de audios</h2>
             <select id="filtro-cat" aria-label="Filtrar puntos por categoría" style="width:auto;min-width:150px;">
               <option value="Todos">Todas las categorías</option>
               <option value="Urbano">Urbano</option>
@@ -546,12 +549,19 @@
         </div>
       </section>
 
-      <section aria-label="Autoría y arquitectura técnica" style="border-top:1px solid var(--filete-suave);padding:20px 0 28px;font-size:14.5px;color:var(--gris);">
-        <p style="margin-bottom:6px;color:var(--tinta);"><strong>Aplicación desarrollada por Elver Chaparro Cardozo · Versión 1.2</strong></p>
-        <p>Construida con HTML5, CSS3 y JavaScript (ES6+), mapa interactivo con <strong>Leaflet</strong> y teselas abiertas de <strong>OpenStreetMap</strong>, síntesis sonora mediante <strong>Web Audio API</strong>, renderizado cartográfico en <strong>Canvas 2D</strong>, publicación continua desde <strong>GitHub / GitHub Pages</strong> y almacenamiento multimedia abierto en <strong>Hugging Face Datasets</strong> (<a href="https://huggingface.co/Elvervisual" target="_blank" rel="noopener noreferrer" style="color:var(--rojo);">Elvervisual</a>).</p>
+      <section aria-label="Autoría y herramientas especializadas" style="border-top:1px solid var(--filete-suave);padding:20px 0 28px;font-size:14.5px;color:var(--gris);">
+        <p style="margin-bottom:6px;color:var(--tinta);"><strong>Aplicación desarrollada por Elver Chaparro Cardozo, versión 1.2</strong></p>
+        <p>Software y herramientas especializadas: HTML5, CSS3, JavaScript (ES6+), cartografía interactiva con <strong>Leaflet</strong> y teselas abiertas de <strong>OpenStreetMap</strong>, síntesis sonora mediante <strong>Web Audio API</strong>, renderizado gráfico en <strong>Canvas 2D</strong>, publicación en <strong>GitHub Pages</strong> y repositorio multimedia abierto en <strong>Hugging Face Datasets</strong> (<a href="https://huggingface.co/Elvervisual" target="_blank" rel="noopener noreferrer" style="color:var(--rojo);">Elvervisual</a>).</p>
       </section>
     </main>
   </div>
+
+  <section aria-label="Franja editorial" style="background:#992B25;color:#FFFFFF;padding:38px 24px;text-align:center;">
+    <div class="wrap">
+      <blockquote style="font-family:'Alegreya',Georgia,serif;font-size:clamp(22px,2.8vw,32px);line-height:1.25;max-width:36ch;margin:0 auto 10px;font-weight:500;">“Registrar un punto con su propia fotografía y sonido devuelve densidad histórica y cotidiana a cada coordenada.”</blockquote>
+      <p style="font-family:ui-monospace,monospace;font-size:11.5px;letter-spacing:0.1em;text-transform:uppercase;opacity:0.88;">Art-Lab Algorítmico, Elver Chaparro Cardozo</p>
+    </div>
+  </section>
 
   <footer class="pie-sitio" aria-label="Información legal y licencias">
     <div class="wrap">
