@@ -10,14 +10,14 @@
   <style>
     :root {
       --blanco: #FFFFFF;
-      --papel: #F4F2ED;
       --tinta: #17181A;
       --gris: #55585E;
       --rojo: #992B25;
       --rojo-osc: #7A201B;
-      --filete: #C9C5BB;
+      --filete: #17181A;
+      --filete-suave: #D4D1C8;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
     html, body {
       width: 100%;
       min-height: 100%;
@@ -30,53 +30,63 @@
       -webkit-font-smoothing: antialiased;
     }
     a { color: var(--rojo); text-underline-offset: 4px; }
-    .wrap { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
 
-    /* Cabecera editorial fiel a elverchaparro.com */
+    /* Cabecera brutalista-editorial: blanco puro, filete duro 2px y asimetría tipográfica */
     .cab {
-      padding: 24px 0 18px;
-      border-bottom: 1px solid var(--filete);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 20px;
-      flex-wrap: wrap;
+      padding: 28px 0 22px;
+      border-bottom: 2px solid var(--tinta);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
+      gap: 28px;
+      align-items: end;
     }
     .eyebrow {
-      font-size: 13px;
+      font-family: ui-monospace, monospace;
+      font-size: 11.5px;
       color: var(--rojo);
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
     h1 {
       font-family: "Alegreya", Georgia, serif;
       font-weight: 500;
-      font-size: clamp(32px, 3.8vw, 46px);
-      line-height: 1.04;
-      letter-spacing: -0.015em;
-      margin-bottom: 8px;
+      font-size: clamp(36px, 4.6vw, 58px);
+      line-height: 0.96;
+      letter-spacing: -0.02em;
+      margin-bottom: 0;
     }
     h1 em { color: var(--rojo); font-style: italic; font-weight: 700; }
-    .lede { font-size: 17px; color: var(--gris); max-width: 74ch; }
+    .cab-lado {
+      border-left: 2px solid var(--tinta);
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .lede { font-size: 16px; line-height: 1.48; color: var(--tinta); }
 
     /* Escenario WebGL2 */
-    .taller-webgl { padding: 24px 0 34px; }
+    .taller-webgl { padding: 24px 0 36px; }
     .barra-sup {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      padding: 12px 14px;
-      border: 1px solid var(--filete);
+      padding: 10px 14px;
+      border: 2px solid var(--tinta);
       border-bottom: 0;
-      background: var(--papel);
+      background: var(--blanco);
     }
     .hud-stat {
       font-family: ui-monospace, monospace;
-      font-size: 12.5px;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       color: var(--gris);
     }
     .hud-stat strong { color: var(--tinta); }
@@ -88,11 +98,11 @@
       flex-wrap: wrap;
     }
     .barra-palabra input[type="text"] {
-      min-height: 40px;
+      min-height: 38px;
       padding: 6px 10px;
       font-family: inherit;
       font-size: 15.5px;
-      border: 1px solid var(--tinta);
+      border: 1.5px solid var(--tinta);
       background: var(--blanco);
       color: var(--tinta);
       width: 210px;
@@ -102,7 +112,7 @@
       accent-color: var(--rojo);
       cursor: pointer;
     }
-    .lbl-mini { font-size: 13.5px; color: var(--gris); font-weight: 700; }
+    .lbl-mini { font-family: ui-monospace, monospace; font-size: 12px; color: var(--tinta); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
 
     .escena-campo {
       position: relative;
@@ -110,7 +120,7 @@
       height: 74vh;
       min-height: 480px;
       max-height: 820px;
-      border: 1px solid var(--tinta);
+      border: 2px solid var(--tinta);
       background: #17181A;
       overflow: hidden;
       user-select: none;
@@ -190,20 +200,22 @@
       gap: 10px;
       flex-wrap: wrap;
       padding: 12px 14px;
-      border: 1px solid var(--filete);
+      border: 2px solid var(--tinta);
       border-top: 0;
       background: var(--blanco);
     }
-    .ctrl-grupo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ctrl-grupo { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
     .btn {
       background: var(--rojo);
       color: #FFFFFF;
-      border: 1px solid var(--rojo);
-      padding: 8px 15px;
-      min-height: 40px;
-      font-family: inherit;
-      font-size: 14.5px;
+      border: 1.5px solid var(--rojo);
+      padding: 8px 16px;
+      min-height: 38px;
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
@@ -212,31 +224,39 @@
       justify-content: center;
     }
     .btn:hover { background: var(--rojo-osc); border-color: var(--rojo-osc); }
-    .btn-sec { background: var(--blanco); color: var(--tinta); border: 1px solid var(--tinta); font-weight: 500; }
-    .btn-sec:hover { background: var(--papel); }
+    .btn-sec {
+      background: var(--blanco);
+      color: var(--tinta);
+      border: 1.5px solid var(--tinta);
+      font-weight: 600;
+    }
+    .btn-sec:hover { background: var(--tinta); color: #FFFFFF; }
     .btn-sec.activo { background: var(--rojo); color: #FFFFFF; border-color: var(--rojo); font-weight: 700; }
 
     .select-ui {
-      min-height: 40px;
+      min-height: 38px;
       padding: 6px 10px;
-      font-family: inherit;
-      font-size: 14px;
-      border: 1px solid var(--tinta);
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      border: 1.5px solid var(--tinta);
       background: var(--blanco);
       color: var(--tinta);
       cursor: pointer;
     }
     .estado-voz {
       width: 100%;
-      font-size: 13.5px;
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
       color: var(--gris);
-      padding-top: 4px;
+      padding-top: 8px;
+      border-top: 1px solid var(--filete-suave);
     }
 
     /* Galería de instantes + Hugging Face */
     .galeria-editorial {
-      padding: 34px 0 38px;
-      border-top: 1px solid var(--filete);
+      padding: 36px 0 40px;
+      border-top: 2px solid var(--tinta);
     }
     .galeria-head {
       display: flex;
@@ -244,15 +264,15 @@
       align-items: flex-end;
       gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
     .galeria-head h2 {
       font-family: "Alegreya", Georgia, serif;
       font-weight: 500;
-      font-size: 28px;
-      line-height: 1.1;
+      font-size: 30px;
+      line-height: 1.05;
     }
-    .galeria-sub { font-size: 16px; color: var(--gris); margin-top: 4px; max-width: 72ch; }
+    .galeria-sub { font-size: 16px; color: var(--gris); margin-top: 6px; max-width: 72ch; }
 
     .hf-bar {
       display: flex;
@@ -260,39 +280,39 @@
       gap: 8px;
       align-items: center;
       padding: 12px 14px;
-      border: 1px solid var(--filete);
-      background: var(--papel);
+      border: 1.5px solid var(--tinta);
+      background: var(--blanco);
       margin-bottom: 20px;
     }
     .hf-bar input[type="url"] {
       flex: 1 1 260px;
       min-width: 0;
-      min-height: 40px;
+      min-height: 38px;
       background: var(--blanco);
-      border: 1px solid var(--tinta);
+      border: 1.5px solid var(--tinta);
       color: var(--tinta);
       padding: 6px 10px;
-      font-family: inherit;
-      font-size: 14px;
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
     }
     .hf-estado { width: 100%; font-size: 13.5px; color: var(--gris); }
 
     .galeria-vacia {
-      border: 1px dashed var(--filete);
+      border: 1.5px dashed var(--tinta);
       padding: 24px 18px;
       text-align: center;
       font-size: 16px;
       color: var(--gris);
-      background: var(--papel);
+      background: var(--blanco);
     }
     .galeria-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 18px;
+      gap: 20px;
     }
     .lamina-card {
       background: var(--blanco);
-      border: 1px solid var(--filete);
+      border: 1.5px solid var(--tinta);
       display: flex;
       flex-direction: column;
     }
@@ -302,37 +322,45 @@
       object-fit: cover;
       display: block;
       background: #17181A;
-      border-bottom: 1px solid var(--filete);
+      border-bottom: 1.5px solid var(--tinta);
     }
     .lamina-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .lamina-meta { font-family: ui-monospace, monospace; font-size: 12px; color: var(--rojo); font-weight: 700; }
+    .lamina-meta { font-family: ui-monospace, monospace; font-size: 11.5px; color: var(--rojo); font-weight: 700; text-transform: uppercase; }
     .lamina-prompt { font-size: 14.5px; line-height: 1.42; color: var(--gris); }
     .lamina-acciones { margin-top: auto; padding-top: 6px; display: flex; gap: 8px; flex-wrap: wrap; }
-    .lamina-acciones .btn { min-height: 34px; padding: 4px 10px; font-size: 13px; }
+    .lamina-acciones .btn { min-height: 34px; padding: 4px 10px; font-size: 11.5px; }
 
     /* Marco académico: arte poshumano, interacciones algorítmicas y estéticas WebGL */
     .critica {
-      border-top: 1px solid var(--filete);
-      padding: 36px 0 40px;
+      border-top: 2px solid var(--tinta);
+      padding: 36px 0 42px;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 28px;
     }
+    .critica > div {
+      border-top: 3px solid var(--rojo);
+      padding-top: 14px;
+    }
     .critica h2 {
       font-family: "Alegreya", Georgia, serif;
       font-weight: 500;
-      font-size: 22px;
-      line-height: 1.15;
+      font-size: 23px;
+      line-height: 1.12;
       margin-bottom: 10px;
       color: var(--tinta);
     }
     .critica p { font-size: 16px; line-height: 1.58; color: var(--gris); }
-    @media (max-width: 900px) { .critica { grid-template-columns: 1fr; gap: 22px; } }
+    @media (max-width: 900px) {
+      .cab { grid-template-columns: 1fr; gap: 16px; }
+      .cab-lado { border-left: 0; border-top: 2px solid var(--tinta); padding-left: 0; padding-top: 14px; }
+      .critica { grid-template-columns: 1fr; gap: 22px; }
+    }
 
     /* Cita breve */
     .ficha-editorial {
-      padding: 22px 0;
-      border-top: 1px solid var(--filete);
+      padding: 20px 0;
+      border-top: 1px solid var(--filete-suave);
     }
     .ficha-cita {
       font-family: "Alegreya", Georgia, serif;
@@ -341,10 +369,10 @@
       color: var(--gris);
     }
 
-    /* Franja inferior institucional / legal coherente con elverchaparro.com */
+    /* Franja inferior institucional / legal sobre blanco puro con filete duro */
     .pie-sitio {
-      background: var(--papel);
-      border-top: 1px solid var(--filete);
+      background: var(--blanco);
+      border-top: 2px solid var(--tinta);
       padding: 28px 0 40px;
       text-align: center;
       font-size: 14.5px;
@@ -374,12 +402,12 @@
   <div class="wrap">
     <header class="cab">
       <div>
-        <p class="eyebrow">Atlas Iconoclash · Laboratorio de creación artística algorítmica</p>
+        <p class="eyebrow">01 / Atlas Iconoclash · Art-Lab Algorítmico</p>
         <h1>Palimpsesto · Campo <em>WebGL</em></h1>
-        <p class="lede">Este campo no entrega imágenes fijas, sino que acumula lo que ocurre sobre él: cada gesto, palabra, voz y paisaje sonoro deja una huella en una ubicación distinta del espacio, con su propia intensidad, color y tipo de onda. Al archivar un instante en PNG, JPG, TIFF o formato de impresión, fijas un corte irrepetible de ese proceso y reúnes tu propia serie para guardarla en el servidor de imágenes y datasets de Hugging Face.</p>
       </div>
-      <div class="ctrl-grupo">
-        <a class="btn btn-sec" href="tokens-imagen.html">Abrir consola 2D →</a>
+      <div class="cab-lado">
+        <p class="lede">Este campo no entrega imágenes fijas: acumula gestos, palabras, voz y sonido en coordenadas distintas con su propio color y tipo de onda. Archiva un corte en PNG, JPG, TIFF o impresión, y guarda la serie en Hugging Face.</p>
+        <a class="btn btn-sec" href="tokens-imagen.html">Ir a Consola 2D →</a>
       </div>
     </header>
 
