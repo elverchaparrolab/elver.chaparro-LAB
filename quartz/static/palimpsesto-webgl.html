@@ -6,63 +6,63 @@
   <title>Palimpsesto · Campo WebGL · Atlas Iconoclash</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Source+Sans+3:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --papel: #FAF7F2;
-      --suave: #F2ECE1;
-      --tinta: #161719;
-      --gris: #5A5C60;
-      --rojo: #A61C24;
-      --rojo-osc: #8C151B;
-      --filete: #DDD6CB;
+      --blanco: #FFFFFF;
+      --papel: #F4F2ED;
+      --tinta: #17181A;
+      --gris: #55585E;
+      --rojo: #992B25;
+      --rojo-osc: #7A201B;
+      --filete: #C9C5BB;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%;
       min-height: 100%;
       overflow-x: hidden;
-      background: var(--papel);
+      background: var(--blanco);
       color: var(--tinta);
-      font-family: "Source Sans 3", system-ui, -apple-system, sans-serif;
-      font-size: 16.5px;
+      font-family: "Alegreya Sans", system-ui, -apple-system, sans-serif;
+      font-size: 17px;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
     a { color: var(--rojo); text-underline-offset: 4px; }
     .wrap { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
 
-    /* Cabecera editorial coherente con elverchaparro.com */
+    /* Cabecera editorial fiel a elverchaparro.com */
     .cab {
-      padding: 20px 0 14px;
+      padding: 24px 0 18px;
       border-bottom: 1px solid var(--filete);
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      gap: 18px;
+      gap: 20px;
       flex-wrap: wrap;
     }
     .eyebrow {
       font-size: 13px;
       color: var(--rojo);
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
     h1 {
       font-family: "Alegreya", Georgia, serif;
       font-weight: 500;
-      font-size: clamp(30px, 3.6vw, 44px);
+      font-size: clamp(32px, 3.8vw, 46px);
       line-height: 1.04;
       letter-spacing: -0.015em;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
     h1 em { color: var(--rojo); font-style: italic; font-weight: 700; }
-    .lede { font-size: 16.5px; color: var(--gris); max-width: 72ch; }
+    .lede { font-size: 17px; color: var(--gris); max-width: 74ch; }
 
-    /* Escenario WebGL2 protagonista */
-    .taller-webgl { padding: 20px 0 30px; }
+    /* Escenario WebGL2 */
+    .taller-webgl { padding: 24px 0 34px; }
     .barra-sup {
       display: flex;
       justify-content: space-between;
@@ -72,7 +72,7 @@
       padding: 12px 14px;
       border: 1px solid var(--filete);
       border-bottom: 0;
-      background: var(--suave);
+      background: var(--papel);
     }
     .hud-stat {
       font-family: ui-monospace, monospace;
@@ -88,12 +88,12 @@
       flex-wrap: wrap;
     }
     .barra-palabra input[type="text"] {
-      min-height: 38px;
+      min-height: 40px;
       padding: 6px 10px;
       font-family: inherit;
-      font-size: 15px;
+      font-size: 15.5px;
       border: 1px solid var(--tinta);
-      background: #FFFFFF;
+      background: var(--blanco);
       color: var(--tinta);
       width: 210px;
     }
@@ -102,7 +102,7 @@
       accent-color: var(--rojo);
       cursor: pointer;
     }
-    .lbl-mini { font-size: 13px; color: var(--gris); font-weight: 600; }
+    .lbl-mini { font-size: 13.5px; color: var(--gris); font-weight: 700; }
 
     .escena-campo {
       position: relative;
@@ -111,7 +111,7 @@
       min-height: 480px;
       max-height: 820px;
       border: 1px solid var(--tinta);
-      background: #0d0c0c;
+      background: #17181A;
       overflow: hidden;
       user-select: none;
     }
@@ -138,7 +138,7 @@
       width: 38px;
       height: 38px;
       margin: -19px 0 0 -19px;
-      border: 1px solid rgba(250, 247, 242, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.55);
       border-radius: 50%;
       pointer-events: none;
       z-index: 15;
@@ -153,7 +153,7 @@
       width: 4px;
       height: 4px;
       margin: -2px 0 0 -2px;
-      background: #FAF7F2;
+      background: #FFFFFF;
       border-radius: 50%;
     }
     .hud-centro {
@@ -166,7 +166,6 @@
       z-index: 10;
       transition: opacity 0.8s ease;
       max-width: 86%;
-      color: rgba(250, 247, 242, 0.72);
     }
     .hud-centro strong {
       display: block;
@@ -175,13 +174,13 @@
       font-size: clamp(22px, 2.8vw, 32px);
       line-height: 1.2;
       margin-bottom: 6px;
-      color: #FAF7F2;
+      color: #FFFFFF;
     }
     .hud-centro p {
       font-size: 13px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: rgba(250, 247, 242, 0.6);
+      color: rgba(255, 255, 255, 0.65);
     }
 
     .barra-inf {
@@ -193,7 +192,7 @@
       padding: 12px 14px;
       border: 1px solid var(--filete);
       border-top: 0;
-      background: var(--papel);
+      background: var(--blanco);
     }
     .ctrl-grupo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
@@ -213,9 +212,9 @@
       justify-content: center;
     }
     .btn:hover { background: var(--rojo-osc); border-color: var(--rojo-osc); }
-    .btn-sec { background: var(--papel); color: var(--tinta); border: 1px solid var(--tinta); font-weight: 600; }
-    .btn-sec:hover { background: var(--suave); }
-    .btn-sec.activo { background: var(--rojo); color: #FFFFFF; border-color: var(--rojo); }
+    .btn-sec { background: var(--blanco); color: var(--tinta); border: 1px solid var(--tinta); font-weight: 500; }
+    .btn-sec:hover { background: var(--papel); }
+    .btn-sec.activo { background: var(--rojo); color: #FFFFFF; border-color: var(--rojo); font-weight: 700; }
 
     .select-ui {
       min-height: 40px;
@@ -223,14 +222,20 @@
       font-family: inherit;
       font-size: 14px;
       border: 1px solid var(--tinta);
-      background: var(--papel);
+      background: var(--blanco);
       color: var(--tinta);
       cursor: pointer;
     }
+    .estado-voz {
+      width: 100%;
+      font-size: 13.5px;
+      color: var(--gris);
+      padding-top: 4px;
+    }
 
-    /* Galería de instantes + servidor de imágenes Hugging Face */
+    /* Galería de instantes + Hugging Face */
     .galeria-editorial {
-      padding: 32px 0 36px;
+      padding: 34px 0 38px;
       border-top: 1px solid var(--filete);
     }
     .galeria-head {
@@ -247,7 +252,7 @@
       font-size: 28px;
       line-height: 1.1;
     }
-    .galeria-sub { font-size: 15.5px; color: var(--gris); margin-top: 4px; max-width: 72ch; }
+    .galeria-sub { font-size: 16px; color: var(--gris); margin-top: 4px; max-width: 72ch; }
 
     .hf-bar {
       display: flex;
@@ -256,14 +261,14 @@
       align-items: center;
       padding: 12px 14px;
       border: 1px solid var(--filete);
-      background: var(--suave);
+      background: var(--papel);
       margin-bottom: 20px;
     }
     .hf-bar input[type="url"] {
       flex: 1 1 260px;
       min-width: 0;
       min-height: 40px;
-      background: #FFFFFF;
+      background: var(--blanco);
       border: 1px solid var(--tinta);
       color: var(--tinta);
       padding: 6px 10px;
@@ -276,17 +281,17 @@
       border: 1px dashed var(--filete);
       padding: 24px 18px;
       text-align: center;
-      font-size: 15.5px;
+      font-size: 16px;
       color: var(--gris);
-      background: var(--suave);
+      background: var(--papel);
     }
     .galeria-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 18px;
     }
     .lamina-card {
-      background: var(--papel);
+      background: var(--blanco);
       border: 1px solid var(--filete);
       display: flex;
       flex-direction: column;
@@ -300,14 +305,14 @@
       border-bottom: 1px solid var(--filete);
     }
     .lamina-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .lamina-meta { font-family: ui-monospace, monospace; font-size: 12px; color: var(--rojo); font-weight: 600; }
-    .lamina-prompt { font-size: 14px; line-height: 1.42; color: var(--gris); }
+    .lamina-meta { font-family: ui-monospace, monospace; font-size: 12px; color: var(--rojo); font-weight: 700; }
+    .lamina-prompt { font-size: 14.5px; line-height: 1.42; color: var(--gris); }
     .lamina-acciones { margin-top: auto; padding-top: 6px; display: flex; gap: 8px; flex-wrap: wrap; }
     .lamina-acciones .btn { min-height: 34px; padding: 4px 10px; font-size: 13px; }
 
-    /* Pie con única cita APA 7 */
+    /* Cita breve */
     .ficha-editorial {
-      padding: 24px 0 48px;
+      padding: 22px 0;
       border-top: 1px solid var(--filete);
     }
     .ficha-cita {
@@ -315,8 +320,20 @@
       font-size: 16px;
       line-height: 1.55;
       color: var(--gris);
-      max-width: 78ch;
     }
+
+    /* Franja inferior institucional / legal coherente con elverchaparro.com */
+    .pie-sitio {
+      background: var(--papel);
+      border-top: 1px solid var(--filete);
+      padding: 28px 0 40px;
+      text-align: center;
+      font-size: 14.5px;
+      color: var(--gris);
+    }
+    .pie-sitio p { margin-bottom: 10px; max-width: 78ch; margin-left: auto; margin-right: auto; }
+    .pie-sitio a { color: var(--tinta); }
+    .pie-visitas { margin-top: 12px; }
 
     #aviso-fallback {
       display: none;
@@ -329,8 +346,8 @@
 
     @media (max-width: 720px) {
       .wrap { padding: 0 14px; }
-      .escena-campo { height: 58vh; min-height: 360px; }
-      .barra-palabra input[type="text"] { width: 140px; }
+      .escena-campo { height: 56vh; min-height: 350px; }
+      .barra-palabra input[type="text"] { width: 145px; }
     }
   </style>
 </head>
@@ -340,7 +357,7 @@
       <div>
         <p class="eyebrow">Atlas Iconoclash · Laboratorio de creación artística algorítmica</p>
         <h1>Palimpsesto · Campo <em>WebGL</em></h1>
-        <p class="lede">Este campo no entrega imágenes fijas, sino que acumula lo que ocurre sobre él: cada gesto, palabra y paisaje sonoro deja una huella que se desvanece, persiste como cicatriz y puede fracturarse en tiempo real. Al archivar un instante en PNG, JPG, TIFF o formato de impresión, fijas un corte irrepetible de ese proceso y reúnes tu propia serie para guardarla en el servidor de imágenes y datasets de Hugging Face.</p>
+        <p class="lede">Este campo no entrega imágenes fijas, sino que acumula lo que ocurre sobre él: cada gesto, palabra, voz y paisaje sonoro deja una huella en una ubicación distinta del espacio, con su propia intensidad, color y tipo de onda. Al archivar un instante en PNG, JPG, TIFF o formato de impresión, fijas un corte irrepetible de ese proceso y reúnes tu propia serie para guardarla en el servidor de imágenes y datasets de Hugging Face.</p>
       </div>
       <div class="ctrl-grupo">
         <a class="btn btn-sec" href="tokens-imagen.html">Abrir consola 2D →</a>
@@ -351,13 +368,14 @@
       <section class="taller-webgl" aria-label="Lienzo interactivo WebGL2">
         <div class="barra-sup">
           <div class="hud-stat">
-            HUELLAS: <strong id="val-huellas">0</strong> · ENTROPÍA: <strong id="val-entropia">0%</strong>
+            HUELLAS: <strong id="val-huellas">0</strong> · ENTROPÍA: <strong id="val-entropia">0%</strong> · ONDA: <strong id="val-onda">Fluido</strong>
           </div>
           <form class="barra-palabra" id="form-palabra" autocomplete="off">
             <input type="text" id="input-palabra" placeholder="Palabra o emoción…" aria-label="Palabra para modular el campo">
+            <button type="button" class="btn btn-sec" id="btn-microfono" aria-pressed="false" title="Hablar por micrófono para generar imagen">Hablar (micrófono)</button>
             <span class="lbl-mini" title="Temperatura cromática">T</span>
             <input type="range" id="input-temp" min="0" max="1" step="0.01" value="0.72" aria-label="Temperatura cromática">
-            <button type="submit" class="btn btn-sec" style="min-height:36px;padding:4px 12px;">Fijar</button>
+            <button type="submit" class="btn btn-sec" style="min-height:38px;padding:4px 12px;">Fijar</button>
           </form>
         </div>
 
@@ -366,7 +384,7 @@
           <div id="reticula" aria-hidden="true"></div>
           <div class="hud-centro" id="hud-centro" aria-hidden="true">
             <strong>Sistemas generativos que responden a la presencia</strong>
-            <p>Mueve el cursor o activa el mapa sonoro · Cada gesto decae</p>
+            <p>Mueve el cursor, habla por micrófono o activa el mapa sonoro</p>
           </div>
         </div>
 
@@ -396,6 +414,7 @@
             </select>
             <button type="button" class="btn" id="btn-archivar">Archivar y descargar</button>
           </div>
+          <div class="estado-voz" id="estado-voz" aria-live="polite">Escribe una palabra o pulsa “Hablar (micrófono)”: cada término elige un lugar distinto en el espacio, una intensidad, un color y un patrón de onda.</div>
         </div>
       </section>
 
@@ -403,7 +422,7 @@
         <div class="galeria-head">
           <div>
             <h2>Archivo de instantes · <span id="galeria-total">0</span> láminas</h2>
-            <p class="galeria-sub">Cada obra que archivas se guarda en tu galería de sesión junto a su prompt para modelos de difusión (Img2Img / FLUX). Exporta la serie completa para alojar tus imágenes en tu repositorio de Hugging Face.</p>
+            <p class="galeria-sub">Cada obra archivada se guarda en tu galería de sesión con su prompt para difusión (Img2Img / FLUX). Exporta la serie completa para guardarla en el servidor de imágenes de Hugging Face.</p>
           </div>
           <div class="ctrl-grupo">
             <button type="button" class="btn btn-sec" id="btn-auto-captura" aria-pressed="false">Captura automática: off</button>
@@ -424,11 +443,20 @@
         <div class="galeria-grid" id="galeria-grid"></div>
       </section>
 
-      <footer class="ficha-editorial" aria-label="Referencia bibliográfica">
-        <p class="ficha-cita">Iglesias, A. (2026). <em>El comportamiento como estructura. Notas sobre sistemas generativos en contextos de exhibición</em> [Documento de trabajo, versión 1.0]. PROJEKTA2. <a href="https://projekta2.com/es/el-comportamiento-como-estructura/" target="_blank" rel="noopener noreferrer">https://projekta2.com/es/el-comportamiento-como-estructura/</a></p>
-      </footer>
+      <section class="ficha-editorial" aria-label="Referencia">
+        <p class="ficha-cita">Iglesias, A. (2026). <em>El comportamiento como estructura</em>.</p>
+      </section>
     </main>
   </div>
+
+  <footer class="pie-sitio" aria-label="Información legal y licencias">
+    <div class="wrap">
+      <p><a href="https://elverchaparro.com/">Inicio</a> · <a href="https://elverchaparrolab.github.io/elver.chaparro-LAB/" target="_blank" rel="noreferrer noopener">Mi Jardín digital ↗</a> · <a href="https://elverchaparro.com/mapa-del-sitio/">Mapa del sitio y ayuda</a> · <a href="https://elverchaparro.com/politica-de-privacidad/">Política de privacidad y cookies</a></p>
+      <p>Tratamiento de datos y cookies: este laboratorio se ejecuta localmente en tu navegador (GPU, micrófono y memoria de sesión <code>localStorage</code>) sin enviar tus palabras, voz ni imágenes a servidores externos ni instalar cookies publicitarias.</p>
+      <p>© 2026 Elver Chaparro Cardozo · Investigación cualitativa · Estudios visuales · Contenidos bajo licencia <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noreferrer noopener">CC BY-NC-SA 4.0</a></p>
+      <p class="pie-visitas"><img src="https://hits.sh/elverchaparro.com.svg?style=flat-square&amp;label=Visitas&amp;color=2E6B47&amp;labelColor=1E1F22" alt="Contador de visitas de elverchaparro.com" height="20" style="vertical-align:middle" /></p>
+    </div>
+  </footer>
 
   <script>
     (() => {
@@ -444,9 +472,12 @@
       const hudCentro = document.getElementById('hud-centro');
       const valHuellas = document.getElementById('val-huellas');
       const valEntropia = document.getElementById('val-entropia');
+      const valOnda = document.getElementById('val-onda');
+      const estadoVoz = document.getElementById('estado-voz');
       const formPalabra = document.getElementById('form-palabra');
       const inputPalabra = document.getElementById('input-palabra');
       const inputTemp = document.getElementById('input-temp');
+      const btnMicrofono = document.getElementById('btn-microfono');
       const btnReset = document.getElementById('btn-reset');
       const btnArchivar = document.getElementById('btn-archivar');
       const formatoDescarga = document.getElementById('formato-descarga');
@@ -473,6 +504,7 @@
         gl_Position = vec4(aPos, 0.0, 1.0);
       }`;
 
+      // Simulación con múltiples patrones de onda y brotes espaciales por palabra/voz
       const SIM_FS = `#version 300 es
       precision highp float;
       in vec2 vUv;
@@ -488,6 +520,9 @@
       uniform float uRupture;
       uniform float uTemp;
       uniform float uSeed;
+      uniform vec2 uWordPos;
+      uniform float uWordForce;
+      uniform float uPattern;
       uniform float uAudioBass;
       uniform float uAudioMid;
       uniform float uAudioHigh;
@@ -538,10 +573,23 @@
         float n2 = fbm(np - vec2(0.0, eps));
         float n3 = fbm(np + vec2(eps, 0.0));
         float n4 = fbm(np - vec2(eps, 0.0));
-        vec2 curl = vec2(n1 - n2, -(n3 - n4)) / (2.0 * eps);
+        vec2 flujo = vec2(n1 - n2, -(n3 - n4)) / (2.0 * eps);
+
+        // Variación estructural según uPattern: 0=fluido, 1=ondas concéntricas, 2=retícula, 3=vórtice
+        vec2 centro = uWordPos * aspect;
+        vec2 rel = p - centro;
+        float rC = length(rel) + 1e-4;
+        if (uPattern > 0.5 && uPattern < 1.5) {
+          flujo = mix(flujo, normalize(rel) * sin(rC * 28.0 - uTime * 2.4) * 1.4, 0.65);
+        } else if (uPattern >= 1.5 && uPattern < 2.5) {
+          flujo = mix(flujo, vec2(sin(p.y * 24.0 + uTime), cos(p.x * 24.0 - uTime)) * 1.2, 0.65);
+        } else if (uPattern >= 2.5) {
+          vec2 tang = vec2(-rel.y, rel.x) / rC;
+          flujo = mix(flujo, tang * (1.8 / (0.25 + rC)) + flujo * 0.4, 0.72);
+        }
 
         vec2 px = 1.0 / uRes;
-        vec2 uvBack = clamp(vUv - curl * 0.0014 * (1.0 + uRupture * 5.5 + uAudioBass * 2.8), px, 1.0 - px);
+        vec2 uvBack = clamp(vUv - flujo * 0.0014 * (1.0 + uRupture * 5.5 + uAudioBass * 2.8), px, 1.0 - px);
         vec4 prev = texture(uState, uvBack);
 
         vec4 nUp = texture(uState, clamp(uvBack + vec2(0.0, px.y * 1.5), px, 1.0 - px));
@@ -559,19 +607,30 @@
         scar   *= exp(-uDt * 0.009);
         phase  *= exp(-uDt * 0.72);
 
+        // Inyección del cursor
         float d = distSegmento(p, uPrevMouse * aspect, uMouse * aspect);
         float radio = 0.062 + uForce * 0.048;
         float brush = exp(-(d * d) / (radio * radio)) * uForce;
         float grano = fbm(p * 16.0 + uTime * 0.85);
         float inyeccion = brush * (0.65 + 0.75 * grano) * 0.62;
 
+        // Inyección espacial por palabra/voz en ubicación aleatoria uWordPos con intensidad uWordForce
+        float dWord = length(p - centro);
+        float rWord = 0.075 + uWordForce * 0.14;
+        float ondaWord = 1.0;
+        if (uPattern > 0.5 && uPattern < 1.5) ondaWord = 0.65 + 0.35 * cos(dWord * 34.0);
+        else if (uPattern >= 1.5 && uPattern < 2.5) ondaWord = 0.65 + 0.35 * sin((p.x + p.y) * 28.0);
+        float broteWord = exp(-(dWord * dWord) / (rWord * rWord)) * uWordForce * ondaWord * (0.7 + 0.5 * grano);
+
+        // Inyección sonora en foco móvil
         float dAud = length(p - uAudioPos * aspect);
         float rAud = 0.08 + uAudioMid * 0.14;
-        float pulsoAud = exp(-(dAud * dAud) / (rAud * rAud)) * (uAudioMid * 0.22 + uAudioHigh * 0.18);
+        float pulsoAud = exp(-(dAud * dAud) / (rAud * rAud)) * (uAudioMid * 0.24 + uAudioHigh * 0.20);
 
-        energy = clamp(energy + inyeccion + pulsoAud, 0.0, 1.0);
-        scar   = clamp(scar + inyeccion * 0.38 + pulsoAud * 0.22, 0.0, 1.0);
-        therm  = mix(therm, clamp(uTemp + (uAudioHigh - uAudioBass) * 0.25, 0.0, 1.0), clamp((inyeccion + pulsoAud) * 1.8, 0.0, 1.0));
+        float suma = inyeccion + broteWord + pulsoAud;
+        energy = clamp(energy + suma, 0.0, 1.0);
+        scar   = clamp(scar + suma * 0.36, 0.0, 1.0);
+        therm  = mix(therm, clamp(uTemp + (uAudioHigh - uAudioBass) * 0.25, 0.0, 1.0), clamp(suma * 1.8, 0.0, 1.0));
 
         if (uRupture > 0.01) {
           float diag = sin((p.x * 1.4 + p.y * 0.95) * 32.0 - uTime * 9.0 + fbm(p * 6.0) * 3.0);
@@ -597,20 +656,34 @@
       uniform float uTime;
       uniform float uTemp;
       uniform float uSeed;
-      uniform float uRupture;
+      uniform float uPaletteMode;
 
       float hash(vec2 p) {
         return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
       }
 
-      vec3 paletaTermica(float t, float intensidad) {
-        vec3 frioBase = vec3(0.05, 0.14, 0.24);
-        vec3 frioLuz  = vec3(0.35, 0.68, 0.82);
-        vec3 calBase  = vec3(0.34, 0.11, 0.04);
-        vec3 calLuz   = vec3(0.95, 0.68, 0.28);
+      vec3 paletaPorPalabra(float t, float intensidad, float modo) {
+        vec3 baseA = vec3(0.05, 0.14, 0.24);
+        vec3 luzA  = vec3(0.35, 0.68, 0.82);
+        vec3 baseB = vec3(0.34, 0.11, 0.04);
+        vec3 luzB  = vec3(0.95, 0.68, 0.28);
 
-        vec3 base = mix(frioBase, calBase, t);
-        vec3 luz  = mix(frioLuz, calLuz, t);
+        if (modo > 0.5 && modo < 1.5) {
+          // Carmín / rojo editorial / marfil
+          baseA = vec3(0.18, 0.04, 0.05); luzA = vec3(0.72, 0.18, 0.16);
+          baseB = vec3(0.45, 0.09, 0.08); luzB = vec3(0.96, 0.86, 0.72);
+        } else if (modo >= 1.5 && modo < 2.5) {
+          // Verde mineral / ocre / arena
+          baseA = vec3(0.04, 0.16, 0.14); luzA = vec3(0.32, 0.72, 0.60);
+          baseB = vec3(0.28, 0.22, 0.08); luzB = vec3(0.92, 0.82, 0.45);
+        } else if (modo >= 2.5) {
+          // Violeta profundo / cobre / magenta
+          baseA = vec3(0.14, 0.07, 0.24); luzA = vec3(0.62, 0.45, 0.88);
+          baseB = vec3(0.42, 0.14, 0.18); luzB = vec3(0.95, 0.62, 0.52);
+        }
+
+        vec3 base = mix(baseA, baseB, t);
+        vec3 luz  = mix(luzA, luzB, t);
         return mix(base, luz, smoothstep(0.15, 0.95, intensidad));
       }
 
@@ -634,24 +707,19 @@
         float estria = sin(vUv.x * 22.0 + uSeed * 6.28 + sin(vUv.y * 4.0 + uTime * 0.15)) * 0.5 + 0.5;
         vec3 fondo = vec3(0.024, 0.021, 0.020) + estria * vec3(0.016, 0.011, 0.007);
 
-        vec3 colCicatriz = paletaTermica(tLocal, s * 0.92) * (0.58 + 0.78 * difusa);
-        vec3 colEnergia  = paletaTermica(tLocal, min(1.0, e * 1.25)) * (1.05 + 0.85 * difusa) + vec3(0.98, 0.88, 0.68) * especular * 0.55;
+        vec3 colCicatriz = paletaPorPalabra(tLocal, s * 0.92, uPaletteMode) * (0.58 + 0.78 * difusa);
+        vec3 colEnergia  = paletaPorPalabra(tLocal, min(1.0, e * 1.25), uPaletteMode) * (1.05 + 0.85 * difusa) + vec3(0.98, 0.88, 0.68) * especular * 0.55;
 
         vec3 col = fondo;
         col = mix(col, colCicatriz, smoothstep(0.015, 0.45, s) * 0.92);
         col += colEnergia * smoothstep(0.015, 0.72, e);
 
-        if (ph > 0.01) {
-          col += vec3(0.75, 0.42, 0.18) * ph * 0.35;
-        }
+        if (ph > 0.01) col += vec3(0.75, 0.42, 0.18) * ph * 0.35;
 
         vec2 vc = vUv - 0.5;
-        float vig = 1.0 - dot(vc, vc) * 0.95;
-        col *= clamp(vig, 0.35, 1.0);
-
+        col *= clamp(1.0 - dot(vc, vc) * 0.95, 0.35, 1.0);
         float grano = (hash(gl_FragCoord.xy + fract(uTime * 17.3)) - 0.5) * 0.032;
-        col = clamp(col + grano, 0.0, 1.0);
-        col = pow(col, vec3(0.94));
+        col = pow(clamp(col + grano, 0.0, 1.0), vec3(0.94));
         outColor = vec4(col, 1.0);
       }`;
 
@@ -685,9 +753,7 @@
         gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
       }
 
-      let simW = 0, simH = 0;
-      let fbos = [null, null], texs = [null, null];
-      let ping = 0;
+      let simW = 0, simH = 0, fbos = [null, null], texs = [null, null], ping = 0;
 
       function crearTarget(w, h) {
         const tex = gl.createTexture();
@@ -697,7 +763,6 @@
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-
         const fbo = gl.createFramebuffer();
         gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
         gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
@@ -711,16 +776,14 @@
         const w = Math.max(320, Math.floor((canvas.clientWidth || window.innerWidth) * dpr));
         const h = Math.max(320, Math.floor((canvas.clientHeight || window.innerHeight) * dpr));
         if (canvas.width === w && canvas.height === h) return;
-        canvas.width = w;
-        canvas.height = h;
+        canvas.width = w; canvas.height = h;
         simW = Math.min(1024, Math.max(512, Math.floor(w * 0.65)));
         simH = Math.min(1024, Math.max(512, Math.floor(h * 0.65)));
         for (let i = 0; i < 2; i++) {
           if (fbos[i]) gl.deleteFramebuffer(fbos[i]);
           if (texs[i]) gl.deleteTexture(texs[i]);
           const t = crearTarget(simW, simH);
-          fbos[i] = t.fbo;
-          texs[i] = t.tex;
+          fbos[i] = t.fbo; texs[i] = t.tex;
         }
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       }
@@ -728,15 +791,16 @@
       redimensionar();
       window.addEventListener('resize', redimensionar);
 
-      let mouse = { x: 0.5, y: 0.5 };
-      let prevMouse = { x: 0.5, y: 0.5 };
-      let cursorVis = { x: 0, y: 0 };
-      let targetVis = { x: 0, y: 0 };
+      let mouse = { x: 0.5, y: 0.5 }, prevMouse = { x: 0.5, y: 0.5 };
+      let cursorVis = { x: 0, y: 0 }, targetVis = { x: 0, y: 0 };
       let force = 0, rupture = 0, huellas = 0, entropia = 0, wordSeed = 0.37, ultimoGestoMs = 0, primerGesto = false;
+      let wordPos = { x: 0.5, y: 0.5 }, wordForce = 0, patternMode = 0, paletteMode = 0;
+      const NOMBRES_ONDA = ['Fluido', 'Ondas concéntricas', 'Retícula', 'Vórtice'];
 
       function actualizarHud() {
         valHuellas.textContent = String(huellas);
         valEntropia.textContent = Math.min(100, Math.round(entropia)) + '%';
+        valOnda.textContent = NOMBRES_ONDA[Math.round(patternMode)] || 'Fluido';
       }
 
       function hashPalabra(txt) {
@@ -745,28 +809,50 @@
         return (h >>> 0) / 4294967295;
       }
 
-      const CLAVES_FRIAS = ['dolor', 'pena', 'triste', 'frio', 'frío', 'duelo', 'noche', 'mar', 'agua', 'silencio', 'calma', 'pain', 'grief', 'cold', 'night', 'water', 'silence'];
-      const CLAVES_CALIDAS = ['alegria', 'alegría', 'amor', 'fuego', 'rabia', 'ira', 'sol', 'luz', 'furia', 'deseo', 'joy', 'love', 'fire', 'rage', 'sun', 'light'];
+      // Correlación significado <-> temperatura, color, intensidad, patrón de onda y ubicación aleatoria
+      const FAMILIAS = [
+        { keys: ['fuego', 'rabia', 'ira', 'furia', 'sangre', 'rojo', 'grito', 'guerra', 'fire', 'rage', 'blood', 'red'], temp: 0.92, intensidad: 0.95, paleta: 1, onda: 1 },
+        { keys: ['alegria', 'alegría', 'amor', 'sol', 'luz', 'deseo', 'fiesta', 'risa', 'joy', 'love', 'sun', 'light'], temp: 0.85, intensidad: 0.78, paleta: 0, onda: 3 },
+        { keys: ['dolor', 'pena', 'triste', 'duelo', 'noche', 'frio', 'frío', 'lluvia', 'pain', 'grief', 'cold', 'night', 'rain'], temp: 0.16, intensidad: 0.62, paleta: 0, onda: 0 },
+        { keys: ['mar', 'agua', 'bosque', 'viento', 'calma', 'silencio', 'selva', 'tierra', 'sea', 'water', 'forest', 'calm', 'silence'], temp: 0.28, intensidad: 0.48, paleta: 2, onda: 0 },
+        { keys: ['archivo', 'memoria', 'mapa', 'tiempo', 'ciudad', 'maquina', 'máquina', 'cosmos', 'estrella', 'archive', 'memory', 'city', 'space'], temp: 0.58, intensidad: 0.72, paleta: 3, onda: 2 }
+      ];
+
+      function aplicarPalabraAlCampo(rawTxt) {
+        const txt = rawTxt.trim().toLowerCase();
+        if (!txt) return;
+        wordSeed = hashPalabra(txt);
+        // Ubicación aleatoria distinta en el espacio (con margen del 14% para no quedar pegada al borde)
+        wordPos.x = 0.14 + Math.random() * 0.72;
+        wordPos.y = 0.14 + Math.random() * 0.72;
+
+        const norm = txt.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        const fam = FAMILIAS.find(f => f.keys.some(k => norm.includes(k)));
+        if (fam) {
+          inputTemp.value = fam.temp.toFixed(2);
+          wordForce = fam.intensidad;
+          paletteMode = fam.paleta;
+          patternMode = fam.onda;
+        } else {
+          inputTemp.value = (0.15 + wordSeed * 0.78).toFixed(2);
+          wordForce = 0.45 + Math.random() * 0.5;
+          paletteMode = Math.floor(wordSeed * 4) % 4;
+          patternMode = Math.floor(Math.random() * 4);
+        }
+        huellas += 1;
+        entropia = Math.min(100, entropia + Math.round(1 + wordForce * 3));
+        if (!primerGesto) { primerGesto = true; hudCentro.style.opacity = '0'; }
+        actualizarHud();
+        estadoVoz.textContent = `“${rawTxt.trim()}” → ubicación (${Math.round(wordPos.x * 100)}%, ${Math.round(wordPos.y * 100)}%) · intensidad ${Math.round(wordForce * 100)}% · onda: ${NOMBRES_ONDA[patternMode]}.`;
+      }
 
       formPalabra.addEventListener('submit', e => {
         e.preventDefault();
-        const txt = inputPalabra.value.trim().toLowerCase();
-        if (!txt) return;
-        wordSeed = hashPalabra(txt);
-        if (CLAVES_FRIAS.some(k => txt.includes(k))) inputTemp.value = '0.18';
-        else if (CLAVES_CALIDAS.some(k => txt.includes(k))) inputTemp.value = '0.88';
-        else inputTemp.value = (0.2 + wordSeed * 0.68).toFixed(2);
-        force = Math.max(force, 0.85);
-        huellas += 1;
-        entropia = Math.min(100, entropia + 2);
-        actualizarHud();
+        if (inputPalabra.value.trim()) aplicarPalabraAlCampo(inputPalabra.value);
       });
 
       function dispararRuptura() {
-        rupture = 1.0;
-        huellas += 1;
-        entropia = Math.min(100, entropia + 4);
-        actualizarHud();
+        rupture = 1.0; huellas += 1; entropia = Math.min(100, entropia + 4); actualizarHud();
         if (!primerGesto) { primerGesto = true; hudCentro.style.opacity = '0'; }
       }
 
@@ -777,7 +863,7 @@
           gl.clear(gl.COLOR_BUFFER_BIT);
         }
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-        huellas = 0; entropia = 0; rupture = 0; force = 0;
+        huellas = 0; entropia = 0; rupture = 0; force = 0; wordForce = 0; patternMode = 0; paletteMode = 0;
         actualizarHud();
       }
 
@@ -798,17 +884,13 @@
         const ny = 1.0 - (e.clientY - r.top) / r.height;
         const dist = Math.hypot(nx - mouse.x, ny - mouse.y);
         mouse.x = nx; mouse.y = ny;
-        targetVis.x = e.clientX - r.left;
-        targetVis.y = e.clientY - r.top;
+        targetVis.x = e.clientX - r.left; targetVis.y = e.clientY - r.top;
         reticula.style.opacity = '1';
         force = Math.min(1.0, Math.max(force, esClick ? 1.0 : Math.min(1.0, dist * 22.0 + 0.25)));
         if (!primerGesto) { primerGesto = true; hudCentro.style.opacity = '0'; }
         const ahora = performance.now();
         if (esClick || (ahora - ultimoGestoMs > 600 && dist > 0.015)) {
-          ultimoGestoMs = ahora;
-          huellas += 1;
-          entropia = Math.min(100, entropia + 1);
-          actualizarHud();
+          ultimoGestoMs = ahora; huellas += 1; entropia = Math.min(100, entropia + 1); actualizarHud();
         }
       }
 
@@ -817,12 +899,85 @@
       canvas.addEventListener('dblclick', reiniciar);
       canvas.addEventListener('pointerleave', () => { reticula.style.opacity = '0'; });
 
-      // Mapa sonoro en Web Audio API
+      // Web Audio API + Micrófono (voz -> texto -> imagen + espectro en vivo)
       let audioCtx = null, analyser = null, audioData = null, masterGain = null, sonidoActivo = false;
       let nodosPaisaje = [], audioTimer = null, audioEl = null, rotacionTimer = null;
+      let micStream = null, micSource = null, recognition = null, micActivo = false;
       let audioBass = 0, audioMid = 0, audioHigh = 0, audioPos = { x: 0.5, y: 0.5 };
       const PAISAJES = ['urbano', 'natural', 'interestelar'];
       let idxPaisaje = 0;
+
+      function asegurarAudioCtx(conSalida) {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          analyser = audioCtx.createAnalyser(); analyser.fftSize = 128;
+          audioData = new Uint8Array(analyser.frequencyBinCount);
+          masterGain = audioCtx.createGain(); masterGain.gain.value = 0.75;
+          masterGain.connect(analyser);
+        }
+        if (conSalida) {
+          try { analyser.connect(audioCtx.destination); } catch (_) {}
+        } else {
+          try { analyser.disconnect(audioCtx.destination); } catch (_) {}
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+      }
+
+      async function activarMicrofono() {
+        try {
+          desactivarMapaSonoro();
+          asegurarAudioCtx(false);
+          micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          micSource = audioCtx.createMediaStreamSource(micStream);
+          micSource.connect(analyser);
+          sonidoActivo = true;
+          micActivo = true;
+          btnMicrofono.classList.add('activo');
+          btnMicrofono.setAttribute('aria-pressed', 'true');
+          btnMicrofono.textContent = 'Escuchando…';
+          if (!primerGesto) { primerGesto = true; hudCentro.style.opacity = '0'; }
+
+          const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (SR) {
+            recognition = new SR();
+            recognition.lang = 'es-ES';
+            recognition.continuous = true;
+            recognition.interimResults = true;
+            recognition.onresult = ev => {
+              const res = ev.results[ev.results.length - 1];
+              const texto = res && res[0] ? res[0].transcript.trim() : '';
+              if (!texto) return;
+              inputPalabra.value = texto;
+              if (res.isFinal) aplicarPalabraAlCampo(texto);
+            };
+            recognition.onerror = () => {};
+            recognition.onend = () => { if (micActivo) { try { recognition.start(); } catch (_) {} } };
+            recognition.start();
+            estadoVoz.textContent = 'Micrófono activo: habla para modular el campo en vivo y convertir tus palabras en ondas y color.';
+          } else {
+            estadoVoz.textContent = 'Micrófono activo en modo audio en vivo (tu navegador no admite transcripción directa de voz a texto).';
+          }
+        } catch (_) {
+          estadoVoz.textContent = 'No se pudo acceder al micrófono. Revisa los permisos del navegador.';
+        }
+      }
+
+      function desactivarMicrofono() {
+        micActivo = false;
+        if (recognition) { try { recognition.stop(); } catch (_) {} recognition = null; }
+        if (micSource) { try { micSource.disconnect(); } catch (_) {} micSource = null; }
+        if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; }
+        sonidoActivo = false;
+        audioBass = 0; audioMid = 0; audioHigh = 0;
+        btnMicrofono.classList.remove('activo');
+        btnMicrofono.setAttribute('aria-pressed', 'false');
+        btnMicrofono.textContent = 'Hablar (micrófono)';
+      }
+
+      btnMicrofono.addEventListener('click', () => {
+        if (micActivo) desactivarMicrofono();
+        else activarMicrofono();
+      });
 
       function crearRuido(ctx, tipo) {
         const len = ctx.sampleRate * 3;
@@ -867,8 +1022,7 @@
             og.gain.setValueAtTime(0.0001, audioCtx.currentTime);
             og.gain.exponentialRampToValueAtTime(0.045, audioCtx.currentTime + 0.08);
             og.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.65);
-            osc.connect(og); og.connect(masterGain);
-            osc.start(); osc.stop(audioCtx.currentTime + 0.7);
+            osc.connect(og); og.connect(masterGain); osc.start(); osc.stop(audioCtx.currentTime + 0.7);
           }, 2900);
           btnSonido.textContent = 'Mapa sonoro: Urbano';
         } else if (tipo === 'natural') {
@@ -888,8 +1042,7 @@
             og.gain.setValueAtTime(0.0001, audioCtx.currentTime);
             og.gain.exponentialRampToValueAtTime(0.03, audioCtx.currentTime + 0.05);
             og.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.45);
-            osc.connect(og); og.connect(masterGain);
-            osc.start(); osc.stop(audioCtx.currentTime + 0.5);
+            osc.connect(og); og.connect(masterGain); osc.start(); osc.stop(audioCtx.currentTime + 0.5);
           }, 1800);
           btnSonido.textContent = 'Mapa sonoro: Natural';
         } else {
@@ -907,22 +1060,15 @@
             og.gain.setValueAtTime(0.0001, audioCtx.currentTime);
             og.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.03);
             og.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.1);
-            osc.connect(og); og.connect(masterGain);
-            osc.start(); osc.stop(audioCtx.currentTime + 1.2);
+            osc.connect(og); og.connect(masterGain); osc.start(); osc.stop(audioCtx.currentTime + 1.2);
           }, 2300);
           btnSonido.textContent = 'Mapa sonoro: Interestelar';
         }
       }
 
       function activarMapaSonoro() {
-        if (!audioCtx) {
-          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-          analyser = audioCtx.createAnalyser(); analyser.fftSize = 128;
-          audioData = new Uint8Array(analyser.frequencyBinCount);
-          masterGain = audioCtx.createGain(); masterGain.gain.value = 0.75;
-          masterGain.connect(analyser); analyser.connect(audioCtx.destination);
-        }
-        if (audioCtx.state === 'suspended') audioCtx.resume();
+        if (micActivo) desactivarMicrofono();
+        asegurarAudioCtx(true);
         if (audioEl && !audioEl.paused) audioEl.pause();
         sonidoActivo = true;
         btnSonido.classList.add('activo');
@@ -950,12 +1096,13 @@
         btnSonido.textContent = 'Mapa sonoro: off';
       }
 
-      btnSonido.addEventListener('click', () => { if (sonidoActivo) desactivarMapaSonoro(); else activarMapaSonoro(); });
-      modoSonidoSel.addEventListener('change', () => { if (sonidoActivo) activarMapaSonoro(); });
+      btnSonido.addEventListener('click', () => { if (sonidoActivo && !micActivo) desactivarMapaSonoro(); else activarMapaSonoro(); });
+      modoSonidoSel.addEventListener('change', () => { if (sonidoActivo && !micActivo) activarMapaSonoro(); });
       btnAudioArchivo.addEventListener('click', () => inputAudioArchivo.click());
       inputAudioArchivo.addEventListener('change', e => {
         const f = e.target.files && e.target.files[0]; if (!f) return;
-        if (!audioCtx) activarMapaSonoro();
+        if (micActivo) desactivarMicrofono();
+        asegurarAudioCtx(true);
         limpiarPaisaje();
         if (rotacionTimer) { clearInterval(rotacionTimer); rotacionTimer = null; }
         if (audioEl) { audioEl.pause(); URL.revokeObjectURL(audioEl.src); }
@@ -1003,6 +1150,9 @@
         gl.uniform1f(gl.getUniformLocation(simProg, 'uRupture'), rupture);
         gl.uniform1f(gl.getUniformLocation(simProg, 'uTemp'), parseFloat(inputTemp.value));
         gl.uniform1f(gl.getUniformLocation(simProg, 'uSeed'), wordSeed);
+        gl.uniform2f(gl.getUniformLocation(simProg, 'uWordPos'), wordPos.x, wordPos.y);
+        gl.uniform1f(gl.getUniformLocation(simProg, 'uWordForce'), wordForce);
+        gl.uniform1f(gl.getUniformLocation(simProg, 'uPattern'), patternMode);
         gl.uniform1f(gl.getUniformLocation(simProg, 'uAudioBass'), audioBass);
         gl.uniform1f(gl.getUniformLocation(simProg, 'uAudioMid'), audioMid);
         gl.uniform1f(gl.getUniformLocation(simProg, 'uAudioHigh'), audioHigh);
@@ -1021,38 +1171,25 @@
         gl.uniform1f(gl.getUniformLocation(dispProg, 'uTime'), tSec);
         gl.uniform1f(gl.getUniformLocation(dispProg, 'uTemp'), parseFloat(inputTemp.value));
         gl.uniform1f(gl.getUniformLocation(dispProg, 'uSeed'), wordSeed);
-        gl.uniform1f(gl.getUniformLocation(dispProg, 'uRupture'), rupture);
+        gl.uniform1f(gl.getUniformLocation(dispProg, 'uPaletteMode'), paletteMode);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }
 
-      // Exportación en PNG, JPG, TIFF (.tif) e Impresión (2400px)
       function crearTiffBlob(srcCanvas) {
         const w = srcCanvas.width, h = srcCanvas.height;
         const rgba = srcCanvas.getContext('2d').getImageData(0, 0, w, h).data;
         const rgbLen = w * h * 3;
-        const ifdOffset = 8 + rgbLen;
-        const numTags = 10;
-        const extraOffset = ifdOffset + 2 + numTags * 12 + 4;
-        const buf = new ArrayBuffer(extraOffset + 22);
-        const dv = new DataView(buf);
-        const u8 = new Uint8Array(buf);
+        const ifdOffset = 8 + rgbLen, numTags = 10, extraOffset = ifdOffset + 2 + numTags * 12 + 4;
+        const buf = new ArrayBuffer(extraOffset + 22), dv = new DataView(buf), u8 = new Uint8Array(buf);
         u8[0] = 73; u8[1] = 73; dv.setUint16(2, 42, true); dv.setUint32(4, 8, true);
-        for (let i = 0, j = 8; i < rgba.length; i += 4, j += 3) {
-          u8[j] = rgba[i]; u8[j + 1] = rgba[i + 1]; u8[j + 2] = rgba[i + 2];
-        }
-        let p = ifdOffset;
-        dv.setUint16(p, numTags, true); p += 2;
-        const tag = (id, type, count, val) => {
-          dv.setUint16(p, id, true); dv.setUint16(p + 2, type, true);
-          dv.setUint32(p + 4, count, true); dv.setUint32(p + 8, val, true); p += 12;
-        };
+        for (let i = 0, j = 8; i < rgba.length; i += 4, j += 3) { u8[j] = rgba[i]; u8[j + 1] = rgba[i + 1]; u8[j + 2] = rgba[i + 2]; }
+        let p = ifdOffset; dv.setUint16(p, numTags, true); p += 2;
+        const tag = (id, type, count, val) => { dv.setUint16(p, id, true); dv.setUint16(p + 2, type, true); dv.setUint32(p + 4, count, true); dv.setUint32(p + 8, val, true); p += 12; };
         dv.setUint16(extraOffset, 8, true); dv.setUint16(extraOffset + 2, 8, true); dv.setUint16(extraOffset + 4, 8, true);
         dv.setUint32(extraOffset + 6, 300, true); dv.setUint32(extraOffset + 10, 1, true);
         dv.setUint32(extraOffset + 14, 300, true); dv.setUint32(extraOffset + 18, 1, true);
-        tag(256, 4, 1, w); tag(257, 4, 1, h); tag(258, 3, 3, extraOffset);
-        tag(259, 3, 1, 1); tag(262, 3, 1, 2); tag(273, 4, 1, 8);
-        tag(277, 3, 1, 3); tag(278, 4, 1, h); tag(279, 4, 1, rgbLen);
-        tag(282, 5, 1, extraOffset + 6);
+        tag(256, 4, 1, w); tag(257, 4, 1, h); tag(258, 3, 3, extraOffset); tag(259, 3, 1, 1); tag(262, 3, 1, 2);
+        tag(273, 4, 1, 8); tag(277, 3, 1, 3); tag(278, 4, 1, h); tag(279, 4, 1, rgbLen); tag(282, 5, 1, extraOffset + 6);
         dv.setUint32(p, 0, true);
         return new Blob([buf], { type: 'image/tiff' });
       }
@@ -1098,21 +1235,14 @@
           meta.textContent = `#${String(items.length - idx).padStart(2, '0')} · T=${it.temp} · ${it.sonido} · ${it.huellas} huellas`;
           const pr = document.createElement('p'); pr.className = 'lamina-prompt'; pr.textContent = it.prompt;
           const acc = document.createElement('div'); acc.className = 'lamina-acciones';
-
           const btnCop = document.createElement('button'); btnCop.type = 'button'; btnCop.className = 'btn btn-sec';
           btnCop.textContent = 'Copiar prompt';
           btnCop.addEventListener('click', async () => {
-            try {
-              await navigator.clipboard.writeText(it.prompt);
-              btnCop.textContent = 'Copiado';
-              setTimeout(() => { btnCop.textContent = 'Copiar prompt'; }, 1500);
-            } catch (_) {}
+            try { await navigator.clipboard.writeText(it.prompt); btnCop.textContent = 'Copiado'; setTimeout(() => { btnCop.textContent = 'Copiar prompt'; }, 1500); } catch (_) {}
           });
-
           const btnBajar = document.createElement('a'); btnBajar.className = 'btn btn-sec';
           btnBajar.href = it.thumb; btnBajar.download = 'instante-palimpsesto-' + it.ts + '.jpg';
           btnBajar.textContent = 'Descargar JPG';
-
           acc.append(btnCop, btnBajar);
           body.append(meta, pr, acc);
           card.append(img, body);
@@ -1123,16 +1253,14 @@
       function registrarInstanteEnGaleria() {
         renderFrame(performance.now() * 0.001, 0.016);
         const mini = document.createElement('canvas');
-        const mw = 480;
-        const mh = Math.max(240, Math.round(mw * (canvas.height / Math.max(1, canvas.width))));
+        const mw = 480, mh = Math.max(240, Math.round(mw * (canvas.height / Math.max(1, canvas.width))));
         mini.width = mw; mini.height = mh;
         mini.getContext('2d').drawImage(canvas, 0, 0, mw, mh);
         const thumb = mini.toDataURL('image/jpeg', 0.86);
         const palabra = inputPalabra.value.trim();
         const temp = parseFloat(inputTemp.value).toFixed(2);
-        const sonidoTxt = sonidoActivo ? btnSonido.textContent.replace('Mapa sonoro: ', '') : 'Silencio';
+        const sonidoTxt = micActivo ? 'Voz en vivo' : (sonidoActivo ? btnSonido.textContent.replace('Mapa sonoro: ', '') : 'Silencio');
         const prompt = construirPromptImg2Img(palabra, parseFloat(temp), btnSonido.textContent, huellas, entropia);
-
         const items = leerGaleria();
         items.unshift({ ts: Date.now(), thumb, palabra, temp, sonido: sonidoTxt, huellas, prompt });
         guardarGaleria(items);
@@ -1141,36 +1269,20 @@
 
       btnArchivar.addEventListener('click', () => {
         registrarInstanteEnGaleria();
-        const fmt = formatoDescarga.value;
-        const base = 'palimpsesto-webgl-' + Date.now();
-        const a = document.createElement('a');
-        if (fmt === 'jpg') {
-          a.download = base + '.jpg';
-          a.href = canvas.toDataURL('image/jpeg', 0.94);
-          a.click();
-        } else if (fmt === 'tiff') {
-          const tmp = document.createElement('canvas');
-          tmp.width = canvas.width; tmp.height = canvas.height;
+        const fmt = formatoDescarga.value, base = 'palimpsesto-webgl-' + Date.now(), a = document.createElement('a');
+        if (fmt === 'jpg') { a.download = base + '.jpg'; a.href = canvas.toDataURL('image/jpeg', 0.94); a.click(); }
+        else if (fmt === 'tiff') {
+          const tmp = document.createElement('canvas'); tmp.width = canvas.width; tmp.height = canvas.height;
           tmp.getContext('2d').drawImage(canvas, 0, 0);
-          const url = URL.createObjectURL(crearTiffBlob(tmp));
-          a.download = base + '.tif'; a.href = url; a.click();
+          const url = URL.createObjectURL(crearTiffBlob(tmp)); a.download = base + '.tif'; a.href = url; a.click();
           setTimeout(() => URL.revokeObjectURL(url), 4000);
         } else if (fmt === 'print') {
-          const pw = 2400;
-          const ph = Math.max(1200, Math.round(pw * (canvas.height / Math.max(1, canvas.width))));
-          const hi = document.createElement('canvas');
-          hi.width = pw; hi.height = ph;
-          const hctx = hi.getContext('2d');
-          hctx.imageSmoothingEnabled = true; hctx.imageSmoothingQuality = 'high';
+          const pw = 2400, ph = Math.max(1200, Math.round(pw * (canvas.height / Math.max(1, canvas.width))));
+          const hi = document.createElement('canvas'); hi.width = pw; hi.height = ph;
+          const hctx = hi.getContext('2d'); hctx.imageSmoothingEnabled = true; hctx.imageSmoothingQuality = 'high';
           hctx.drawImage(canvas, 0, 0, pw, ph);
-          a.download = base + '-impresion-2400px.png';
-          a.href = hi.toDataURL('image/png');
-          a.click();
-        } else {
-          a.download = base + '.png';
-          a.href = canvas.toDataURL('image/png');
-          a.click();
-        }
+          a.download = base + '-impresion-2400px.png'; a.href = hi.toDataURL('image/png'); a.click();
+        } else { a.download = base + '.png'; a.href = canvas.toDataURL('image/png'); a.click(); }
         btnArchivar.textContent = 'Archivado en galería';
         setTimeout(() => { btnArchivar.textContent = 'Archivar y descargar'; }, 1800);
       });
@@ -1188,41 +1300,26 @@
         }
       });
 
-      btnLimpiarGaleria.addEventListener('click', () => {
-        try { localStorage.removeItem(CLAVE_GALERIA); } catch (_) {}
-        renderGaleria();
-      });
+      btnLimpiarGaleria.addEventListener('click', () => { try { localStorage.removeItem(CLAVE_GALERIA); } catch (_) {} renderGaleria(); });
 
       btnExportarJson.addEventListener('click', () => {
         const items = leerGaleria();
-        if (!items.length) {
-          hfEstado.textContent = 'Archiva al menos un instante antes de exportar la serie JSON para Hugging Face.';
-          return;
-        }
-        const payload = {
-          proyecto: 'Atlas Iconoclash · Palimpsesto WebGL2',
-          autor: 'Elver Chaparro Cardozo (Elvervisual)',
-          exportado: new Date().toISOString(),
-          total: items.length,
-          laminas: items
-        };
+        if (!items.length) { hfEstado.textContent = 'Archiva al menos un instante antes de exportar la serie JSON para Hugging Face.'; return; }
+        const payload = { proyecto: 'Atlas Iconoclash · Palimpsesto WebGL2', autor: 'Elver Chaparro Cardozo (Elvervisual)', exportado: new Date().toISOString(), total: items.length, laminas: items };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
         const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.download = 'palimpsesto-serie-' + Date.now() + '.json'; a.href = url; a.click();
+        const a = document.createElement('a'); a.download = 'palimpsesto-serie-' + Date.now() + '.json'; a.href = url; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 4000);
         hfEstado.textContent = 'Serie JSON exportada (' + items.length + ' láminas) lista para subir a tu Dataset en Hugging Face.';
       });
 
       btnHfCargar.addEventListener('click', () => {
         const raw = hfUrlInput.value.trim();
-        if (!raw) {
-          hfEstado.textContent = 'Pega una URL directa de audio (por ejemplo de huggingface.co/datasets/.../resolve/main/...).';
-          return;
-        }
+        if (!raw) { hfEstado.textContent = 'Pega una URL directa de audio (por ejemplo de huggingface.co/datasets/.../resolve/main/...).'; return; }
         const urlFinal = raw.includes('huggingface.co/datasets/') ? raw.replace('/blob/', '/resolve/') : raw;
         try {
-          if (!audioCtx) activarMapaSonoro();
+          if (micActivo) desactivarMicrofono();
+          asegurarAudioCtx(true);
           limpiarPaisaje();
           if (rotacionTimer) { clearInterval(rotacionTimer); rotacionTimer = null; }
           if (audioEl) { audioEl.pause(); URL.revokeObjectURL(audioEl.src); }
@@ -1234,9 +1331,7 @@
           }).catch(() => {
             hfEstado.textContent = 'No se pudo reproducir el audio remoto (verifica CORS o que sea enlace directo /resolve/main/).';
           });
-        } catch (_) {
-          hfEstado.textContent = 'Error al inicializar el conector de audio remoto.';
-        }
+        } catch (_) { hfEstado.textContent = 'Error al inicializar el conector de audio remoto.'; }
       });
 
       renderGaleria();
@@ -1247,7 +1342,7 @@
         ultimoMs = ahora;
         renderFrame(ahora * 0.001, dt);
         prevMouse.x = mouse.x; prevMouse.y = mouse.y;
-        force *= 0.86; rupture *= 0.90;
+        force *= 0.86; wordForce *= 0.94; rupture *= 0.90;
         cursorVis.x += (targetVis.x - cursorVis.x) * 0.25;
         cursorVis.y += (targetVis.y - cursorVis.y) * 0.25;
         reticula.style.transform = `translate3d(${cursorVis.x}px, ${cursorVis.y}px, 0)`;
