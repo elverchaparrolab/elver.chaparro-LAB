@@ -698,28 +698,50 @@
       ctx.rotate((rand() - 0.5) * (familia === 1 ? 0.18 : 0.9));
 
       if (familia === 0) {
-        // 1. Silueta humana en movimiento o gesto (cabeza, torso, brazos y piernas parametrizados)
-        const h = radioBase * (1.2 + rand() * 0.6);
-        const incl = (rand() - 0.5) * 0.35;
-        const brazoIzq = -Math.PI * (0.2 + rand() * 0.8);
-        const brazoDer = -Math.PI * (0.05 + rand() * 0.7);
-        const paso = 0.25 + rand() * 0.55;
+        // 1. Silueta humana escultórica y coreográfica (volúmenes anatómicos curvos: arco, zancada, suspensión, reclinación)
+        const h = radioBase * (1.15 + rand() * 0.65);
+        const pose = (tokId + Math.floor(rand() * 4)) % 4;
+        const arqueo = (rand() - 0.5) * h * 0.45;
         ctx.beginPath();
-        ctx.arc(incl * h * 0.2, -h * 0.58, h * 0.14, 0, Math.PI * 2);
-        ctx.moveTo(incl * h * 0.1, -h * 0.42);
-        ctx.lineTo(0, h * 0.08);
-        ctx.lineTo(-h * paso * 0.7, h * 0.68);
-        ctx.moveTo(0, h * 0.08);
-        ctx.lineTo(h * paso * 0.7, h * 0.68);
-        ctx.moveTo(incl * h * 0.08, -h * 0.34);
-        ctx.lineTo(Math.cos(brazoIzq) * h * 0.52, -h * 0.34 + Math.sin(brazoIzq) * h * 0.45);
-        ctx.moveTo(incl * h * 0.08, -h * 0.34);
-        ctx.lineTo(Math.cos(brazoDer) * h * 0.52, -h * 0.34 + Math.sin(brazoDer) * h * 0.45);
-        ctx.lineWidth = Math.max(6, h * 0.16);
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ctx.strokeStyle = ctx.fillStyle;
-        ctx.stroke();
+        if (pose === 0) {
+          // Figura en arco / puente dorsal
+          ctx.moveTo(-h * 0.65, h * 0.35);
+          ctx.bezierCurveTo(-h * 0.35, -h * 0.48, h * 0.35, -h * 0.48, h * 0.6, h * 0.35);
+          ctx.lineTo(h * 0.42, h * 0.35);
+          ctx.bezierCurveTo(h * 0.2, -h * 0.22, -h * 0.2, -h * 0.22, -h * 0.46, h * 0.35);
+          ctx.closePath();
+          ctx.fill();
+          ctx.beginPath(); ctx.arc(h * 0.38, -h * 0.18, h * 0.12, 0, Math.PI * 2); ctx.fill();
+        } else if (pose === 1) {
+          // Zancada dinámica / cuerpo proyectado hacia adelante
+          ctx.moveTo(-h * 0.55, h * 0.62);
+          ctx.quadraticCurveTo(-h * 0.2, h * 0.05, -h * 0.05, -h * 0.38);
+          ctx.quadraticCurveTo(h * 0.25, -h * 0.55, h * 0.62, -h * 0.32);
+          ctx.quadraticCurveTo(h * 0.22, -h * 0.22, h * 0.08, -h * 0.05);
+          ctx.quadraticCurveTo(h * 0.28, h * 0.32, h * 0.36, h * 0.65);
+          ctx.lineTo(h * 0.16, h * 0.65);
+          ctx.quadraticCurveTo(0, h * 0.25, -h * 0.12, h * 0.14);
+          ctx.lineTo(-h * 0.38, h * 0.62);
+          ctx.closePath();
+          ctx.fill();
+          ctx.beginPath(); ctx.arc(h * 0.18, -h * 0.52, h * 0.12, 0, Math.PI * 2); ctx.fill();
+        } else if (pose === 2) {
+          // Suspensión / flexión vertical de danza
+          ctx.moveTo(0, h * 0.68);
+          ctx.bezierCurveTo(-h * 0.34, h * 0.25, -h * 0.38, -h * 0.25, arqueo * 0.5, -h * 0.55);
+          ctx.bezierCurveTo(h * 0.32, -h * 0.32, h * 0.28, h * 0.18, h * 0.12, h * 0.68);
+          ctx.closePath();
+          ctx.fill();
+          ctx.beginPath(); ctx.arc(arqueo * 0.4, -h * 0.68, h * 0.12, 0, Math.PI * 2); ctx.fill();
+        } else {
+          // Figura reclinada orgánica
+          ctx.moveTo(-h * 0.72, h * 0.18);
+          ctx.bezierCurveTo(-h * 0.35, -h * 0.22, h * 0.15, -h * 0.12, h * 0.58, -h * 0.28);
+          ctx.bezierCurveTo(h * 0.42, h * 0.15, -h * 0.15, h * 0.28, -h * 0.72, h * 0.28);
+          ctx.closePath();
+          ctx.fill();
+          ctx.beginPath(); ctx.arc(h * 0.62, -h * 0.36, h * 0.11, 0, Math.PI * 2); ctx.fill();
+        }
       } else if (familia === 1) {
         // 2. Silueta arquitectónica (torres escalonadas, cúpulas, techos a dos aguas, puentes)
         const w = radioBase * (1.1 + rand() * 0.9);
