@@ -359,17 +359,7 @@
               <button type="button" class="forma-btn" data-forma="figuras">Figuras / siluetas</button>
             </div>
           </div>
-          <div class="formas-wrap">
-            <span class="formas-lbl">Textura y materia (soporte):</span>
-            <div class="formas-grupo" role="group" aria-label="Selector de textura y materia">
-              <button type="button" class="forma-btn tex-btn activo" data-tex="mixta">Mixta (azar)</button>
-              <button type="button" class="forma-btn tex-btn" data-tex="lienzo">Lino / papel</button>
-              <button type="button" class="forma-btn tex-btn" data-tex="empaste">Empaste / espátula</button>
-              <button type="button" class="forma-btn tex-btn" data-tex="marmolado">Fluido / marmolado</button>
-              <button type="button" class="forma-btn tex-btn" data-tex="tinta">Tinta y aguada</button>
-              <button type="button" class="forma-btn tex-btn" data-tex="bruma">Bruma y chispas</button>
-            </div>
-          </div>
+
         </div>
 
         <div class="multi-box" aria-label="Entradas opcionales: imagen, sonido y lugar">
@@ -570,14 +560,7 @@
       });
     });
 
-    document.querySelectorAll('.tex-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tex-btn').forEach(b => b.classList.remove('activo'));
-        btn.classList.add('activo');
-        texturaActiva = btn.dataset.tex;
-        if (ultimoPrompt) dibujar(tokenizar(ultimoPrompt), ultimaSemilla, ultimoPrompt);
-      });
-    });
+
 
     function cargarArchivoImagen(file) {
       if (!file || !file.type.startsWith('image/')) return;
