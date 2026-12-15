@@ -356,6 +356,16 @@
           <div id="mapa" aria-label="Mapa interactivo de Colombia para marcar puntos sonoros y visuales"></div>
           <div class="ctrl-grupo">
             <button type="button" class="btn" id="btn-recorrer">Generar cartografía y texto</button>
+            <button type="button" class="btn btn-sec" id="btn-deshacer" disabled>Deshacer</button>
+            <button type="button" class="btn btn-sec" id="btn-rehacer" disabled>Rehacer</button>
+            <select id="color-mapa" aria-label="Color temático del mapa" style="width:auto;min-width:155px;">
+              <option value="#992B25">Color: Rojo carmín</option>
+              <option value="#2E6B47">Color: Verde bosque</option>
+              <option value="#1E4E8C">Color: Azul cobalto</option>
+              <option value="#B8860B">Color: Amarillo ocre</option>
+              <option value="#6B2D5C">Color: Violeta</option>
+              <option value="#17181A">Color: Negro tinta</option>
+            </select>
             <button type="button" class="btn btn-sec" id="btn-vista-colombia">Ver Colombia</button>
             <button type="button" class="btn btn-sec" id="btn-ruta-azar">Deriva aleatoria</button>
             <button type="button" class="btn btn-sec" id="btn-limpiar-ruta">Limpiar</button>
@@ -540,6 +550,9 @@
     const btnAddGmaps = document.getElementById('btn-agregar-gmaps');
     const btnGps = document.getElementById('btn-gps');
     const btnRecorrer = document.getElementById('btn-recorrer');
+    const btnDeshacer = document.getElementById('btn-deshacer');
+    const btnRehacer = document.getElementById('btn-rehacer');
+    const selectColorMapa = document.getElementById('color-mapa');
     const btnVistaCol = document.getElementById('btn-vista-colombia');
     const btnRutaAzar = document.getElementById('btn-ruta-azar');
     const btnLimpiar = document.getElementById('btn-limpiar-ruta');
@@ -619,7 +632,24 @@
 
     let puntoActivoIdx = 0;
     let puntoSonandoId = null;
+    let colorMapa = '#992B25';
+    let historialMapa = [];
+    let futuroMapa = [];
     let iteracion = 1;
+
+    function snapshotEstado() {
+      return JSON.stringify({ estaciones, puntoActivoIdx, colorMapa });
+    }
+    function actualizarBotonesHistorial() {
+      btnDeshacer.disabled = historialMapa.length === 0;
+      btnRehacer.disabled = futuroMapa.length === 0;
+    }
+    function guardarHistorial() {
+      historialMapa.push(snapshotEstado());
+      if (historialMapa.length > 40) historialMapa.shift();
+      futuroMapa = [];
+      actualizarBotonesHistorial();
+    }
     let generoActual = 'cronica';
     let textoPlano = '';
     let tituloActual = '';
@@ -635,6 +665,7 @@
       }).addTo(mapa);
       capaRuta = L.layerGroup().addTo(mapa);
       mapa.on('click', (e) => {
+        guardarHistorial();
         const nuevo = {
           id: 'punto-' + Date.now().toString(36),
           lat: Number(e.latlng.lat.toFixed(5)),
@@ -748,16 +779,16 @@
         marcadores = {};
         const coords = estaciones.map(e => [e.lat, e.lon]);
         if (coords.length > 1) {
-          L.polyline(coords, { color: '#992B25', weight: 2.5, dashArray: '5,5' }).addTo(capaRuta);
+          L.polyline(coords, { color: colorMapa, weight: 3, dashArray: '5,5' }).addTo(capaRuta);
         }
         estaciones.forEach((e, idx) => {
           const esActivo = idx === puntoActivoIdx;
           const m = L.circleMarker([e.lat, e.lon], {
-            radius: esActivo ? 8 : 6,
+            radius: esActivo ? 9 : 6.5,
             color: '#17181A',
             weight: 2,
-            fillColor: esActivo ? '#17181A' : '#992B25',
-            fillOpacity: 1
+            fillColor: colorMapa,
+            fillOpacity: esActivo ? 1 : 0.85
           }).bindPopup(popupHtml(e, idx)).addTo(capaRuta);
           m.on('click', () => {
             puntoActivoIdx = idx;
@@ -800,9 +831,17 @@
           </div>
           <div class="ctrl-grupo">
             <button type="button" class="btn btn-sec ${puntoSonandoId === p.id ? 'activo' : ''}" data-escuchar="${idx}">Escuchar</button>
+            <button type="button" class="btn btn-sec" data-quitar="${idx}" title="Quitar este punto">Quitar</button>
           </div>
         `;
         div.querySelector('[data-escuchar]').addEventListener('click', () => reproducirPunto(idx));
+        div.querySelector('[data-quitar]').addEventListener('click', () => {
+          guardarHistorial();
+          estaciones.splice(idx, 1);
+          puntoActivoIdx = Math.min(puntoActivoIdx, estaciones.length - 1);
+          iteracion++;
+          actualizarTodo(false);
+        });
         listaPuntos.appendChild(div);
       });
     }
@@ -918,7 +957,8 @@
       Object.keys(poli).forEach((k, idx) => {
         if (!poli[k].activa) return;
         const radioBase = 24 + poli[k].vol * 90;
-        ctx.strokeStyle = idx % 2 === 0 ? 'rgba(153,43,37,0.34)' : 'rgba(23,24,26,0.28)';
+        ctx.strokeStyle = idx % 2 === 0 ? colorMapa : 'rgba(23,24,26,0.28)';
+        ctx.globalAlpha = idx % 2 === 0 ? 0.35 : 1;
         ctx.lineWidth = 1 + poli[k].vol * 2;
         pts.forEach((p) => {
           const anillos = 2 + Math.floor(rng() * 4);
@@ -928,6 +968,7 @@
             ctx.stroke();
           }
         });
+        ctx.globalAlpha = 1;
       });
 
       ctx.strokeStyle = '#17181A';
@@ -937,7 +978,7 @@
       ctx.stroke();
 
       pts.forEach((p, i) => {
-        ctx.fillStyle = '#992B25';
+        ctx.fillStyle = colorMapa;
         ctx.beginPath(); ctx.arc(p.x, p.y, 7, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#17181A';
         ctx.font = '12px ui-monospace, monospace';
@@ -1031,6 +1072,7 @@
     btnGuardarPunto.addEventListener('click', () => {
       const p = estaciones[puntoActivoIdx];
       if (!p) return;
+      guardarHistorial();
       p.nombre = (ptNombre.value || '').trim() || p.nombre;
       p.categoria = ptCategoria.value;
       p.imagen = (ptImgUrl.value || '').trim();
@@ -1043,6 +1085,7 @@
 
     btnBorrarPunto.addEventListener('click', () => {
       if (!estaciones.length) return;
+      guardarHistorial();
       estaciones.splice(puntoActivoIdx, 1);
       puntoActivoIdx = Math.max(0, estaciones.length - 1);
       iteracion++;
@@ -1067,6 +1110,7 @@
     btnAddGmaps.addEventListener('click', () => {
       const p = parseGoogleMapsOLatLon(inputGmaps.value || '');
       if (!p) return;
+      guardarHistorial();
       estaciones.push({
         id: 'punto-' + Date.now().toString(36),
         lat: p.lat,
@@ -1107,6 +1151,7 @@
     });
 
     btnRutaAzar.addEventListener('click', () => {
+      guardarHistorial();
       const rng = crearRNG(Date.now());
       const ciudades = [
         { lat: 5.5353, lon: -73.3678, nombre: 'Tunja', categoria: 'Urbano' },
@@ -1135,7 +1180,40 @@
     });
 
     btnRecorrer.addEventListener('click', () => { iteracion++; actualizarTodo(false); });
-    btnLimpiar.addEventListener('click', () => { estaciones = []; puntoActivoIdx = -1; iteracion++; actualizarTodo(false); });
+    btnLimpiar.addEventListener('click', () => { guardarHistorial(); estaciones = []; puntoActivoIdx = -1; iteracion++; actualizarTodo(false); });
+
+    btnDeshacer.addEventListener('click', () => {
+      if (!historialMapa.length) return;
+      futuroMapa.push(snapshotEstado());
+      const prev = JSON.parse(historialMapa.pop());
+      estaciones = prev.estaciones;
+      puntoActivoIdx = prev.puntoActivoIdx;
+      colorMapa = prev.colorMapa || '#992B25';
+      selectColorMapa.value = colorMapa;
+      actualizarBotonesHistorial();
+      iteracion++;
+      actualizarTodo(false);
+    });
+
+    btnRehacer.addEventListener('click', () => {
+      if (!futuroMapa.length) return;
+      historialMapa.push(snapshotEstado());
+      const next = JSON.parse(futuroMapa.pop());
+      estaciones = next.estaciones;
+      puntoActivoIdx = next.puntoActivoIdx;
+      colorMapa = next.colorMapa || '#992B25';
+      selectColorMapa.value = colorMapa;
+      actualizarBotonesHistorial();
+      iteracion++;
+      actualizarTodo(false);
+    });
+
+    selectColorMapa.addEventListener('change', () => {
+      guardarHistorial();
+      colorMapa = selectColorMapa.value;
+      dibujarMapa(false);
+      dibujarCartografia();
+    });
 
     btnsGen.forEach(b => b.addEventListener('click', () => {
       generoActual = b.dataset.gen;
@@ -1149,6 +1227,7 @@
       const payload = {
         proyecto: 'Cartografías sonoras y derivas algorítmicas · Colombia',
         fecha: new Date().toISOString(),
+        colorMapa,
         distanciaKm: Number(distanciaTotalKm().toFixed(3)),
         estaciones,
         polifonia: estadoPolifonia(),
@@ -1173,7 +1252,12 @@
         try {
           const data = JSON.parse(r.result);
           if (Array.isArray(data.estaciones)) {
+            guardarHistorial();
             estaciones = data.estaciones;
+            if (data.colorMapa) {
+              colorMapa = data.colorMapa;
+              selectColorMapa.value = colorMapa;
+            }
             puntoActivoIdx = estaciones.length ? 0 : -1;
             iteracion++;
             actualizarTodo(true);
