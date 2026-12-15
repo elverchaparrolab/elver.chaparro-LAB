@@ -383,16 +383,16 @@
             </div>
           </div>
           <div class="sugerencias">
-            <span class="sug-lbl">Probar:</span>
+            <span class="sug-lbl">Probar (ES / EN):</span>
             <button type="button" class="chip" data-w="dolor">dolor</button>
-            <button type="button" class="chip" data-w="alegría">alegría</button>
-            <button type="button" class="chip" data-w="melancolía">melancolía</button>
+            <button type="button" class="chip" data-w="joy">joy</button>
+            <button type="button" class="chip" data-w="melancholy">melancholy</button>
             <button type="button" class="chip" data-w="palimpsesto">palimpsesto</button>
-            <button type="button" class="chip" data-w="rabia y archivo">rabia y archivo</button>
+            <button type="button" class="chip" data-w="rage and archive">rage and archive</button>
           </div>
           <form class="chat-form" id="form">
             <div class="input-fila">
-              <input id="prompt" type="text" placeholder="Escribe una emoción, palabra o frase..." autocomplete="off" required>
+              <input id="prompt" type="text" placeholder="Escribe en español o inglés (ej. dolor, joy, storm, archive)..." autocomplete="off" required>
               <button type="submit" class="btn">Generar</button>
             </div>
           </form>
@@ -533,14 +533,16 @@
     let imagenBase = null;
     let nombreImagenBase = '';
 
-    // Mapa afectivo-cromático: relaciona palabras con temperatura, saturación y lenguaje pictórico
+    // Diccionario afectivo-cromático bilingüe (ES / EN): relaciona palabras con temperatura, saturación y lenguaje pictórico
     const LEXICO_EMOCIONAL = [
-      { keys: ['dolor', 'duelo', 'herida', 'tristeza', 'pena', 'ausencia'], temp: 0.20, sat: 58, forma: 'rothko', etiqueta: 'fría · campo contenido' },
-      { keys: ['melancol', 'nostalgia', 'silencio', 'noche', 'olvido', 'ruina'], temp: 0.28, sat: 48, forma: 'rothko', etiqueta: 'fría · veladura lenta' },
-      { keys: ['calma', 'agua', 'mar', 'reposo', 'aire', 'contempla'], temp: 0.36, sat: 65, forma: 'organica', etiqueta: 'templada-fría · flujo orgánico' },
-      { keys: ['alegr', 'fiesta', 'luz', 'risa', 'juego', 'vida', 'celebr'], temp: 0.85, sat: 92, forma: 'organica', etiqueta: 'cálida · expansión luminosa' },
-      { keys: ['rabia', 'furia', 'fuego', 'grito', 'corte', 'iconoclash'], temp: 0.95, sat: 95, forma: 'gestual', etiqueta: 'muy cálida · trazo expresionista' },
-      { keys: ['archivo', 'memoria', 'palimpsesto', 'mapa', 'atlas'], temp: 0.55, sat: 75, forma: 'geometrica', etiqueta: 'neutra · abstracción geométrica' }
+      { keys: ['dolor', 'duelo', 'herida', 'tristeza', 'pena', 'ausencia', 'pain', 'grief', 'sorrow', 'wound', 'sadness', 'loss', 'absence', 'trauma'], temp: 0.20, sat: 58, forma: 'rothko', etiqueta: 'fría · campo contenido' },
+      { keys: ['melancol', 'nostalgia', 'silencio', 'noche', 'olvido', 'ruina', 'sombra', 'soledad', 'vacio', 'melanchol', 'silence', 'night', 'oblivion', 'ruin', 'shadow', 'solitude', 'void', 'emptiness', 'ghost', 'espectro'], temp: 0.28, sat: 48, forma: 'rothko', etiqueta: 'fría · veladura lenta' },
+      { keys: ['calma', 'agua', 'mar', 'reposo', 'aire', 'contempla', 'seren', 'paz', 'brisa', 'calm', 'water', 'sea', 'ocean', 'rest', 'air', 'seren', 'peace', 'breeze', 'breath', 'respir', 'stillness'], temp: 0.36, sat: 65, forma: 'organica', etiqueta: 'templada-fría · flujo orgánico' },
+      { keys: ['miedo', 'angustia', 'vertigo', 'incertidumbre', 'temor', 'ansiedad', 'fear', 'dread', 'anxiety', 'vertigo', 'uncertainty', 'chaos', 'caos'], temp: 0.24, sat: 72, forma: 'gestual', etiqueta: 'fría · tensión gestual' },
+      { keys: ['amor', 'deseo', 'ternura', 'calor', 'abrazo', 'piel', 'love', 'desire', 'tenderness', 'warmth', 'embrace', 'skin', 'intimacy'], temp: 0.78, sat: 84, forma: 'rothko', etiqueta: 'cálida · veladura íntima' },
+      { keys: ['alegr', 'fiesta', 'luz', 'risa', 'juego', 'vida', 'celebr', 'esperanza', 'euforia', 'joy', 'happi', 'light', 'laugh', 'play', 'life', 'celebrat', 'hope', 'euphoria', 'bloom', 'sun'], temp: 0.85, sat: 92, forma: 'organica', etiqueta: 'cálida · expansión luminosa' },
+      { keys: ['rabia', 'furia', 'fuego', 'grito', 'corte', 'iconoclash', 'tormenta', 'fractura', 'rage', 'fury', 'anger', 'fire', 'scream', 'cut', 'clash', 'storm', 'rupture', 'fracture', 'blaze'], temp: 0.95, sat: 95, forma: 'gestual', etiqueta: 'muy cálida · trazo expresionista' },
+      { keys: ['archivo', 'memoria', 'palimpsesto', 'mapa', 'atlas', 'huella', 'fragmento', 'indice', 'tiempo', 'archive', 'memory', 'palimpsest', 'map', 'trace', 'fragment', 'index', 'time', 'grid', 'reticula'], temp: 0.55, sat: 75, forma: 'geometrica', etiqueta: 'neutra · abstracción geométrica' }
     ];
 
     function detectarEmocion(texto) {
