@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Palimpsesto · Campo WebGL · Atlas Iconoclash</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;1,400&family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070606;
+      --ink: #ebe4d8;
+      --muted: rgba(235, 228, 216, 0.56);
+      --gold: #c99754;
+      --line: rgba(235, 228, 216, 0.16);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      -webkit-font-smoothing: antialiased;
+    }
+    .escena-campo {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      min-height: 540px;
+      overflow: hidden;
+      user-select: none;
+    }
+    #gl-campo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: none;
+    }
+    @media (pointer: coarse) {
+      #gl-campo { cursor: crosshair; }
+      #reticula { display: none !important; }
+    }
+    #reticula {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 44px;
+      height: 44px;
+      margin: -22px 0 0 -22px;
+      border: 1px solid rgba(201, 151, 84, 0.55);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 30;
+      transition: opacity 0.25s ease, transform 0.08s linear;
+      opacity: 0;
+    }
+    #reticula::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 4px;
+      height: 4px;
+      margin: -2px 0 0 -2px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+
+    .hud {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 24px;
+    }
+    .hud-top, .hud-bot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .hud-stat {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .hud-stat strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .hud-titulo {
+      font-family: "Alegreya", Georgia, serif;
+      font-style: italic;
+      font-size: 16px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(235, 228, 216, 0.82);
+      text-align: center;
+    }
+
+    .hud-centro {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      pointer-events: none;
+      z-index: 15;
+      transition: opacity 0.8s ease;
+      max-width: 90vw;
+    }
+    .hud-centro h1 {
+      font-family: "Bebas Neue", Impact, sans-serif;
+      font-size: clamp(34px, 5.4vw, 68px);
+      line-height: 0.94;
+      letter-spacing: 0.02em;
+      font-weight: 400;
+      text-transform: uppercase;
+      background: linear-gradient(95deg, #ebe3d3 0%, #c6a56a 52%, #7c602e 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 10px;
+    }
+    .hud-centro p {
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(235, 228, 216, 0.5);
+      line-height: 1.7;
+    }
+
+    .hud-ctrl {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .barra-palabra {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(12, 10, 9, 0.72);
+      border: 1px solid var(--line);
+      padding: 5px 8px;
+      backdrop-filter: blur(8px);
+    }
+    .barra-palabra input[type="text"] {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--ink);
+      font-family: "Alegreya", Georgia, serif;
+      font-size: 15px;
+      width: 150px;
+    }
+    .barra-palabra input[type="text"]::placeholder {
+      color: rgba(235, 228, 216, 0.36);
+    }
+    .barra-palabra input[type="range"] {
+      width: 72px;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+    .lbl-mini {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .btn-hud {
+      pointer-events: auto;
+      background: rgba(12, 10, 9, 0.76);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 8px 13px;
+      font-family: inherit;
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+      text-decoration: none;
+    }
+    .btn-hud:hover {
+      border-color: var(--gold);
+      color: #fff;
+    }
+    .btn-archivar {
+      border-color: rgba(201, 151, 84, 0.7);
+      box-shadow: 0 0 0 1px rgba(201, 151, 84, 0.22);
+    }
+    .btn-archivar:hover {
+      background: rgba(201, 151, 84, 0.16);
+    }
+    .btn-hud.activo {
+      border-color: var(--gold);
+      background: rgba(201, 151, 84, 0.22);
+      color: #fff;
+    }
+    .select-hud {
+      pointer-events: auto;
+      background: rgba(12, 10, 9, 0.78);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 7px 9px;
+      font-family: inherit;
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    #aviso-fallback {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      background: var(--bg);
+      z-index: 50;
+      font-family: "Alegreya", Georgia, serif;
+      font-size: 18px;
+    }
+
+    /* Ficha editorial inferior (comportamiento como estructura) */
+    .ficha-editorial {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 64px 24px 88px;
+      border-top: 1px solid var(--line);
+    }
+    .ficha-intro {
+      font-family: "Alegreya", Georgia, serif;
+      font-size: clamp(21px, 2.5vw, 27px);
+      line-height: 1.48;
+      color: var(--ink);
+      margin-bottom: 24px;
+    }
+    .etiqueta-estado {
+      display: inline-block;
+      border: 1px solid rgba(201, 151, 84, 0.45);
+      background: rgba(201, 151, 84, 0.08);
+      color: var(--gold);
+      padding: 7px 14px;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .ficha-nota-cursiva {
+      font-family: "Alegreya", Georgia, serif;
+      font-style: italic;
+      font-size: 19px;
+      line-height: 1.55;
+      color: rgba(235, 228, 216, 0.82);
+      margin-bottom: 34px;
+    }
+    .bloque-importa {
+      border-left: 2px solid rgba(201, 151, 84, 0.7);
+      padding-left: 22px;
+      margin-bottom: 40px;
+    }
+    .bloque-importa h2 {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .bloque-importa p {
+      font-family: "Alegreya", Georgia, serif;
+      font-size: 19.5px;
+      line-height: 1.6;
+      color: rgba(235, 228, 216, 0.88);
+    }
+    .ficha-reglas {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      padding: 24px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 28px;
+    }
+    .ficha-reglas h3 {
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+    .ficha-reglas p {
+      font-family: "Alegreya", Georgia, serif;
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .ficha-cita {
+      font-family: "Alegreya", Georgia, serif;
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .ficha-cita a {
+      color: var(--gold);
+      text-underline-offset: 4px;
+    }
+
+    @media (max-width: 720px) {
+      .hud { padding: 12px 14px; }
+      .hud-titulo { font-size: 13px; letter-spacing: 0.14em; width: 100%; order: -1; }
+      .barra-palabra input[type="text"] { width: 112px; font-size: 14px; }
+      .btn-hud { padding: 7px 10px; font-size: 10px; }
+      .ficha-editorial { padding: 42px 18px 64px; }
+      .ficha-reglas { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <section class="escena-campo" id="escena-campo">
+    <canvas id="gl-campo" aria-label="Campo generativo WebGL de memoria e interferencia"></canvas>
+    <div id="reticula" aria-hidden="true"></div>
+
+    <div class="hud-centro" id="hud-centro" aria-hidden="true">
+      <h1>Sistemas generativos<br>que responden a la presencia</h1>
+      <p>Mueve el cursor o activa el mapa sonoro · Cada gesto decae</p>
+    </div>
+
+    <div class="hud">
+      <header class="hud-top">
+        <div class="hud-stat">
+          HUELLAS: <strong id="val-huellas">0</strong> · ENTROPÍA: <strong id="val-entropia">0%</strong>
+        </div>
+        <div class="hud-titulo">Palimpsesto · Campo WebGL</div>
+        <div class="hud-ctrl">
+          <form class="barra-palabra" id="form-palabra" autocomplete="off">
+            <input type="text" id="input-palabra" placeholder="Palabra o emoción…" aria-label="Palabra para modular el campo">
+            <span class="lbl-mini" title="Temperatura cromática">T</span>
+            <input type="range" id="input-temp" min="0" max="1" step="0.01" value="0.72" aria-label="Temperatura cromática">
+            <button type="submit" class="btn-hud" style="padding:4px 8px;">Fijar</button>
+          </form>
+        </div>
+      </header>
+
+      <footer class="hud-bot">
+        <div class="hud-ctrl">
+          <button type="button" class="btn-hud" id="btn-sonido" aria-pressed="false">Mapa sonoro: off</button>
+          <select class="select-hud" id="modo-sonido" aria-label="Paisaje sonoro">
+            <option value="auto">Iterar: Auto</option>
+            <option value="urbano">Urbano</option>
+            <option value="natural">Natural</option>
+            <option value="interestelar">Interestelar</option>
+          </select>
+          <button type="button" class="btn-hud" id="btn-audio-archivo" title="Cargar audio propio o CC0">Audio</button>
+          <input type="file" id="input-audio-archivo" accept="audio/*" hidden>
+          <button type="button" class="btn-hud" id="btn-reset">Reiniciar</button>
+          <a class="btn-hud" href="tokens-imagen.html">Consola 2D</a>
+        </div>
+        <button type="button" class="btn-hud btn-archivar" id="btn-archivar">Archivar instante (PNG)</button>
+        <button type="button" class="btn-hud" id="btn-ruptura">[ Espacio ] Ruptura</button>
+      </footer>
+    </div>
+  </section>
+
+  <section class="ficha-editorial" aria-label="Ficha de comportamiento de la obra">
+    <p class="ficha-intro">Una pieza interactiva en WebGL2 con mapa sonoro generativo: cada gesto, palabra y frecuencia acumula tensión sobre el campo hasta su disolución o ruptura.</p>
+    <span class="etiqueta-estado">Cambia de estado</span>
+    <p class="ficha-nota-cursiva">Cada gesto deja una estela térmica que se transforma en cicatriz persistente mientras dura la sesión; no existe un botón para deshacer una acción aislada.</p>
+    <div class="bloque-importa">
+      <h2>Por qué importa</h2>
+      <p>Shaders WebGL2 y audio generativo con memoria: la superficie responde en tiempo real al movimiento del puntero, al paisaje sonoro (urbano, natural o interestelar) y a la temperatura cromática de cada palabra. En un contexto de exhibición o archivo vivo, hace visible la huella acumulada durante el tramo que fije la política de reinicio.</p>
+    </div>
+    <div class="ficha-reglas">
+      <div>
+        <h3>Política de reinicio</h3>
+        <p>En la web opera por sesión (se reinicia al recargar o con doble clic / <em>Reiniciar</em>). En sala puede fijarse por jornada o por periodo de exposición.</p>
+      </div>
+      <div>
+        <h3>Autonomía técnica</h3>
+        <p>Corre íntegramente en la GPU del navegador sin librerías gráficas externas ni dependencia de servidores para el audio o la imagen.</p>
+      </div>
+    </div>
+    <p class="ficha-cita"><strong>Marco de referencia:</strong> Iglesias, A. (2026). <em>El comportamiento como estructura. Notas sobre sistemas generativos en contextos de exhibición</em>. Documento de trabajo, versión 1.0. PROJEKTA2. <a href="https://projekta2.com/es/el-comportamiento-como-estructura/" target="_blank" rel="noopener noreferrer">projekta2.com/es/el-comportamiento-como-estructura/</a></p>
+  </section>
+
+  <div id="aviso-fallback">Tu navegador no pudo inicializar WebGL2 para este campo generativo.</div>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById('gl-campo');
+      const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, preserveDrawingBuffer: false });
+      if (!gl) {
+        document.getElementById('aviso-fallback').style.display = 'flex';
+        return;
+      }
+
+      const reticula = document.getElementById('reticula');
+      const hudCentro = document.getElementById('hud-centro');
+      const valHuellas = document.getElementById('val-huellas');
+      const valEntropia = document.getElementById('val-entropia');
+      const formPalabra = document.getElementById('form-palabra');
+      const inputPalabra = document.getElementById('input-palabra');
+      const inputTemp = document.getElementById('input-temp');
+      const btnReset = document.getElementById('btn-reset');
+      const btnArchivar = document.getElementById('btn-archivar');
+      const btnRuptura = document.getElementById('btn-ruptura');
+      const btnSonido = document.getElementById('btn-sonido');
+      const modoSonidoSel = document.getElementById('modo-sonido');
+      const btnAudioArchivo = document.getElementById('btn-audio-archivo');
+      const inputAudioArchivo = document.getElementById('input-audio-archivo');
+
+      const VS = `#version 300 es
+      in vec2 aPos;
+      out vec2 vUv;
+      void main() {
+        vUv = aPos * 0.5 + 0.5;
+        gl_Position = vec4(aPos, 0.0, 1.0);
+      }`;
+
+      // Simulación continua en GPU: advección por curl-noise + inyección de segmento + cicatriz + ruptura
+      const SIM_FS = `#version 300 es
+      precision highp float;
+      in vec2 vUv;
+      out vec4 outColor;
+
+      uniform sampler2D uState;
+      uniform vec2 uRes;
+      uniform float uTime;
+      uniform float uDt;
+      uniform vec2 uMouse;
+      uniform vec2 uPrevMouse;
+      uniform float uForce;
+      uniform float uRupture;
+      uniform float uTemp;
+      uniform float uSeed;
+      uniform float uAudioBass;
+      uniform float uAudioMid;
+      uniform float uAudioHigh;
+      uniform vec2 uAudioPos;
+
+      float hash(vec2 p) {
+        p = fract(p * vec2(123.34, 456.21));
+        p += dot(p, p + 45.32);
+        return fract(p.x * p.y);
+      }
+
+      float noise(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = fract(p);
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        float a = hash(i);
+        float b = hash(i + vec2(1.0, 0.0));
+        float c = hash(i + vec2(0.0, 1.0));
+        float d = hash(i + vec2(1.0, 1.0));
+        return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+      }
+
+      float fbm(vec2 p) {
+        float v = 0.0;
+        float a = 0.5;
+        mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
+        for (int i = 0; i < 4; i++) {
+          v += a * noise(p);
+          p = rot * p * 2.03 + vec2(17.1, 31.7);
+          a *= 0.5;
+        }
+        return v;
+      }
+
+      float distSegmento(vec2 p, vec2 a, vec2 b) {
+        vec2 pa = p - a, ba = b - a;
+        float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-6), 0.0, 1.0);
+        return length(pa - ba * h);
+      }
+
+      void main() {
+        vec2 aspect = vec2(uRes.x / max(uRes.y, 1.0), 1.0);
+        vec2 p = vUv * aspect;
+
+        // Campo de flujo orgánico (curl aproximado)
+        float eps = 0.015;
+        vec2 np = p * 2.6 + vec2(uTime * 0.045, -uTime * 0.032) + uSeed * 3.1;
+        float n1 = fbm(np + vec2(0.0, eps));
+        float n2 = fbm(np - vec2(0.0, eps));
+        float n3 = fbm(np + vec2(eps, 0.0));
+        float n4 = fbm(np - vec2(eps, 0.0));
+        vec2 curl = vec2(n1 - n2, -(n3 - n4)) / (2.0 * eps);
+
+        vec2 px = 1.0 / uRes;
+        vec2 uvBack = clamp(vUv - curl * 0.0014 * (1.0 + uRupture * 5.5 + uAudioBass * 2.8), px, 1.0 - px);
+        vec4 prev = texture(uState, uvBack);
+
+        // Difusión suave de 4 vecinos para dar cuerpo líquido sin bordes duros
+        vec4 nUp = texture(uState, clamp(uvBack + vec2(0.0, px.y * 1.5), px, 1.0 - px));
+        vec4 nDn = texture(uState, clamp(uvBack - vec2(0.0, px.y * 1.5), px, 1.0 - px));
+        vec4 nLf = texture(uState, clamp(uvBack - vec2(px.x * 1.5, 0.0), px, 1.0 - px));
+        vec4 nRt = texture(uState, clamp(uvBack + vec2(px.x * 1.5, 0.0), px, 1.0 - px));
+        vec4 blur = (prev * 3.6 + nUp + nDn + nLf + nRt) / 7.6;
+
+        float energy = mix(prev.r, blur.r, 0.34);
+        float scar   = mix(prev.g, blur.g, 0.05);
+        float phase  = prev.b;
+        float therm  = mix(prev.a, blur.a, 0.20);
+
+        // Decaimiento más lento para mayor solidez y presencia pictórica
+        energy *= exp(-uDt * 0.22);
+        scar   *= exp(-uDt * 0.009);
+        phase  *= exp(-uDt * 0.72);
+
+        // Inyección continua del gesto entre uPrevMouse y uMouse
+        float d = distSegmento(p, uPrevMouse * aspect, uMouse * aspect);
+        float radio = 0.062 + uForce * 0.048;
+        float brush = exp(-(d * d) / (radio * radio)) * uForce;
+        float grano = fbm(p * 16.0 + uTime * 0.85);
+        float inyeccion = brush * (0.65 + 0.75 * grano) * 0.62;
+
+        // Inyección sonora en el foco armónico móvil
+        float dAud = length(p - uAudioPos * aspect);
+        float rAud = 0.08 + uAudioMid * 0.14;
+        float pulsoAud = exp(-(dAud * dAud) / (rAud * rAud)) * (uAudioMid * 0.22 + uAudioHigh * 0.18);
+
+        energy = clamp(energy + inyeccion + pulsoAud, 0.0, 1.0);
+        scar   = clamp(scar + inyeccion * 0.38 + pulsoAud * 0.22, 0.0, 1.0);
+        therm  = mix(therm, clamp(uTemp + (uAudioHigh - uAudioBass) * 0.25, 0.0, 1.0), clamp((inyeccion + pulsoAud) * 1.8, 0.0, 1.0));
+
+        // Onda de ruptura diagonal
+        if (uRupture > 0.01) {
+          float diag = sin((p.x * 1.4 + p.y * 0.95) * 32.0 - uTime * 9.0 + fbm(p * 6.0) * 3.0);
+          float onda = smoothstep(0.32, 0.98, abs(diag)) * uRupture;
+          energy = clamp(energy + onda * 0.22, 0.0, 1.0);
+          scar   = clamp(scar + onda * 0.10, 0.0, 1.0);
+          phase  = clamp(phase + onda * 0.75, 0.0, 1.0);
+        }
+
+        // Pulso latente perceptible para dar materia al fondo oscuro
+        float latente = smoothstep(0.42, 0.88, fbm(p * 3.0 + vec2(uTime * 0.035, -uTime * 0.02))) * (0.0045 + uAudioBass * 0.008);
+        energy = clamp(energy + latente, 0.0, 1.0);
+
+        outColor = vec4(energy, scar, phase, therm);
+      }`;
+
+      // Render final con relieve espacial, iluminación cálida/fría y grano de archivo
+      const DISPLAY_FS = `#version 300 es
+      precision highp float;
+      in vec2 vUv;
+      out vec4 outColor;
+
+      uniform sampler2D uState;
+      uniform vec2 uRes;
+      uniform float uTime;
+      uniform float uTemp;
+      uniform float uSeed;
+      uniform float uRupture;
+
+      float hash(vec2 p) {
+        return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+      }
+
+      vec3 paletaTermica(float t, float intensidad) {
+        // Frío abismal (azul/cian mineral) <-> Cálido (ámbar, cobre, carmín)
+        vec3 frioBase = vec3(0.05, 0.14, 0.24);
+        vec3 frioLuz  = vec3(0.35, 0.68, 0.82);
+        vec3 calBase  = vec3(0.34, 0.11, 0.04);
+        vec3 calLuz   = vec3(0.95, 0.68, 0.28);
+
+        vec3 base = mix(frioBase, calBase, t);
+        vec3 luz  = mix(frioLuz, calLuz, t);
+        return mix(base, luz, smoothstep(0.15, 0.95, intensidad));
+      }
+
+      void main() {
+        vec2 px = 1.0 / uRes;
+        vec4 st = texture(uState, vUv);
+        float e = st.r;
+        float s = st.g;
+        float ph = st.b;
+        float tLocal = mix(uTemp, st.a, smoothstep(0.02, 0.35, e + s));
+
+        // Relieve por diferencias finitas sobre energía + cicatriz
+        float hL = texture(uState, vUv - vec2(px.x * 2.0, 0.0)).r + texture(uState, vUv - vec2(px.x * 2.0, 0.0)).g * 0.8;
+        float hR = texture(uState, vUv + vec2(px.x * 2.0, 0.0)).r + texture(uState, vUv + vec2(px.x * 2.0, 0.0)).g * 0.8;
+        float hD = texture(uState, vUv - vec2(0.0, px.y * 2.0)).r + texture(uState, vUv - vec2(0.0, px.y * 2.0)).g * 0.8;
+        float hU = texture(uState, vUv + vec2(0.0, px.y * 2.0)).r + texture(uState, vUv + vec2(0.0, px.y * 2.0)).g * 0.8;
+        vec3 normal = normalize(vec3((hL - hR) * 3.8, (hD - hU) * 3.8, 0.45));
+        vec3 luzDir = normalize(vec3(-0.35, 0.65, 0.68));
+        float difusa = max(dot(normal, luzDir), 0.0);
+        float especular = pow(max(dot(reflect(-luzDir, normal), vec3(0.0, 0.0, 1.0)), 0.0), 14.0);
+
+        // Fondo abismal con estrías verticales muy sutiles
+        float estria = sin(vUv.x * 22.0 + uSeed * 6.28 + sin(vUv.y * 4.0 + uTime * 0.15)) * 0.5 + 0.5;
+        vec3 fondo = vec3(0.024, 0.021, 0.020) + estria * vec3(0.016, 0.011, 0.007);
+
+        vec3 colCicatriz = paletaTermica(tLocal, s * 0.92) * (0.58 + 0.78 * difusa);
+        vec3 colEnergia  = paletaTermica(tLocal, min(1.0, e * 1.25)) * (1.05 + 0.85 * difusa) + vec3(0.98, 0.88, 0.68) * especular * 0.55;
+
+        vec3 col = fondo;
+        col = mix(col, colCicatriz, smoothstep(0.015, 0.45, s) * 0.92);
+        col += colEnergia * smoothstep(0.015, 0.72, e);
+
+        // Destello de interferencia en ruptura
+        if (ph > 0.01) {
+          col += vec3(0.75, 0.42, 0.18) * ph * 0.35;
+        }
+
+        // Viñeta y grano fílmico sutil
+        vec2 vc = vUv - 0.5;
+        float vig = 1.0 - dot(vc, vc) * 0.95;
+        col *= clamp(vig, 0.35, 1.0);
+
+        float grano = (hash(gl_FragCoord.xy + fract(uTime * 17.3)) - 0.5) * 0.032;
+        col = clamp(col + grano, 0.0, 1.0);
+
+        // Curva tonal suave
+        col = pow(col, vec3(0.94));
+        outColor = vec4(col, 1.0);
+      }`;
+
+      function compilar(type, src) {
+        const sh = gl.createShader(type);
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+          throw new Error(gl.getShaderInfoLog(sh));
+        }
+        return sh;
+      }
+
+      function crearPrograma(vsSrc, fsSrc) {
+        const p = gl.createProgram();
+        gl.attachShader(p, compilar(gl.VERTEX_SHADER, vsSrc));
+        gl.attachShader(p, compilar(gl.FRAGMENT_SHADER, fsSrc));
+        gl.linkProgram(p);
+        if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+          throw new Error(gl.getProgramInfoLog(p));
+        }
+        return p;
+      }
+
+      const simProg = crearPrograma(VS, SIM_FS);
+      const dispProg = crearPrograma(VS, DISPLAY_FS);
+
+      const quadBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+
+      function bindQuad(prog) {
+        const loc = gl.getAttribLocation(prog, 'aPos');
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      }
+
+      let simW = 0, simH = 0;
+      let fbos = [null, null], texs = [null, null];
+      let ping = 0;
+
+      function crearTarget(w, h) {
+        const tex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+        const fbo = gl.createFramebuffer();
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+        gl.clearColor(0, 0, 0, 0.72);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        return { tex, fbo };
+      }
+
+      function redimensionar() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(320, Math.floor((canvas.clientWidth || window.innerWidth) * dpr));
+        const h = Math.max(320, Math.floor((canvas.clientHeight || window.innerHeight) * dpr));
+        if (canvas.width === w && canvas.height === h) return;
+        canvas.width = w;
+        canvas.height = h;
+        // Simulación a resolución media-alta para fluidez constante a 60 fps
+        simW = Math.min(1024, Math.max(512, Math.floor(w * 0.65)));
+        simH = Math.min(1024, Math.max(512, Math.floor(h * 0.65)));
+        for (let i = 0; i < 2; i++) {
+          if (fbos[i]) gl.deleteFramebuffer(fbos[i]);
+          if (texs[i]) gl.deleteTexture(texs[i]);
+          const t = crearTarget(simW, simH);
+          fbos[i] = t.fbo;
+          texs[i] = t.tex;
+        }
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      }
+
+      redimensionar();
+      window.addEventListener('resize', redimensionar);
+
+      let mouse = { x: 0.5, y: 0.5 };
+      let prevMouse = { x: 0.5, y: 0.5 };
+      let cursorVis = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.5 };
+      let targetVis = { x: cursorVis.x, y: cursorVis.y };
+      let force = 0;
+      let rupture = 0;
+      let huellas = 0;
+      let entropia = 0;
+      let wordSeed = 0.37;
+      let ultimoGestoMs = 0;
+      let primerGesto = false;
+
+      function actualizarHud() {
+        valHuellas.textContent = String(huellas);
+        valEntropia.textContent = Math.min(100, Math.round(entropia)) + '%';
+      }
+
+      function hashPalabra(txt) {
+        let h = 2166136261;
+        for (let i = 0; i < txt.length; i++) {
+          h ^= txt.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0) / 4294967295;
+      }
+
+      const CLAVES_FRIAS = ['dolor', 'pena', 'triste', 'frio', 'frío', 'duelo', 'noche', 'mar', 'agua', 'silencio', 'calma', 'pain', 'grief', 'cold', 'night', 'water', 'silence'];
+      const CLAVES_CALIDAS = ['alegria', 'alegría', 'amor', 'fuego', 'rabia', 'ira', 'sol', 'luz', 'furia', 'deseo', 'joy', 'love', 'fire', 'rage', 'sun', 'light'];
+
+      formPalabra.addEventListener('submit', e => {
+        e.preventDefault();
+        const txt = inputPalabra.value.trim().toLowerCase();
+        if (!txt) return;
+        wordSeed = hashPalabra(txt);
+        if (CLAVES_FRIAS.some(k => txt.includes(k))) inputTemp.value = '0.18';
+        else if (CLAVES_CALIDAS.some(k => txt.includes(k))) inputTemp.value = '0.88';
+        else inputTemp.value = (0.2 + wordSeed * 0.68).toFixed(2);
+        force = Math.max(force, 0.85);
+        huellas += 1;
+        entropia = Math.min(100, entropia + 2);
+        actualizarHud();
+      });
+
+      function dispararRuptura() {
+        rupture = 1.0;
+        huellas += 1;
+        entropia = Math.min(100, entropia + 4);
+        actualizarHud();
+        if (!primerGesto) { primerGesto = true; hudCentro.style.opacity = '0'; }
+      }
+
+      function reiniciar() {
+        for (let i = 0; i < 2; i++) {
+          gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[i]);
+          gl.clearColor(0, 0, 0, parseFloat(inputTemp.value));
+          gl.clear(gl.COLOR_BUFFER_BIT);
+        }
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        huellas = 0;
+        entropia = 0;
+        rupture = 0;
+        force = 0;
+        actualizarHud();
+      }
+
+      btnRuptura.addEventListener('click', dispararRuptura);
+      btnReset.addEventListener('click', reiniciar);
+
+      window.addEventListener('keydown', e => {
+        if (e.code !== 'Space') return;
+        const tag = document.activeElement && document.activeElement.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        e.preventDefault();
+        dispararRuptura();
+      });
+
+      function moverPuntero(e, esClick) {
+        const r = canvas.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width;
+        const ny = 1.0 - (e.clientY - r.top) / r.height;
+        const dist = Math.hypot(nx - mouse.x, ny - mouse.y);
+        mouse.x = nx;
+        mouse.y = ny;
+        targetVis.x = e.clientX;
+        targetVis.y = e.clientY;
+        reticula.style.opacity = '1';
+        force = Math.min(1.0, Math.max(force, esClick ? 1.0 : Math.min(1.0, dist * 22.0 + 0.25)));
+        if (!primerGesto) { primerGesto = true; hudCentro.style.opacity = '0'; }
+        const ahora = performance.now();
+        if (esClick || (ahora - ultimoGestoMs > 600 && dist > 0.015)) {
+          ultimoGestoMs = ahora;
+          huellas += 1;
+          entropia = Math.min(100, entropia + 1);
+          actualizarHud();
+        }
+      }
+
+      canvas.addEventListener('pointerdown', e => moverPuntero(e, true));
+      canvas.addEventListener('pointermove', e => moverPuntero(e, false));
+      canvas.addEventListener('dblclick', reiniciar);
+      document.addEventListener('pointerleave', () => { reticula.style.opacity = '0'; });
+
+      // Mapa sonoro en Web Audio API (Urbano, Natural, Interestelar + audio propio)
+      let audioCtx = null;
+      let analyser = null;
+      let audioData = null;
+      let masterGain = null;
+      let sonidoActivo = false;
+      let nodosPaisaje = [];
+      let audioTimer = null;
+      let audioEl = null;
+      let audioBass = 0, audioMid = 0, audioHigh = 0;
+      let audioPos = { x: 0.5, y: 0.5 };
+      const PAISAJES = ['urbano', 'natural', 'interestelar'];
+      let idxPaisaje = 0;
+
+      function crearRuido(ctx, tipo) {
+        const len = ctx.sampleRate * 3;
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const out = buf.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, ultimo = 0;
+        for (let i = 0; i < len; i++) {
+          const w = Math.random() * 2 - 1;
+          if (tipo === 'brown') {
+            ultimo = (ultimo + 0.02 * w) / 1.02;
+            out[i] = ultimo * 3.2;
+          } else {
+            b0 = 0.997 * b0 + w * 0.029;
+            b1 = 0.985 * b1 + w * 0.032;
+            b2 = 0.950 * b2 + w * 0.048;
+            out[i] = (b0 + b1 + b2 + w * 0.18) * 0.5;
+          }
+        }
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.loop = true;
+        return src;
+      }
+
+      function limpiarPaisaje() {
+        nodosPaisaje.forEach(n => { try { if (n.stop) n.stop(); n.disconnect(); } catch (_) {} });
+        nodosPaisaje = [];
+        if (audioTimer) { clearInterval(audioTimer); audioTimer = null; }
+      }
+
+      function iniciarPaisaje(tipo) {
+        if (!audioCtx || !masterGain) return;
+        limpiarPaisaje();
+        const ahora = audioCtx.currentTime;
+
+        if (tipo === 'urbano') {
+          const ruido = crearRuido(audioCtx, 'brown');
+          const lp = audioCtx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 175;
+          const g = audioCtx.createGain(); g.gain.value = 0.42;
+          const lfo = audioCtx.createOscillator(); lfo.frequency.value = 0.14;
+          const lfoG = audioCtx.createGain(); lfoG.gain.value = 95;
+          lfo.connect(lfoG); lfoG.connect(lp.frequency);
+          ruido.connect(lp); lp.connect(g); g.connect(masterGain);
+          ruido.start(ahora); lfo.start(ahora);
+          nodosPaisaje.push(ruido, lp, g, lfo, lfoG);
+
+          audioTimer = setInterval(() => {
+            if (!sonidoActivo || !audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const og = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.value = 260 + Math.random() * 140;
+            og.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+            og.gain.exponentialRampToValueAtTime(0.045, audioCtx.currentTime + 0.08);
+            og.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.65);
+            osc.connect(og); og.connect(masterGain);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.7);
+          }, 2900);
+          btnSonido.textContent = 'Mapa sonoro: Urbano';
+        } else if (tipo === 'natural') {
+          const ruido = crearRuido(audioCtx, 'pink');
+          const bp = audioCtx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 520; bp.Q.value = 1.4;
+          const g = audioCtx.createGain(); g.gain.value = 0.34;
+          const lfo = audioCtx.createOscillator(); lfo.frequency.value = 0.09;
+          const lfoG = audioCtx.createGain(); lfoG.gain.value = 280;
+          lfo.connect(lfoG); lfoG.connect(bp.frequency);
+          ruido.connect(bp); bp.connect(g); g.connect(masterGain);
+          ruido.start(ahora); lfo.start(ahora);
+          nodosPaisaje.push(ruido, bp, g, lfo, lfoG);
+
+          audioTimer = setInterval(() => {
+            if (!sonidoActivo || !audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const og = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = 680 + Math.random() * 520;
+            og.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+            og.gain.exponentialRampToValueAtTime(0.03, audioCtx.currentTime + 0.05);
+            og.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.45);
+            osc.connect(og); og.connect(masterGain);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.5);
+          }, 1800);
+          btnSonido.textContent = 'Mapa sonoro: Natural';
+        } else {
+          [48, 72.3, 108.5].forEach((f, idx) => {
+            const osc = audioCtx.createOscillator();
+            const og = audioCtx.createGain();
+            osc.type = idx === 0 ? 'sine' : 'triangle';
+            osc.frequency.value = f;
+            og.gain.value = idx === 0 ? 0.16 : 0.06;
+            osc.connect(og); og.connect(masterGain);
+            osc.start(ahora);
+            nodosPaisaje.push(osc, og);
+          });
+          audioTimer = setInterval(() => {
+            if (!sonidoActivo || !audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const og = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = 880 + Math.random() * 640;
+            og.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+            og.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.03);
+            og.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.1);
+            osc.connect(og); og.connect(masterGain);
+            osc.start(); osc.stop(audioCtx.currentTime + 1.2);
+          }, 2300);
+          btnSonido.textContent = 'Mapa sonoro: Interestelar';
+        }
+      }
+
+      let rotacionTimer = null;
+      function activarMapaSonoro() {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 128;
+          audioData = new Uint8Array(analyser.frequencyBinCount);
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = 0.75;
+          masterGain.connect(analyser);
+          analyser.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        if (audioEl && !audioEl.paused) audioEl.pause();
+        sonidoActivo = true;
+        btnSonido.classList.add('activo');
+        btnSonido.setAttribute('aria-pressed', 'true');
+        if (!primerGesto) { primerGesto = true; hudCentro.style.opacity = '0'; }
+
+        const modo = modoSonidoSel.value;
+        if (rotacionTimer) { clearInterval(rotacionTimer); rotacionTimer = null; }
+        if (modo === 'auto') {
+          iniciarPaisaje(PAISAJES[idxPaisaje]);
+          rotacionTimer = setInterval(() => {
+            if (!sonidoActivo || modoSonidoSel.value !== 'auto') return;
+            idxPaisaje = (idxPaisaje + 1) % PAISAJES.length;
+            iniciarPaisaje(PAISAJES[idxPaisaje]);
+          }, 11000);
+        } else {
+          iniciarPaisaje(modo);
+        }
+      }
+
+      function desactivarMapaSonoro() {
+        sonidoActivo = false;
+        limpiarPaisaje();
+        if (rotacionTimer) { clearInterval(rotacionTimer); rotacionTimer = null; }
+        if (audioEl && !audioEl.paused) audioEl.pause();
+        audioBass = 0; audioMid = 0; audioHigh = 0;
+        btnSonido.classList.remove('activo');
+        btnSonido.setAttribute('aria-pressed', 'false');
+        btnSonido.textContent = 'Mapa sonoro: off';
+      }
+
+      btnSonido.addEventListener('click', () => {
+        if (sonidoActivo) desactivarMapaSonoro();
+        else activarMapaSonoro();
+      });
+
+      modoSonidoSel.addEventListener('change', () => {
+        if (sonidoActivo) activarMapaSonoro();
+      });
+
+      btnAudioArchivo.addEventListener('click', () => inputAudioArchivo.click());
+      inputAudioArchivo.addEventListener('change', e => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        if (!audioCtx) activarMapaSonoro();
+        limpiarPaisaje();
+        if (rotacionTimer) { clearInterval(rotacionTimer); rotacionTimer = null; }
+        if (audioEl) { audioEl.pause(); URL.revokeObjectURL(audioEl.src); }
+        audioEl = new Audio(URL.createObjectURL(f));
+        audioEl.loop = true;
+        const src = audioCtx.createMediaElementSource(audioEl);
+        src.connect(masterGain);
+        audioEl.play();
+        sonidoActivo = true;
+        btnSonido.classList.add('activo');
+        btnSonido.textContent = 'Audio: ' + f.name.slice(0, 14);
+      });
+
+      function actualizarAudioFrame(tSec) {
+        if (!sonidoActivo || !analyser || !audioData) {
+          audioBass *= 0.9; audioMid *= 0.9; audioHigh *= 0.9;
+          return;
+        }
+        analyser.getByteFrequencyData(audioData);
+        const n = audioData.length;
+        let b = 0, m = 0, h = 0;
+        for (let i = 0; i < n; i++) {
+          const v = audioData[i] / 255;
+          if (i < n * 0.22) b += v;
+          else if (i < n * 0.6) m += v;
+          else h += v;
+        }
+        audioBass = b / Math.max(1, Math.floor(n * 0.22));
+        audioMid  = m / Math.max(1, Math.floor(n * 0.38));
+        audioHigh = h / Math.max(1, Math.floor(n * 0.40));
+        audioPos.x = 0.5 + Math.cos(tSec * 0.42 + audioBass * 2.0) * 0.28;
+        audioPos.y = 0.5 + Math.sin(tSec * 0.35 + audioMid * 2.2) * 0.24;
+      }
+
+      function renderFrame(tSec, dt) {
+        actualizarAudioFrame(tSec);
+
+        // 1. Paso de simulación en FBO ping-pong
+        const next = 1 - ping;
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[next]);
+        gl.viewport(0, 0, simW, simH);
+        gl.useProgram(simProg);
+        gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+        bindQuad(simProg);
+
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, texs[ping]);
+        gl.uniform1i(gl.getUniformLocation(simProg, 'uState'), 0);
+        gl.uniform2f(gl.getUniformLocation(simProg, 'uRes'), simW, simH);
+        gl.uniform1f(gl.getUniformLocation(simProg, 'uTime'), tSec);
+        gl.uniform1f(gl.getUniformLocation(simProg, 'uDt'), dt);
+        gl.uniform2f(gl.getUniformLocation(simProg, 'uMouse'), mouse.x, mouse.y);
+        gl.uniform2f(gl.getUniformLocation(simProg, 'uPrevMouse'), prevMouse.x, prevMouse.y);
+        gl.uniform1f(gl.getUniformLocation(simProg, 'uForce'), force);
+        gl.uniform1f(gl.getUniformLocation(simProg, 'uRupture'), rupture);
+        gl.uniform1f(gl.getUniformLocation(simProg, 'uTemp'), parseFloat(inputTemp.value));
+        gl.uniform1f(gl.getUniformLocation(simProg, 'uSeed'), wordSeed);
+        gl.uniform1f(gl.getUniformLocation(simProg, 'uAudioBass'), audioBass);
+        gl.uniform1f(gl.getUniformLocation(simProg, 'uAudioMid'), audioMid);
+        gl.uniform1f(gl.getUniformLocation(simProg, 'uAudioHigh'), audioHigh);
+        gl.uniform2f(gl.getUniformLocation(simProg, 'uAudioPos'), audioPos.x, audioPos.y);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        ping = next;
+
+        // 2. Render en pantalla
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.useProgram(dispProg);
+        bindQuad(dispProg);
+
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, texs[ping]);
+        gl.uniform1i(gl.getUniformLocation(dispProg, 'uState'), 0);
+        gl.uniform2f(gl.getUniformLocation(dispProg, 'uRes'), canvas.width, canvas.height);
+        gl.uniform1f(gl.getUniformLocation(dispProg, 'uTime'), tSec);
+        gl.uniform1f(gl.getUniformLocation(dispProg, 'uTemp'), parseFloat(inputTemp.value));
+        gl.uniform1f(gl.getUniformLocation(dispProg, 'uSeed'), wordSeed);
+        gl.uniform1f(gl.getUniformLocation(dispProg, 'uRupture'), rupture);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+
+      btnArchivar.addEventListener('click', () => {
+        renderFrame(performance.now() * 0.001, 0.016);
+        const url = canvas.toDataURL('image/png');
+        const a = document.createElement('a');
+        a.download = 'palimpsesto-webgl-' + Date.now() + '.png';
+        a.href = url;
+        a.click();
+      });
+
+      let ultimoMs = performance.now();
+      function loop(ahora) {
+        const dt = Math.min(0.05, Math.max(0.001, (ahora - ultimoMs) * 0.001));
+        ultimoMs = ahora;
+
+        renderFrame(ahora * 0.001, dt);
+
+        prevMouse.x = mouse.x;
+        prevMouse.y = mouse.y;
+        force *= 0.86;
+        rupture *= 0.90;
+
+        cursorVis.x += (targetVis.x - cursorVis.x) * 0.25;
+        cursorVis.y += (targetVis.y - cursorVis.y) * 0.25;
+        reticula.style.transform = `translate3d(${cursorVis.x}px, ${cursorVis.y}px, 0)`;
+
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
