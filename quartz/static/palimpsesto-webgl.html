@@ -310,6 +310,25 @@
     .lamina-acciones { margin-top: auto; padding-top: 6px; display: flex; gap: 8px; flex-wrap: wrap; }
     .lamina-acciones .btn { min-height: 34px; padding: 4px 10px; font-size: 13px; }
 
+    /* Marco académico: arte poshumano, interacciones algorítmicas y estéticas WebGL */
+    .critica {
+      border-top: 1px solid var(--filete);
+      padding: 36px 0 40px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+    .critica h2 {
+      font-family: "Alegreya", Georgia, serif;
+      font-weight: 500;
+      font-size: 22px;
+      line-height: 1.15;
+      margin-bottom: 10px;
+      color: var(--tinta);
+    }
+    .critica p { font-size: 16px; line-height: 1.58; color: var(--gris); }
+    @media (max-width: 900px) { .critica { grid-template-columns: 1fr; gap: 22px; } }
+
     /* Cita breve */
     .ficha-editorial {
       padding: 22px 0;
@@ -441,6 +460,21 @@
 
         <div class="galeria-vacia" id="galeria-vacia">Aún no hay láminas archivadas en esta sesión. Pulsa <strong>Archivar y descargar</strong> sobre el campo o activa <strong>Captura automática</strong> para construir la serie.</div>
         <div class="galeria-grid" id="galeria-grid"></div>
+      </section>
+
+      <section class="critica" aria-label="Marco conceptual">
+        <div>
+          <h2>1. Arte poshumano y agencia distribuida</h2>
+          <p>En el arte poshumano, la creación deja de entenderse como el gesto soberano de un sujeto humano sobre una materia pasiva. La obra emerge de un ensamblaje entre percepción humana, código, micrófonos, memoria de máquina y entorno técnico. Más que ilustrar un mundo previo, estas prácticas exploran qué ocurre cuando la agencia estética se distribuye entre quien escribe, habla o traza y los procesos de cálculo que interpretan o deforman esa presencia.</p>
+        </div>
+        <div>
+          <h2>2. Interacciones algorítmicas</h2>
+          <p>Una interacción algorítmica no se reduce a un botón de causa y efecto. Cuando un sistema traduce la voz, la temperatura de una palabra o el movimiento del puntero en ubicaciones espaciales, frecuencias y reglas de decaimiento, establece una mediación activa con umbrales y sesgos propios. Trabajar en este cruce permite observar cómo el cálculo produce sentido y de qué manera la acción humana se vuelve material de estado.</p>
+        </div>
+        <div>
+          <h2>3. Estéticas WebGL</h2>
+          <p>Hablar de estéticas WebGL supone desplazar la mirada desde la imagen fija o vectorial hacia el comportamiento continuo de la luz, el fluido y la textura calculados píxel a píxel en la GPU. A diferencia de la ilustración discreta, el shader opera como un campo material en tiempo real donde la turbulencia, la interferencia y la cicatriz luminosa cambian sesenta veces por segundo, haciendo de cada captura un corte transitorio.</p>
+        </div>
       </section>
 
       <section class="ficha-editorial" aria-label="Referencia">
