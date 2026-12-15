@@ -413,9 +413,9 @@
 
   <main class="wrap">
     <section class="hero">
-      <p class="eyebrow">Ejercicio interactivo · Emoción, temperatura, forma y tokens</p>
+      <p class="eyebrow">Ejercicio interactivo · Palabra, temperatura, lenguaje gráfico y tokens</p>
       <h1>De los tokens a la <em>imagen</em></h1>
-      <p class="lede">Escribe una palabra o emoción en español o inglés, ajusta el panel de temperatura y elige el lenguaje gráfico. También puedes subir o pegar (<code>⌘V</code> en Mac · <code>Ctrl+V</code> en Windows o Linux) una imagen para remezclarla e iterarla.</p>
+      <p class="lede">Escribe una palabra o frase en español o inglés, ajusta el panel de temperatura y elige el lenguaje gráfico. También puedes subir o pegar (<code>⌘V</code> en Mac · <code>Ctrl+V</code> en Windows o Linux) una imagen para remezclarla e iterarla.</p>
     </section>
 
     <section class="lab" aria-label="Consola de tokens, panel de temperatura y lienzo">
@@ -428,7 +428,7 @@
           <div class="chat-log" id="log" aria-live="polite">
             <div class="msg">
               <span class="msg-rol">Sistema</span>
-              <div class="msg-txt">Introduce una palabra o emoción. El sistema traduce cada término en tokens numéricos, asigna una temperatura cromática (fría o cálida) y compone formas en el lienzo.</div>
+              <div class="msg-txt">Introduce una palabra o frase. El sistema traduce cada término en tokens numéricos, asigna una temperatura cromática (fría o cálida) y compone formas en el lienzo.</div>
             </div>
           </div>
           <div class="sugerencias">
@@ -437,7 +437,7 @@
           </div>
           <form class="chat-form" id="form">
             <div class="input-fila">
-              <input id="prompt" type="text" placeholder="Escribe en español o inglés (ej. dolor, joy, storm, archive)..." autocomplete="off" required>
+              <input id="prompt" type="text" placeholder="Escribe una palabra o frase en español o inglés..." autocomplete="off" required>
               <button type="submit" class="btn">Generar</button>
             </div>
           </form>
@@ -531,7 +531,7 @@
           <span class="semilla" id="semilla-txt">semilla: —</span>
         </div>
         <canvas id="lienzo" width="800" height="800"></canvas>
-        <p class="ficha-img" id="ficha">Escribe una emoción o palabra (por ejemplo: <em>dolor</em> o <em>alegría</em>) para iniciar.</p>
+        <p class="ficha-img" id="ficha">Escribe una palabra o frase para iniciar.</p>
         <div class="visor-acciones">
           <button type="button" class="btn btn-sec" id="iterar" disabled>Iterar nueva variación</button>
           <button type="button" class="btn btn-sec" id="btn-animar">Animar movimiento</button>
