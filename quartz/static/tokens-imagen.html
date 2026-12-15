@@ -383,12 +383,8 @@
             </div>
           </div>
           <div class="sugerencias">
-            <span class="sug-lbl">Probar (ES / EN):</span>
-            <button type="button" class="chip" data-w="dolor">dolor</button>
-            <button type="button" class="chip" data-w="joy">joy</button>
-            <button type="button" class="chip" data-w="melancholy">melancholy</button>
-            <button type="button" class="chip" data-w="palimpsesto">palimpsesto</button>
-            <button type="button" class="chip" data-w="rage and archive">rage and archive</button>
+            <span class="sug-lbl">Diccionario (ES / EN):</span>
+            <button type="button" class="chip" id="btn-azar">Término aleatorio del diccionario</button>
           </div>
           <form class="chat-form" id="form">
             <div class="input-fila">
@@ -422,12 +418,14 @@
             </label>
           </div>
           <div class="formas-wrap">
-            <span class="formas-lbl">Lenguaje pictórico (iteración):</span>
-            <div class="formas-grupo" role="group" aria-label="Selector de lenguaje pictórico">
-              <button type="button" class="forma-btn activo" data-forma="rothko">Campos Rothko</button>
-              <button type="button" class="forma-btn" data-forma="organica">Abstracta orgánica</button>
-              <button type="button" class="forma-btn" data-forma="geometrica">Abstracta geométrica</button>
-              <button type="button" class="forma-btn" data-forma="gestual">Expresionismo gestual</button>
+            <span class="formas-lbl">Lenguaje pictórico (o mezcla libre):</span>
+            <div class="formas-grupo" role="group" aria-label="Selector de lenguaje pictórico" style="grid-template-columns:repeat(3,1fr);">
+              <button type="button" class="forma-btn activo" data-forma="hibrido">Híbrido libre</button>
+              <button type="button" class="forma-btn" data-forma="rothko">Campos Rothko</button>
+              <button type="button" class="forma-btn" data-forma="organica">Orgánica</button>
+              <button type="button" class="forma-btn" data-forma="geometrica">Geométrica</button>
+              <button type="button" class="forma-btn" data-forma="gestual">Gestual</button>
+              <button type="button" class="forma-btn" data-forma="figuras">Figuras / siluetas</button>
             </div>
           </div>
         </div>
@@ -529,20 +527,20 @@
 
     let ultimoPrompt = 'alegría';
     let ultimaSemilla = 41029;
-    let formaActiva = 'rothko';
+    let formaActiva = 'hibrido';
     let imagenBase = null;
     let nombreImagenBase = '';
 
     // Diccionario afectivo-cromático bilingüe (ES / EN): relaciona palabras con temperatura, saturación y lenguaje pictórico
     const LEXICO_EMOCIONAL = [
-      { keys: ['dolor', 'duelo', 'herida', 'tristeza', 'pena', 'ausencia', 'pain', 'grief', 'sorrow', 'wound', 'sadness', 'loss', 'absence', 'trauma'], temp: 0.20, sat: 58, forma: 'rothko', etiqueta: 'fría · campo contenido' },
-      { keys: ['melancol', 'nostalgia', 'silencio', 'noche', 'olvido', 'ruina', 'sombra', 'soledad', 'vacio', 'melanchol', 'silence', 'night', 'oblivion', 'ruin', 'shadow', 'solitude', 'void', 'emptiness', 'ghost', 'espectro'], temp: 0.28, sat: 48, forma: 'rothko', etiqueta: 'fría · veladura lenta' },
-      { keys: ['calma', 'agua', 'mar', 'reposo', 'aire', 'contempla', 'seren', 'paz', 'brisa', 'calm', 'water', 'sea', 'ocean', 'rest', 'air', 'seren', 'peace', 'breeze', 'breath', 'respir', 'stillness'], temp: 0.36, sat: 65, forma: 'organica', etiqueta: 'templada-fría · flujo orgánico' },
-      { keys: ['miedo', 'angustia', 'vertigo', 'incertidumbre', 'temor', 'ansiedad', 'fear', 'dread', 'anxiety', 'vertigo', 'uncertainty', 'chaos', 'caos'], temp: 0.24, sat: 72, forma: 'gestual', etiqueta: 'fría · tensión gestual' },
-      { keys: ['amor', 'deseo', 'ternura', 'calor', 'abrazo', 'piel', 'love', 'desire', 'tenderness', 'warmth', 'embrace', 'skin', 'intimacy'], temp: 0.78, sat: 84, forma: 'rothko', etiqueta: 'cálida · veladura íntima' },
-      { keys: ['alegr', 'fiesta', 'luz', 'risa', 'juego', 'vida', 'celebr', 'esperanza', 'euforia', 'joy', 'happi', 'light', 'laugh', 'play', 'life', 'celebrat', 'hope', 'euphoria', 'bloom', 'sun'], temp: 0.85, sat: 92, forma: 'organica', etiqueta: 'cálida · expansión luminosa' },
-      { keys: ['rabia', 'furia', 'fuego', 'grito', 'corte', 'iconoclash', 'tormenta', 'fractura', 'rage', 'fury', 'anger', 'fire', 'scream', 'cut', 'clash', 'storm', 'rupture', 'fracture', 'blaze'], temp: 0.95, sat: 95, forma: 'gestual', etiqueta: 'muy cálida · trazo expresionista' },
-      { keys: ['archivo', 'memoria', 'palimpsesto', 'mapa', 'atlas', 'huella', 'fragmento', 'indice', 'tiempo', 'archive', 'memory', 'palimpsest', 'map', 'trace', 'fragment', 'index', 'time', 'grid', 'reticula'], temp: 0.55, sat: 75, forma: 'geometrica', etiqueta: 'neutra · abstracción geométrica' }
+      { keys: ['dolor', 'duelo', 'herida', 'tristeza', 'pena', 'ausencia', 'pain', 'grief', 'sorrow', 'wound', 'sadness', 'loss', 'absence', 'trauma'], muestras: ['dolor', 'duelo', 'herida', 'tristeza', 'pain', 'grief', 'sorrow', 'wound'], temp: 0.20, sat: 58, forma: 'rothko', etiqueta: 'fría · campo contenido' },
+      { keys: ['melancol', 'nostalgia', 'silencio', 'noche', 'olvido', 'ruina', 'sombra', 'soledad', 'vacio', 'melanchol', 'silence', 'night', 'oblivion', 'ruin', 'shadow', 'solitude', 'void', 'emptiness', 'ghost', 'espectro'], muestras: ['melancolía', 'nostalgia', 'silencio', 'ruina', 'melancholy', 'silence', 'shadow', 'oblivion'], temp: 0.28, sat: 48, forma: 'rothko', etiqueta: 'fría · veladura lenta' },
+      { keys: ['calma', 'agua', 'mar', 'reposo', 'aire', 'contempla', 'seren', 'paz', 'brisa', 'calm', 'water', 'sea', 'ocean', 'rest', 'air', 'peace', 'breeze', 'breath', 'respir', 'stillness'], muestras: ['calma', 'agua', 'mar', 'serenidad', 'calm', 'water', 'stillness', 'breath'], temp: 0.36, sat: 65, forma: 'organica', etiqueta: 'templada-fría · flujo orgánico' },
+      { keys: ['miedo', 'angustia', 'vertigo', 'incertidumbre', 'temor', 'ansiedad', 'fear', 'dread', 'anxiety', 'vertigo', 'uncertainty', 'chaos', 'caos'], muestras: ['miedo', 'vértigo', 'incertidumbre', 'caos', 'fear', 'anxiety', 'uncertainty', 'chaos'], temp: 0.24, sat: 72, forma: 'gestual', etiqueta: 'fría · tensión gestual' },
+      { keys: ['amor', 'deseo', 'ternura', 'calor', 'abrazo', 'piel', 'love', 'desire', 'tenderness', 'warmth', 'embrace', 'skin', 'intimacy'], muestras: ['amor', 'deseo', 'ternura', 'piel', 'love', 'desire', 'warmth', 'intimacy'], temp: 0.78, sat: 84, forma: 'rothko', etiqueta: 'cálida · veladura íntima' },
+      { keys: ['alegr', 'fiesta', 'luz', 'risa', 'juego', 'vida', 'celebr', 'esperanza', 'euforia', 'joy', 'happi', 'light', 'laugh', 'play', 'life', 'hope', 'euphoria', 'bloom', 'sun'], muestras: ['alegría', 'luz', 'esperanza', 'vida', 'joy', 'light', 'hope', 'bloom'], temp: 0.85, sat: 92, forma: 'organica', etiqueta: 'cálida · expansión luminosa' },
+      { keys: ['rabia', 'furia', 'fuego', 'grito', 'corte', 'iconoclash', 'tormenta', 'fractura', 'rage', 'fury', 'anger', 'fire', 'scream', 'cut', 'clash', 'storm', 'rupture', 'fracture', 'blaze'], muestras: ['rabia', 'fuego', 'tormenta', 'fractura', 'rage', 'storm', 'fire', 'rupture'], temp: 0.95, sat: 95, forma: 'gestual', etiqueta: 'muy cálida · trazo expresionista' },
+      { keys: ['archivo', 'memoria', 'palimpsesto', 'mapa', 'atlas', 'huella', 'fragmento', 'indice', 'tiempo', 'archive', 'memory', 'palimpsest', 'map', 'trace', 'fragment', 'index', 'time', 'grid', 'reticula'], muestras: ['archivo', 'memoria', 'palimpsesto', 'huella', 'archive', 'memory', 'palimpsest', 'trace'], temp: 0.55, sat: 75, forma: 'geometrica', etiqueta: 'neutra · abstracción geométrica' }
     ];
 
     function detectarEmocion(texto) {
@@ -999,7 +997,80 @@
 
       const intensidadCapas = Math.round(6 + (dens / 100) * 14);
 
-      if (formaActiva === 'rothko') {
+      if (formaActiva === 'hibrido') {
+        // Mezcla libre: combina veladuras Rothko + manchas orgánicas + planos geométricos + figuras + trazos gestuales
+        const submodos = ['rothko', 'organica', 'geometrica', 'gestual', 'figuras'];
+        const pasosMix = Math.round(8 + (dens / 100) * 14);
+        for (let i = 0; i < pasosMix; i++) {
+          const tok = tokens[i % tokens.length];
+          const modo = submodos[Math.floor(rand() * submodos.length)];
+          ctx.globalCompositeOperation = rand() > 0.5 ? 'screen' : (rand() > 0.4 ? 'overlay' : 'source-over');
+          if (modo === 'rothko') {
+            ctx.filter = `blur(${Math.round(18 + rand() * 24)}px)`;
+            ctx.fillStyle = colorCromatico(rand, temp, sat, 0.24 + rand() * 0.3, tok.id + i * 13);
+            trazarManchaOrganica(rand() * W, rand() * H, W * (0.25 + rand() * 0.22), H * (0.14 + rand() * 0.14), 10, rand);
+            ctx.fill();
+          } else if (modo === 'organica') {
+            ctx.filter = `blur(${Math.round(8 + rand() * 20)}px)`;
+            ctx.fillStyle = colorCromatico(rand, temp, sat, 0.26 + rand() * 0.36, tok.id + i * 19);
+            trazarManchaOrganica(rand() * W, rand() * H, 55 + rand() * 140, 55 + rand() * 140, 8, rand);
+            ctx.fill();
+          } else if (modo === 'geometrica') {
+            ctx.save();
+            ctx.filter = `blur(${Math.round(2 + rand() * 7)}px)`;
+            ctx.fillStyle = colorCromatico(rand, temp, sat, 0.28 + rand() * 0.38, tok.id + i * 29);
+            ctx.translate(rand() * W, rand() * H);
+            ctx.rotate((rand() - 0.5) * 0.5);
+            const pw = 70 + rand() * 220, ph = 70 + rand() * 220;
+            ctx.fillRect(-pw / 2, -ph / 2, pw, ph);
+            ctx.restore();
+          } else if (modo === 'figuras') {
+            ctx.filter = `blur(${(1.2 + rand() * 3.5).toFixed(1)}px)`;
+            ctx.fillStyle = colorCromatico(rand, temp, sat, 0.35 + rand() * 0.45, tok.id + i * 37);
+            const fx = rand() * W, fy = rand() * H, fr = 35 + rand() * 110;
+            ctx.beginPath();
+            ctx.moveTo(fx, fy - fr);
+            ctx.bezierCurveTo(fx + fr * 0.9, fy - fr * 0.4, fx + fr * 0.7, fy + fr * 0.9, fx, fy + fr);
+            ctx.bezierCurveTo(fx - fr * 0.8, fy + fr * 0.7, fx - fr * 0.9, fy - fr * 0.3, fx, fy - fr);
+            ctx.fill();
+          } else {
+            ctx.filter = `blur(${(0.8 + rand() * 2).toFixed(1)}px)`;
+            ctx.strokeStyle = colorCromatico(rand, temp, sat, 0.45 + rand() * 0.45, tok.id + i * 7);
+            ctx.lineWidth = 3 + rand() * 12;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(rand() * W, rand() * H);
+            ctx.quadraticCurveTo(rand() * W, rand() * H, rand() * W, rand() * H);
+            ctx.stroke();
+          }
+        }
+      } else if (formaActiva === 'figuras') {
+        // Figuras y siluetas de distinta naturaleza sobre veladura suave
+        for (let i = 0; i < 6; i++) {
+          const tok = tokens[i % tokens.length];
+          ctx.filter = `blur(${Math.round(16 + rand() * 20)}px)`;
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.fillStyle = colorCromatico(rand, temp, sat, 0.25 + rand() * 0.25, tok.id + i * 11);
+          trazarManchaOrganica(rand() * W, rand() * H, 120 + rand() * 180, 120 + rand() * 180, 9, rand);
+          ctx.fill();
+        }
+        for (let f = 0; f < Math.round(6 + (dens / 100) * 10); f++) {
+          const tok = tokens[f % tokens.length];
+          ctx.save();
+          ctx.filter = `blur(${(1 + rand() * 3).toFixed(1)}px)`;
+          ctx.globalCompositeOperation = rand() > 0.5 ? 'overlay' : 'source-over';
+          ctx.fillStyle = colorCromatico(rand, temp, sat, 0.42 + rand() * 0.45, tok.id + f * 31);
+          ctx.translate(rand() * W, rand() * H);
+          ctx.rotate((rand() - 0.5) * Math.PI);
+          const fr = 40 + rand() * 130;
+          ctx.beginPath();
+          ctx.moveTo(0, -fr);
+          ctx.bezierCurveTo(fr * 0.9, -fr * 0.3, fr * 0.6, fr * 0.9, 0, fr);
+          ctx.bezierCurveTo(-fr * 0.7, fr * 0.8, -fr * 0.9, -fr * 0.2, 0, -fr);
+          ctx.fill();
+          ctx.restore();
+        }
+      } else if (formaActiva === 'rothko') {
         // Campos flotantes luminosos estilo Mark Rothko con bordes difusos y veladuras superpuestas
         const bandas = 2 + (tokens[0].id % 2); // 2 o 3 grandes campos
         const margenX = W * (0.07 + rand() * 0.04);
@@ -1133,250 +1204,13 @@
       if (emo) {
         tempInput.value = emo.temp.toFixed(2);
         satInput.value = String(emo.sat);
-        formaActiva = emo.forma;
-        document.querySelectorAll('.forma-btn').forEach(b => {
-          b.classList.toggle('activo', b.dataset.forma === formaActiva);
-        });
-        // Audio reactivo + mini editor de sonido (Web Audio API) + movimiento y grabación .webm
-    const audioInput = document.getElementById('archivo-audio');
-    const btnAudioSubir = document.getElementById('btn-audio-subir');
-    const btnAudioPlay = document.getElementById('btn-audio-play');
-    const btnAudioQuitar = document.getElementById('btn-audio-quitar');
-    const audioEstado = document.getElementById('audio-estado');
-    const audioVelInput = document.getElementById('audio-vel');
-    const audioFiltroInput = document.getElementById('audio-filtro');
-    const audioSensInput = document.getElementById('audio-sens');
-    const valVel = document.getElementById('val-vel');
-    const valFiltro = document.getElementById('val-filtro');
-    const valSens = document.getElementById('val-sens');
-    const btnAnimar = document.getElementById('btn-animar');
-    const btnGrabar = document.getElementById('btn-grabar');
-
-    let audioEl = null;
-    let audioCtx = null;
-    let analyser = null;
-    let filtroNode = null;
-    let gainNode = null;
-    let audioData = null;
-    let audioRaf = null;
-    let animRaf = null;
-    let animando = false;
-    let ultimoFrameMs = 0;
-    let recorder = null;
-    let chunksVideo = [];
-
-    function aplicarEditorAudio() {
-      const vel = parseFloat(audioVelInput.value);
-      const fil = parseInt(audioFiltroInput.value, 10);
-      const sens = parseFloat(audioSensInput.value);
-      valVel.textContent = vel.toFixed(2).replace(/\.00$/, '.0') + '×';
-      valSens.textContent = sens.toFixed(1) + '×';
-      if (fil < -15) valFiltro.textContent = 'Graves';
-      else if (fil > 15) valFiltro.textContent = 'Agudos';
-      else valFiltro.textContent = 'Neutro';
-
-      if (audioEl) audioEl.playbackRate = vel;
-      if (filtroNode && audioCtx) {
-        if (fil < -15) {
-          filtroNode.type = 'lowpass';
-          filtroNode.frequency.setValueAtTime(Math.max(220, 2600 + fil * 22), audioCtx.currentTime);
-        } else if (fil > 15) {
-          filtroNode.type = 'highpass';
-          filtroNode.frequency.setValueAtTime(120 + fil * 14, audioCtx.currentTime);
-        } else {
-          filtroNode.type = 'allpass';
+        if (formaActiva !== 'hibrido') {
+          formaActiva = emo.forma;
+          document.querySelectorAll('.forma-btn').forEach(b => {
+            b.classList.toggle('activo', b.dataset.forma === formaActiva);
+          });
         }
-      }
-      if (gainNode && audioCtx) {
-        gainNode.gain.setValueAtTime(Math.min(1.6, 0.7 + sens * 0.35), audioCtx.currentTime);
-      }
-    }
-
-    [audioVelInput, audioFiltroInput, audioSensInput].forEach(el => {
-      el.addEventListener('input', aplicarEditorAudio);
-    });
-
-    function detenerBucleAudio() {
-      if (audioRaf) {
-        cancelAnimationFrame(audioRaf);
-        audioRaf = null;
-      }
-    }
-
-    function detenerAnimacionLibre() {
-      animando = false;
-      btnAnimar.textContent = 'Animar movimiento';
-      if (animRaf) {
-        cancelAnimationFrame(animRaf);
-        animRaf = null;
-      }
-    }
-
-    function bucleAnimacionLibre(ahora) {
-      if (!animando) return;
-      animRaf = requestAnimationFrame(bucleAnimacionLibre);
-      const intervalo = Math.round(120 / parseFloat(audioVelInput.value));
-      if (ahora - ultimoFrameMs < intervalo) return;
-      ultimoFrameMs = ahora;
-      ultimaSemilla = (ultimaSemilla + 137) % 99999;
-      semillaTxt.textContent = 'semilla: ' + ultimaSemilla;
-      dibujar(tokenizar(ultimoPrompt), ultimaSemilla, ultimoPrompt);
-    }
-
-    btnAnimar.addEventListener('click', () => {
-      if (animando) {
-        detenerAnimacionLibre();
-      } else {
-        if (audioEl && !audioEl.paused) {
-          audioEl.pause();
-          detenerBucleAudio();
-          btnAudioPlay.textContent = 'Reproducir';
-        }
-        animando = true;
-        btnAnimar.textContent = 'Pausar movimiento';
-        ultimoFrameMs = 0;
-        animRaf = requestAnimationFrame(bucleAnimacionLibre);
-      }
-    });
-
-    btnGrabar.addEventListener('click', () => {
-      if (recorder && recorder.state === 'recording') {
-        recorder.stop();
-        return;
-      }
-      if (!canvas.captureStream || typeof MediaRecorder === 'undefined') {
-        ficha.textContent = 'Tu navegador no soporta grabación directa de video desde canvas.';
-        return;
-      }
-      if (!animando && (!audioEl || audioEl.paused)) {
-        animando = true;
-        btnAnimar.textContent = 'Pausar movimiento';
-        ultimoFrameMs = 0;
-        animRaf = requestAnimationFrame(bucleAnimacionLibre);
-      }
-      chunksVideo = [];
-      const stream = canvas.captureStream(12);
-      const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
-      recorder = new MediaRecorder(stream, { mimeType: mime });
-      recorder.ondataavailable = ev => { if (ev.data.size > 0) chunksVideo.push(ev.data); };
-      recorder.onstop = () => {
-        const blob = new Blob(chunksVideo, { type: 'video/webm' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.download = 'atlas-iconoclash-' + formaActiva + '-' + ultimaSemilla + '.webm';
-        a.href = url;
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 5000);
-        btnGrabar.textContent = 'Grabar video (.webm)';
-        ficha.textContent = 'Video .webm descargado.';
-      };
-      recorder.start();
-      btnGrabar.textContent = 'Detener grabación';
-      ficha.textContent = 'Grabando movimiento en curso… pulsa "Detener grabación" para descargar el .webm.';
-    });
-
-    function bucleAudio(ahora) {
-      if (!audioEl || audioEl.paused || audioEl.ended) {
-        detenerBucleAudio();
-        btnAudioPlay.textContent = 'Reproducir';
-        return;
-      }
-      audioRaf = requestAnimationFrame(bucleAudio);
-      if (ahora - ultimoFrameMs < 95) return;
-      ultimoFrameMs = ahora;
-
-      analyser.getByteFrequencyData(audioData);
-      const len = audioData.length;
-      let suma = 0, graves = 0, agudos = 0;
-      const corte = Math.floor(len * 0.28);
-      for (let i = 0; i < len; i++) {
-        const v = audioData[i] / 255;
-        suma += v;
-        if (i < corte) graves += v;
-        else agudos += v;
-      }
-      const sens = parseFloat(audioSensInput.value);
-      const intensidad = Math.min(1, (suma / len) * sens);
-      const promGraves = graves / corte;
-      const promAgudos = agudos / Math.max(1, len - corte);
-      const brillo = Math.max(-0.35, Math.min(0.45, (promAgudos - promGraves) * 1.4 * sens));
-
-      const tMod = Math.max(0.05, Math.min(1.0, 0.45 + brillo + intensidad * 0.35));
-      const satMod = Math.max(20, Math.min(100, Math.round(45 + intensidad * 65)));
-      const densMod = Math.max(25, Math.min(100, Math.round(35 + intensidad * 75)));
-
-      tempInput.value = tMod.toFixed(2);
-      satInput.value = String(satMod);
-      densInput.value = String(densMod);
-      actualizarEtiquetasPanel();
-
-      const semillaAudio = (ultimaSemilla + Math.floor(intensidad * 997 + promAgudos * 313)) >>> 0;
-      dibujar(tokenizar(ultimoPrompt), semillaAudio, ultimoPrompt);
-    }
-
-    btnAudioSubir.addEventListener('click', () => audioInput.click());
-    audioInput.addEventListener('change', e => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      detenerBucleAudio();
-      detenerAnimacionLibre();
-      if (audioEl) { audioEl.pause(); URL.revokeObjectURL(audioEl.src); }
-      audioEl = new Audio(URL.createObjectURL(file));
-      audioEl.crossOrigin = 'anonymous';
-      audioEl.addEventListener('ended', () => {
-        detenerBucleAudio();
-        btnAudioPlay.textContent = 'Reproducir';
-      });
-      if (!audioCtx) {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new Ctx();
-      }
-      const src = audioCtx.createMediaElementSource(audioEl);
-      filtroNode = audioCtx.createBiquadFilter();
-      gainNode = audioCtx.createGain();
-      analyser = audioCtx.createAnalyser();
-      analyser.fftSize = 256;
-      audioData = new Uint8Array(analyser.frequencyBinCount);
-      src.connect(filtroNode);
-      filtroNode.connect(gainNode);
-      gainNode.connect(analyser);
-      analyser.connect(audioCtx.destination);
-      aplicarEditorAudio();
-
-      audioEstado.innerHTML = 'Audio listo: <strong>' + file.name.slice(0, 26) + '</strong>';
-      btnAudioPlay.disabled = false;
-      btnAudioQuitar.disabled = false;
-      btnAudioPlay.textContent = 'Reproducir';
-    });
-
-    btnAudioPlay.addEventListener('click', async () => {
-      if (!audioEl) return;
-      detenerAnimacionLibre();
-      if (audioCtx && audioCtx.state === 'suspended') await audioCtx.resume();
-      if (audioEl.paused) {
-        aplicarEditorAudio();
-        await audioEl.play();
-        btnAudioPlay.textContent = 'Pausar';
-        ultimoFrameMs = 0;
-        audioRaf = requestAnimationFrame(bucleAudio);
-      } else {
-        audioEl.pause();
-        detenerBucleAudio();
-        btnAudioPlay.textContent = 'Reproducir';
-      }
-    });
-
-    btnAudioQuitar.addEventListener('click', () => {
-      detenerBucleAudio();
-      if (audioEl) { audioEl.pause(); URL.revokeObjectURL(audioEl.src); audioEl = null; }
-      audioInput.value = '';
-      audioEstado.innerHTML = 'Sin audio · <strong>sube un audio</strong> para modular tonalidad, gesto y saturación';
-      btnAudioPlay.disabled = true;
-      btnAudioQuitar.disabled = true;
-      btnAudioPlay.textContent = 'Reproducir';
-    });
-
-    actualizarEtiquetasPanel();
+        actualizarEtiquetasPanel();
       }
 
       const base = tokens.reduce((acc, t) => acc + t.id, 0);
@@ -1393,14 +1227,13 @@
       const mBot = document.createElement('div');
       mBot.className = 'msg';
       const tokHtml = tokens.map(t => `<span class="tok"><b>${t.texto}</b><small>#${t.id}</small></span>`).join('');
-      const notaEmo = emo ? ` · relación afectiva detectada: <em>${emo.etiqueta}</em> (${emo.forma})` : '';
+      const notaEmo = emo ? ` · relación afectiva: <em>${emo.etiqueta}</em>` : '';
       mBot.innerHTML = `<span class="msg-rol">Máquina (tokens → composición)</span><div class="msg-txt"><strong>${tokens.length}</strong> token(s) · T=${parseFloat(tempInput.value).toFixed(2)} · semilla <code>${seed}</code>${notaEmo}<div class="tokens">${tokHtml}</div></div>`;
       log.appendChild(mBot);
       log.scrollTop = log.scrollHeight;
 
       dibujar(tokens, seed, texto);
       semillaTxt.textContent = 'semilla: ' + seed;
-      ficha.textContent = 'Composición ' + formaActiva + ' · T=' + parseFloat(tempInput.value).toFixed(2) + ' · saturación ' + satInput.value + '% · puedes ajustar el panel o iterar otra variación.';
       btnIterar.disabled = false;
       btnDescargar.disabled = false;
     }
@@ -1412,9 +1245,14 @@
       input.value = '';
     });
 
-    document.querySelectorAll('.chip').forEach(c => {
-      c.addEventListener('click', () => ejecutar(c.dataset.w, true, true));
-    });
+    const btnAzar = document.getElementById('btn-azar');
+    if (btnAzar) {
+      btnAzar.addEventListener('click', () => {
+        const grupo = LEXICO_EMOCIONAL[Math.floor(Math.random() * LEXICO_EMOCIONAL.length)];
+        const termino = grupo.muestras[Math.floor(Math.random() * grupo.muestras.length)];
+        ejecutar(termino, true, true);
+      });
+    }
 
     btnIterar.addEventListener('click', () => {
       if (ultimoPrompt) ejecutar(ultimoPrompt, true, false);
