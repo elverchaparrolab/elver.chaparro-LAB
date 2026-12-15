@@ -449,13 +449,13 @@
           <canvas id="lienzo" width="800" height="800"></canvas>
           <div class="lienzo-hud" id="lienzo-hud" aria-hidden="true">
             <div class="lienzo-hud-top">
-              <span id="hud-huellas">HUELLAS: 0</span>
-              <span id="hud-degradacion">DEGRADACIÓN: 0%</span>
+              <span id="hud-capas">GESTOS INSCRITOS: 0</span>
+              <span id="hud-visitas">VISITA 1</span>
             </div>
-            <div class="lienzo-hud-centro" id="hud-centro">CADA GESTO SE DESVANECE</div>
+            <div class="lienzo-hud-centro" id="hud-centro">LO QUE RASPAS SE CIERRA, PERO NO DEL TODO</div>
             <div class="lienzo-hud-bot">
-              <span>DOBLE CLIC → REINICIAR</span>
-              <span>[ ESPACIO ] RUPTURA</span>
+              <span id="hud-herramienta">HERRAMIENTA: RASPAR</span>
+              <span>LA MEMORIA QUEDA EN ESTE NAVEGADOR</span>
             </div>
           </div>
         </div>
@@ -463,11 +463,13 @@
         <div class="visor-acciones">
           <button type="button" class="btn btn-sec" id="iterar">Iterar variación</button>
           <button type="button" class="btn btn-sec" id="btn-animar">Animar</button>
-          <button type="button" class="btn btn-sec" id="btn-campo-vivo" aria-pressed="false">Campo vivo (memoria)</button>
-          <button type="button" class="btn btn-sec" id="btn-ruptura" style="display:none;">Ruptura</button>
+          <button type="button" class="btn btn-sec" id="btn-palimpsesto" aria-pressed="false">Palimpsesto vivo</button>
+          <button type="button" class="btn btn-sec" id="btn-herramienta" style="display:none;">Cambiar a repintar</button>
+          <button type="button" class="btn btn-sec" id="btn-olvidar" style="display:none;">Borrar memoria</button>
           <button type="button" class="btn" id="descargar">Descargar PNG</button>
           <button type="button" class="btn btn-sec" id="btn-grabar">Grabar video (.webm)</button>
         </div>
+        <p class="ficha-img" id="nota-palimpsesto" style="display:none;">Palimpsesto vivo: arrastra sobre la obra para raspar o repintar. La herida fresca se cierra en segundos, pero deja una cicatriz que no se borra y que se guarda solo en este navegador; al volver, encontrarás las marcas de tus visitas anteriores, incluso sobre obras nuevas. Este modo dialoga con <a href="https://projekta2.com/consequence-field-irreversible-memory/" target="_blank" rel="noopener noreferrer"><em>Consequence Field — Irreversible Memory</em></a>, de PROJEKTA2; la mecánica y los textos son propios.</p>
 
         <div class="texto-gen-wrap" aria-label="Escritura creativa desde la imagen">
           <p class="texto-gen-titulo-sec">Escritura desde la imagen (poema, relato o cadáver exquisito)</p>
@@ -539,11 +541,10 @@
     let texturaActiva = 'mixta';
     let imagenBase = null;
     let nombreImagenBase = '';
-    let campoVivoActivo = false;
-    let campoVivoRaf = null;
-    let huellasCount = 0;
-    let degradacionPct = 0;
-    let ultimoGestoMs = 0;
+    let palimpsestoActivo = false;
+    let palimpsestoRaf = null;
+    let gestosCount = 0;
+    let visitasCount = 0;
     let ultimoPtr = null;
     const campoBaseCanvas = document.createElement('canvas');
     campoBaseCanvas.width = canvas.width;
@@ -1617,7 +1618,7 @@
     btnAnimar.addEventListener('click', () => {
       if (animando) detenerAnimacionLibre();
       else {
-        if (campoVivoActivo) desactivarCampoVivo();
+        if (palimpsestoActivo) desactivarPalimpsesto();
         if (audioEl && !audioEl.paused) { audioEl.pause(); detenerBucleAudio(); btnAudioPlay.textContent = 'Reproducir'; }
         animando = true; btnAnimar.textContent = 'Pausar'; ultimoFrameMs = 0; animRaf = requestAnimationFrame(bucleAnimacionLibre);
       }
@@ -1626,7 +1627,7 @@
     btnGrabar.addEventListener('click', () => {
       if (recorder && recorder.state === 'recording') { recorder.stop(); return; }
       if (!canvas.captureStream || typeof MediaRecorder === 'undefined') { ficha.textContent = 'Tu navegador no soporta grabación directa de video desde canvas.'; return; }
-      if (!campoVivoActivo && !animando && (!audioEl || audioEl.paused)) {
+      if (!palimpsestoActivo && !animando && (!audioEl || audioEl.paused)) {
         animando = true; btnAnimar.textContent = 'Pausar'; ultimoFrameMs = 0; animRaf = requestAnimationFrame(bucleAnimacionLibre);
       }
       chunksVideo = [];
@@ -1789,8 +1790,8 @@
       const tokStr = tokens.map(t => `${t.texto} (#${t.id})`).join(', ');
       const origenImg = imagenBase ? 'sobre la huella de una fotografía incorporada' : 'desde el lino vacío de la memoria digital';
       const origenAudio = (audioEl && !audioEl.paused) ? 'al pulso de un sonido que altera cada trazo' : 'en el silencio calculado de la máquina';
-      const huellaNota = huellasCount > 0
-        ? ` Quedaron ${huellasCount} huellas registradas en el campo (${degradacionPct}% de degradación) antes de fijar la lámina.`
+      const huellaNota = gestosCount > 0
+        ? ` Sobre la lámina quedaban ${gestosCount} gestos inscritos en el palimpsesto: heridas cerradas que no terminaron de borrarse.`
         : '';
 
       let titulo = '', texto = '';
@@ -1866,148 +1867,210 @@
       setTimeout(() => URL.revokeObjectURL(url), 4000);
     });
 
-    // Campo vivo: memoria irreversible, huella y ruptura
-    const btnCampoVivo = document.getElementById('btn-campo-vivo');
-    const btnRuptura = document.getElementById('btn-ruptura');
+    // Palimpsesto vivo: cada gesto raspa o repinta la lámina; la herida fresca se cierra,
+    // pero deja una cicatriz que no se borra y que queda guardada en este navegador.
+    // En diálogo con “Consequence Field — Irreversible Memory” (PROJEKTA2); mecánica y textos propios.
+    const CLAVE_PALIMPSESTO = 'atlas-iconoclash-palimpsesto-v1';
+    const btnPalimpsesto = document.getElementById('btn-palimpsesto');
+    const btnHerramienta = document.getElementById('btn-herramienta');
+    const btnOlvidar = document.getElementById('btn-olvidar');
+    const notaPalimpsesto = document.getElementById('nota-palimpsesto');
     const lienzoHud = document.getElementById('lienzo-hud');
-    const hudHuellas = document.getElementById('hud-huellas');
-    const hudDegradacion = document.getElementById('hud-degradacion');
+    const hudCapas = document.getElementById('hud-capas');
+    const hudVisitas = document.getElementById('hud-visitas');
     const hudCentro = document.getElementById('hud-centro');
+    const hudHerramienta = document.getElementById('hud-herramienta');
 
-    function actualizarHudCampo() {
-      hudHuellas.textContent = 'HUELLAS: ' + huellasCount;
-      hudDegradacion.textContent = 'DEGRADACIÓN: ' + degradacionPct + '%';
+    // Capa de cicatrices (permanente) y capa de herida (se cierra con el tiempo)
+    const cicatrizCanvas = document.createElement('canvas');
+    cicatrizCanvas.width = canvas.width; cicatrizCanvas.height = canvas.height;
+    const cicatrizCtx = cicatrizCanvas.getContext('2d');
+    const heridaCanvas = document.createElement('canvas');
+    heridaCanvas.width = canvas.width; heridaCanvas.height = canvas.height;
+    const heridaCtx = heridaCanvas.getContext('2d');
+
+    let herramienta = 'raspar';
+    let memoriaCargada = false;
+    let visitaContada = false;
+    let guardadoPendiente = null;
+    let ultimoInputMs = 0;
+    let trazando = false;
+
+    function leerMemoria() {
+      try { return JSON.parse(localStorage.getItem(CLAVE_PALIMPSESTO)) || {}; } catch (e) { return {}; }
     }
 
-    function obtenerColorCampo(alfa) {
+    function escribirMemoria() {
+      try {
+        const reducido = document.createElement('canvas');
+        reducido.width = 400; reducido.height = 400;
+        reducido.getContext('2d').drawImage(cicatrizCanvas, 0, 0, 400, 400);
+        localStorage.setItem(CLAVE_PALIMPSESTO, JSON.stringify({
+          v: 1, img: reducido.toDataURL('image/png'), gestos: gestosCount, visitas: visitasCount
+        }));
+      } catch (e) { /* almacenamiento lleno o bloqueado: la memoria vive solo en esta visita */ }
+    }
+
+    function programarGuardado() {
+      clearTimeout(guardadoPendiente);
+      guardadoPendiente = setTimeout(escribirMemoria, 1500);
+    }
+
+    function cargarMemoria() {
+      if (memoriaCargada) return;
+      memoriaCargada = true;
+      const m = leerMemoria();
+      gestosCount = m.gestos || 0;
+      visitasCount = m.visitas || 0;
+      if (m.img) {
+        const im = new Image();
+        im.onload = () => {
+          // La memoria vuelve un poco desenfocada: lo que se recuerda no es idéntico a lo que pasó
+          cicatrizCtx.save();
+          cicatrizCtx.filter = 'blur(1px)';
+          cicatrizCtx.drawImage(im, 0, 0, cicatrizCanvas.width, cicatrizCanvas.height);
+          cicatrizCtx.restore();
+        };
+        im.src = m.img;
+      }
+    }
+
+    function actualizarHudPalimpsesto() {
+      hudCapas.textContent = 'GESTOS INSCRITOS: ' + gestosCount;
+      hudVisitas.textContent = 'VISITA ' + Math.max(1, visitasCount);
+      hudHerramienta.textContent = herramienta === 'raspar' ? 'HERRAMIENTA: RASPAR' : 'HERRAMIENTA: REPINTAR';
+    }
+
+    function colorPigmento(alfa) {
       const temp = parseFloat(tempInput.value);
       const sat = parseInt(satInput.value, 10);
-      const tono = Math.round(215 - temp * 185 + (Math.random() - 0.5) * 34);
-      const lum = Math.round(52 + Math.random() * 22);
-      return `hsla(${(tono + 360) % 360}, ${Math.min(100, sat + 10)}%, ${lum}%, ${alfa})`;
+      const tono = Math.round(215 - temp * 185 + (Math.random() - 0.5) * 30);
+      return `hsla(${(tono + 360) % 360}, ${Math.min(100, sat + 8)}%, ${Math.round(48 + Math.random() * 18)}%, ${alfa})`;
     }
 
-    function estamparHuella(x, y, fuerza) {
-      const W = canvas.width, H = canvas.height;
-      ctx.save();
-      ctx.globalCompositeOperation = 'screen';
-      const radio = 22 + fuerza * 38;
-      const grad = ctx.createRadialGradient(x, y, 1, x, y, radio);
-      grad.addColorStop(0, obtenerColorCampo(0.32));
-      grad.addColorStop(0.45, obtenerColorCampo(0.14));
-      grad.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.arc(x, y, radio, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Grano y estela orgánica alrededor del gesto
-      const chispas = Math.round(6 + fuerza * 12);
-      for (let i = 0; i < chispas; i++) {
-        const ang = Math.random() * Math.PI * 2;
-        const dist = Math.random() * radio * 1.15;
-        const px = Math.max(0, Math.min(W, x + Math.cos(ang) * dist));
-        const py = Math.max(0, Math.min(H, y + Math.sin(ang) * dist));
-        ctx.fillStyle = obtenerColorCampo(0.28 + Math.random() * 0.35);
-        ctx.beginPath();
-        ctx.arc(px, py, 0.8 + Math.random() * 2.2, 0, Math.PI * 2);
-        ctx.fill();
+    // Un gesto entre dos puntos: varias líneas paralelas, como una espátula o un pincel seco
+    function inscribirGesto(a, b, fuerza) {
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const largo = Math.hypot(dx, dy) || 1;
+      const nx = -dy / largo, ny = dx / largo;
+      const ancho = 8 + fuerza * 22;
+      const hebras = 5;
+      for (let i = 0; i < hebras; i++) {
+        const off = (i / (hebras - 1) - 0.5) * ancho + (Math.random() - 0.5) * 3;
+        const grosor = 1.5 + Math.random() * (ancho / hebras);
+        const x1 = a.x + nx * off, y1 = a.y + ny * off, x2 = b.x + nx * off, y2 = b.y + ny * off;
+        // Herida fresca: intensa
+        heridaCtx.lineCap = 'round';
+        heridaCtx.lineWidth = grosor;
+        heridaCtx.strokeStyle = herramienta === 'raspar'
+          ? `rgba(237, 230, 218, ${0.55 + Math.random() * 0.35})`
+          : colorPigmento(0.5 + Math.random() * 0.4);
+        heridaCtx.beginPath(); heridaCtx.moveTo(x1, y1); heridaCtx.lineTo(x2, y2); heridaCtx.stroke();
+        // Cicatriz: tenue, pero permanente; repetir el gesto la profundiza
+        cicatrizCtx.lineCap = 'round';
+        cicatrizCtx.lineWidth = grosor * 0.8;
+        cicatrizCtx.strokeStyle = herramienta === 'raspar'
+          ? `rgba(237, 230, 218, ${0.11 + Math.random() * 0.06})`
+          : colorPigmento(0.10 + Math.random() * 0.06);
+        cicatrizCtx.beginPath(); cicatrizCtx.moveTo(x1, y1); cicatrizCtx.lineTo(x2, y2); cicatrizCtx.stroke();
       }
-      ctx.restore();
-    }
-
-    function dispararRuptura() {
-      if (!campoVivoActivo) return;
-      const W = canvas.width, H = canvas.height;
-      huellasCount += 1;
-      degradacionPct = Math.min(100, degradacionPct + 4);
-      actualizarHudCampo();
-      hudCentro.style.opacity = '0.2';
-
-      // Desplazamiento de franjas y ondas de interferencia diagonales
-      const copia = document.createElement('canvas');
-      copia.width = W; copia.height = H;
-      copia.getContext('2d').drawImage(canvas, 0, 0);
-
-      ctx.save();
-      const franjas = 18;
-      for (let i = 0; i < franjas; i++) {
-        const y = Math.floor((H / franjas) * i);
-        const h = Math.ceil(H / franjas);
-        const dx = Math.round((Math.random() - 0.5) * 34);
-        ctx.drawImage(copia, 0, y, W, h, dx, y, W, h);
+      if (herramienta === 'raspar') {
+        // Surco oscuro en el borde del raspado
+        cicatrizCtx.lineWidth = 1;
+        cicatrizCtx.strokeStyle = 'rgba(14, 12, 10, 0.20)';
+        cicatrizCtx.beginPath();
+        cicatrizCtx.moveTo(a.x + nx * ancho * 0.55, a.y + ny * ancho * 0.55);
+        cicatrizCtx.lineTo(b.x + nx * ancho * 0.55, b.y + ny * ancho * 0.55);
+        cicatrizCtx.stroke();
       }
-      ctx.globalCompositeOperation = 'screen';
-      ctx.lineWidth = 1.1;
-      for (let d = -H; d < W + H; d += 18) {
-        ctx.strokeStyle = obtenerColorCampo(0.16);
-        ctx.beginPath();
-        ctx.moveTo(d, 0);
-        ctx.lineTo(d + H * 0.65, H);
-        ctx.stroke();
-      }
-      ctx.restore();
     }
 
-    function reiniciarCampoVivo() {
-      huellasCount = 0;
-      degradacionPct = 0;
-      ultimoPtr = null;
-      actualizarHudCampo();
-      hudCentro.style.opacity = '1';
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(campoBaseCanvas, 0, 0);
-    }
-
-    function bucleCampoVivo() {
-      if (!campoVivoActivo) return;
-      campoVivoRaf = requestAnimationFrame(bucleCampoVivo);
+    function buclePalimpsesto(ahora) {
+      if (!palimpsestoActivo) return;
+      palimpsestoRaf = requestAnimationFrame(buclePalimpsesto);
       const W = canvas.width, H = canvas.height;
-      // Decaimiento gradual hacia el archivo base con velo de entropía
+      const t = ahora / 1000;
+      // Respiración: en reposo la lámina ondula más; mientras alguien la toca, se contiene
+      const reposo = Math.min(1, (ahora - ultimoInputMs) / 4000);
+      const amp = 0.6 + reposo * 2.4;
+      const franjas = 40, alto = H / franjas;
       ctx.save();
       ctx.globalCompositeOperation = 'source-over';
-      ctx.globalAlpha = 0.022;
-      ctx.drawImage(campoBaseCanvas, 0, 0);
-      if (degradacionPct > 0) {
-        ctx.fillStyle = `rgba(12, 10, 9, ${Math.min(0.035, 0.006 + degradacionPct * 0.0003)})`;
-        ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#0c0a09';
+      ctx.fillRect(0, 0, W, H);
+      for (let i = 0; i < franjas; i++) {
+        const y = i * alto;
+        const dx = Math.sin(t * 0.55 + i * 0.32) * amp;
+        ctx.drawImage(campoBaseCanvas, 0, y, W, alto + 1, dx, y, W, alto + 1);
       }
+      ctx.drawImage(cicatrizCanvas, 0, 0);
+      ctx.drawImage(heridaCanvas, 0, 0);
       ctx.restore();
+      // La herida se cierra poco a poco; la cicatriz no
+      heridaCtx.save();
+      heridaCtx.globalCompositeOperation = 'destination-out';
+      heridaCtx.fillStyle = 'rgba(0, 0, 0, 0.018)';
+      heridaCtx.fillRect(0, 0, W, H);
+      heridaCtx.restore();
+      if (reposo >= 1 && !trazando) hudCentro.style.opacity = '1';
     }
 
-    function activarCampoVivo() {
+    function activarPalimpsesto() {
       detenerAnimacionLibre();
       if (audioEl && !audioEl.paused) { audioEl.pause(); detenerBucleAudio(); btnAudioPlay.textContent = 'Reproducir'; }
-      campoBaseCtx.clearRect(0, 0, canvas.width, canvas.height);
-      campoBaseCtx.drawImage(canvas, 0, 0);
-      campoVivoActivo = true;
-      btnCampoVivo.classList.add('activo');
-      btnCampoVivo.setAttribute('aria-pressed', 'true');
-      btnCampoVivo.textContent = 'Campo vivo: activo';
-      btnRuptura.style.display = 'inline-block';
+      cargarMemoria();
+      if (!visitaContada) { visitaContada = true; visitasCount += 1; programarGuardado(); }
+      palimpsestoActivo = true;
+      btnPalimpsesto.classList.add('activo');
+      btnPalimpsesto.setAttribute('aria-pressed', 'true');
+      btnPalimpsesto.textContent = 'Palimpsesto vivo: activo';
+      btnHerramienta.style.display = 'inline-block';
+      btnOlvidar.style.display = 'inline-block';
+      notaPalimpsesto.style.display = 'block';
       canvas.classList.add('campo-activo');
       lienzoHud.classList.add('visible');
-      actualizarHudCampo();
-      if (!campoVivoRaf) campoVivoRaf = requestAnimationFrame(bucleCampoVivo);
+      actualizarHudPalimpsesto();
+      if (!palimpsestoRaf) palimpsestoRaf = requestAnimationFrame(buclePalimpsesto);
     }
 
-    function desactivarCampoVivo() {
-      campoVivoActivo = false;
-      if (campoVivoRaf) { cancelAnimationFrame(campoVivoRaf); campoVivoRaf = null; }
-      btnCampoVivo.classList.remove('activo');
-      btnCampoVivo.setAttribute('aria-pressed', 'false');
-      btnCampoVivo.textContent = 'Campo vivo (memoria)';
-      btnRuptura.style.display = 'none';
+    function desactivarPalimpsesto() {
+      palimpsestoActivo = false;
+      trazando = false;
+      if (palimpsestoRaf) { cancelAnimationFrame(palimpsestoRaf); palimpsestoRaf = null; }
+      escribirMemoria();
+      btnPalimpsesto.classList.remove('activo');
+      btnPalimpsesto.setAttribute('aria-pressed', 'false');
+      btnPalimpsesto.textContent = 'Palimpsesto vivo';
+      btnHerramienta.style.display = 'none';
+      btnOlvidar.style.display = 'none';
+      notaPalimpsesto.style.display = 'none';
       canvas.classList.remove('campo-activo');
       lienzoHud.classList.remove('visible');
+      // La lámina queda con sus cicatrices al salir del modo
+      ctx.drawImage(campoBaseCanvas, 0, 0);
+      ctx.drawImage(cicatrizCanvas, 0, 0);
     }
 
-    btnCampoVivo.addEventListener('click', () => {
-      if (campoVivoActivo) desactivarCampoVivo();
-      else activarCampoVivo();
+    btnPalimpsesto.addEventListener('click', () => {
+      if (palimpsestoActivo) desactivarPalimpsesto();
+      else activarPalimpsesto();
     });
 
-    btnRuptura.addEventListener('click', dispararRuptura);
+    btnHerramienta.addEventListener('click', () => {
+      herramienta = herramienta === 'raspar' ? 'repintar' : 'raspar';
+      btnHerramienta.textContent = herramienta === 'raspar' ? 'Cambiar a repintar' : 'Cambiar a raspar';
+      actualizarHudPalimpsesto();
+    });
+
+    btnOlvidar.addEventListener('click', () => {
+      if (!confirm('¿Borrar la memoria del palimpsesto guardada en este navegador? Las cicatrices y el conteo de gestos desaparecerán y no se pueden recuperar.')) return;
+      try { localStorage.removeItem(CLAVE_PALIMPSESTO); } catch (e) {}
+      cicatrizCtx.clearRect(0, 0, cicatrizCanvas.width, cicatrizCanvas.height);
+      heridaCtx.clearRect(0, 0, heridaCanvas.width, heridaCanvas.height);
+      gestosCount = 0; visitasCount = 1;
+      actualizarHudPalimpsesto();
+      programarGuardado();
+    });
 
     function coordsCanvas(e) {
       const r = canvas.getBoundingClientRect();
@@ -2018,45 +2081,35 @@
     }
 
     canvas.addEventListener('pointerdown', e => {
-      if (!campoVivoActivo) return;
-      const p = coordsCanvas(e);
-      ultimoPtr = p;
-      huellasCount += 1;
-      degradacionPct = Math.min(100, degradacionPct + 1);
-      actualizarHudCampo();
-      hudCentro.style.opacity = '0.25';
-      estamparHuella(p.x, p.y, 0.9);
+      if (!palimpsestoActivo) return;
+      try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* puntero sintético o ya liberado */ }
+      trazando = true;
+      ultimoInputMs = performance.now();
+      ultimoPtr = coordsCanvas(e);
+      inscribirGesto(ultimoPtr, { x: ultimoPtr.x + 0.5, y: ultimoPtr.y + 0.5 }, 0.5);
+      gestosCount += 1;
+      actualizarHudPalimpsesto();
+      hudCentro.style.opacity = '0';
     });
 
     canvas.addEventListener('pointermove', e => {
-      if (!campoVivoActivo) return;
-      const ahora = performance.now();
+      if (!palimpsestoActivo || !trazando) return;
+      ultimoInputMs = performance.now();
       const p = coordsCanvas(e);
-      const dx = ultimoPtr ? p.x - ultimoPtr.x : 0;
-      const dy = ultimoPtr ? p.y - ultimoPtr.y : 0;
-      const vel = Math.min(1, Math.hypot(dx, dy) / 38);
-      estamparHuella(p.x, p.y, 0.35 + vel * 0.65);
-      if (ahora - ultimoGestoMs > 550 && Math.hypot(dx, dy) > 12) {
-        ultimoGestoMs = ahora;
-        huellasCount += 1;
-        degradacionPct = Math.min(100, degradacionPct + 1);
-        actualizarHudCampo();
-        hudCentro.style.opacity = '0.25';
-      }
+      const d = Math.hypot(p.x - ultimoPtr.x, p.y - ultimoPtr.y);
+      if (d < 2) return;
+      inscribirGesto(ultimoPtr, p, Math.min(1, d / 40));
       ultimoPtr = p;
     });
 
-    canvas.addEventListener('dblclick', () => {
-      if (campoVivoActivo) reiniciarCampoVivo();
-    });
-
-    window.addEventListener('keydown', e => {
-      if (!campoVivoActivo || e.code !== 'Space') return;
-      const tag = document.activeElement && document.activeElement.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-      e.preventDefault();
-      dispararRuptura();
-    });
+    function terminarTrazo() {
+      if (!trazando) return;
+      trazando = false;
+      programarGuardado();
+    }
+    canvas.addEventListener('pointerup', terminarTrazo);
+    canvas.addEventListener('pointercancel', terminarTrazo);
+    window.addEventListener('pagehide', () => { if (memoriaCargada) escribirMemoria(); });
 
     actualizarEtiquetasPanel();
     dibujar(tokenizar('alegría'), 41029, 'alegría');
