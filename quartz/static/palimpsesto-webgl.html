@@ -141,6 +141,13 @@
       touch-action: none;
       cursor: crosshair;
     }
+    #cicatrices {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
     #reticula {
       position: absolute;
       top: 0;
@@ -335,7 +342,7 @@
       border-top: 2px solid var(--tinta);
       padding: 36px 0 42px;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 28px;
     }
     .critica > div {
@@ -432,6 +439,7 @@
 
         <div class="escena-campo" id="escena-campo">
           <canvas id="gl-campo" aria-label="Campo generativo WebGL de memoria e interferencia"></canvas>
+          <canvas id="cicatrices" aria-hidden="true"></canvas>
           <div id="reticula" aria-hidden="true"></div>
           <div class="hud-centro" id="hud-centro" aria-hidden="true">
             <strong>Sistemas generativos que responden a la presencia</strong>
@@ -454,6 +462,8 @@
             <input type="file" id="input-audio-archivo" accept="audio/*" hidden>
             <button type="button" class="btn btn-sec" id="btn-ruptura">[ Espacio ] Ruptura</button>
             <button type="button" class="btn btn-sec" id="btn-reset">Reiniciar</button>
+            <button type="button" class="btn btn-sec" id="btn-cicatrices" aria-pressed="false">Cicatrices: off</button>
+            <button type="button" class="btn btn-sec" id="btn-olvidar" style="display:none;">Borrar memoria</button>
             <button type="button" class="btn btn-sec" id="btn-pantalla">Pantalla completa</button>
           </div>
           <div class="ctrl-grupo">
@@ -506,6 +516,11 @@
         <div>
           <h2>3. Estéticas WebGL</h2>
           <p>Hablar de estéticas WebGL supone desplazar la mirada desde la imagen fija o vectorial hacia el comportamiento continuo de la luz, el fluido y la textura calculados píxel a píxel en la GPU. A diferencia de la ilustración discreta, el shader opera como un campo material en tiempo real donde la turbulencia, la interferencia y la cicatriz luminosa cambian sesenta veces por segundo, haciendo de cada captura un corte transitorio.</p>
+        </div>
+        <div>
+          <h2>4. Memoria e irreversibilidad</h2>
+          <p>Bruno Latour llamó <em>iconoclash</em> al momento en que no sabemos si un gesto sobre una imagen la destruye o la crea. El modo Cicatrices pone a prueba esa duda: cada vez que raspas arrastrando sobre el campo, la imagen se recompone, pero no del todo; queda una cicatriz. Como en un palimpsesto, lo nuevo se escribe sobre lo anterior sin borrarlo por completo, y las marcas más antiguas se vuelven difusas sin desaparecer. Esa memoria vive solo en tu navegador: nadie más la ve y solo tú puedes borrarla.</p>
+          <p>Este modo dialoga con <a href="https://projekta2.com/consequence-field-irreversible-memory/" target="_blank" rel="noopener noreferrer" style="color:var(--rojo)"><em>Consequence Field — Irreversible Memory</em></a>, de PROJEKTA2; la mecánica y los textos son propios.</p>
         </div>
       </section>
 
@@ -965,6 +980,122 @@
       canvas.addEventListener('dblclick', reiniciar);
       canvas.addEventListener('pointerleave', () => { reticula.style.opacity = '0'; });
 
+      // Cicatrices: raspar deja una herida que se cierra y una marca que permanece en este navegador.
+      // Usa la misma memoria que el antiguo Palimpsesto vivo de la Consola 2D.
+      const CLAVE_CICATRICES = 'atlas-iconoclash-palimpsesto-v1';
+      const capaCic = document.getElementById('cicatrices'), capaCtx = capaCic.getContext('2d');
+      const btnCicatrices = document.getElementById('btn-cicatrices'), btnOlvidar = document.getElementById('btn-olvidar');
+      const marca = document.createElement('canvas'), marcaCtx = marca.getContext('2d');
+      const herida = document.createElement('canvas'), heridaCtx = herida.getContext('2d');
+      let cicActivas = false, cicCargadas = false, cicGestos = 0, cicVisitas = 0, cicPrevio = null, cicGuardar = null, cicPintar = 0;
+
+      function medirCicatrices() {
+        const w = Math.max(1, escena.clientWidth), h = Math.max(1, escena.clientHeight);
+        if (marca.width === w && marca.height === h) return;
+        const copia = document.createElement('canvas'); copia.width = marca.width; copia.height = marca.height;
+        copia.getContext('2d').drawImage(marca, 0, 0);
+        [marca, herida, capaCic].forEach(c => { c.width = w; c.height = h; });
+        marcaCtx.drawImage(copia, 0, 0, w, h);
+      }
+      function guardarCicatrices() {
+        if (!cicCargadas) return;
+        const c = document.createElement('canvas');
+        c.width = 480; c.height = Math.max(1, Math.round(480 * marca.height / marca.width));
+        c.getContext('2d').drawImage(marca, 0, 0, c.width, c.height);
+        try { localStorage.setItem(CLAVE_CICATRICES, JSON.stringify({ v: 1, img: c.toDataURL('image/png'), gestos: cicGestos, visitas: cicVisitas })); }
+        catch (_) { estadoVoz.textContent = 'Este navegador no dejó guardar las cicatrices: durarán solo mientras la página esté abierta.'; }
+      }
+      function contarCicatrices() {
+        estadoVoz.textContent = `Arrastra sobre el campo para raspar. Gestos inscritos: ${cicGestos} · visita ${cicVisitas}.`;
+      }
+      function pintarCicatrices() {
+        capaCtx.clearRect(0, 0, capaCic.width, capaCic.height);
+        capaCtx.drawImage(marca, 0, 0); capaCtx.drawImage(herida, 0, 0);
+      }
+      function cerrarHerida() {
+        cicPintar = requestAnimationFrame(cerrarHerida);
+        pintarCicatrices();
+        heridaCtx.save();
+        heridaCtx.globalCompositeOperation = 'destination-out';
+        heridaCtx.fillStyle = 'rgba(0, 0, 0, 0.02)';
+        heridaCtx.fillRect(0, 0, herida.width, herida.height);
+        heridaCtx.restore();
+      }
+      function puntoCicatriz(e) {
+        const r = canvas.getBoundingClientRect();
+        return { x: (e.clientX - r.left) / r.width * marca.width, y: (e.clientY - r.top) / r.height * marca.height };
+      }
+      function raspar(a, b) {
+        const dx = b.x - a.x, dy = b.y - a.y, largo = Math.hypot(dx, dy) || 1, nx = -dy / largo, ny = dx / largo;
+        const ancho = 8 + Math.min(1, largo / 40) * 20;
+        const linea = (c, off, grosor, color) => {
+          c.lineCap = 'round'; c.lineWidth = grosor; c.strokeStyle = color;
+          c.beginPath(); c.moveTo(a.x + nx * off, a.y + ny * off); c.lineTo(b.x + nx * off, b.y + ny * off); c.stroke();
+        };
+        for (let i = 0; i < 5; i++) {
+          const off = (i / 4 - 0.5) * ancho + (Math.random() - 0.5) * 3, grosor = 1.5 + Math.random() * ancho / 5;
+          linea(heridaCtx, off, grosor, `rgba(237, 230, 218, ${0.55 + Math.random() * 0.35})`);
+          linea(marcaCtx, off, grosor * 0.8, `rgba(237, 230, 218, ${0.12 + Math.random() * 0.08})`);
+        }
+        // Un borde oscuro junto al claro: la marca se lee sobre zonas claras y oscuras
+        linea(marcaCtx, ancho * 0.55, 1.2, 'rgba(14, 12, 10, 0.32)');
+      }
+      function activarCicatrices() {
+        cicActivas = !cicActivas;
+        btnCicatrices.textContent = 'Cicatrices: ' + (cicActivas ? 'on' : 'off');
+        btnCicatrices.classList.toggle('activo', cicActivas);
+        btnCicatrices.setAttribute('aria-pressed', cicActivas);
+        btnOlvidar.style.display = cicActivas ? '' : 'none';
+        cancelAnimationFrame(cicPintar); cicPrevio = null;
+        if (!cicActivas) { capaCtx.clearRect(0, 0, capaCic.width, capaCic.height); guardarCicatrices(); return; }
+        medirCicatrices();
+        cicPintar = requestAnimationFrame(cerrarHerida);
+        if (cicCargadas) return contarCicatrices();
+        let m = {};
+        try { m = JSON.parse(localStorage.getItem(CLAVE_CICATRICES)) || {}; } catch (_) {}
+        cicGestos = m.gestos || 0; cicVisitas = (m.visitas || 0) + 1;
+        const listo = () => { cicCargadas = true; guardarCicatrices(); contarCicatrices(); };
+        if (!m.img) return listo();
+        const img = new Image();
+        img.onload = () => { marcaCtx.drawImage(img, 0, 0, marca.width, marca.height); listo(); };
+        img.onerror = listo;
+        img.src = m.img;
+      }
+      btnCicatrices.addEventListener('click', activarCicatrices);
+      btnOlvidar.addEventListener('click', () => {
+        if (!confirm('¿Borrar la memoria de cicatrices guardada en este navegador? No se puede recuperar.')) return;
+        marcaCtx.clearRect(0, 0, marca.width, marca.height); heridaCtx.clearRect(0, 0, herida.width, herida.height);
+        cicGestos = 0; cicVisitas = 1; guardarCicatrices(); contarCicatrices();
+      });
+      canvas.addEventListener('pointerdown', e => {
+        if (!cicActivas || !cicCargadas) return;
+        try { canvas.setPointerCapture(e.pointerId); } catch (_) { /* puntero ya liberado */ }
+        cicPrevio = puntoCicatriz(e); cicGestos += 1; contarCicatrices();
+      });
+      canvas.addEventListener('pointermove', e => {
+        if (!cicPrevio) return;
+        const p = puntoCicatriz(e);
+        if (Math.hypot(p.x - cicPrevio.x, p.y - cicPrevio.y) < 2) return;
+        raspar(cicPrevio, p); cicPrevio = p;
+      });
+      const soltarCicatriz = () => {
+        if (!cicPrevio) return;
+        cicPrevio = null; clearTimeout(cicGuardar); cicGuardar = setTimeout(guardarCicatrices, 600);
+      };
+      canvas.addEventListener('pointerup', soltarCicatriz);
+      canvas.addEventListener('pointercancel', soltarCicatriz);
+      window.addEventListener('resize', () => { if (cicActivas) medirCicatrices(); });
+      window.addEventListener('pagehide', guardarCicatrices);
+
+      // Imagen final: campo WebGL más cicatrices, si están activas
+      function lienzoFinal() {
+        renderFrame(performance.now() * 0.001, 0.016);
+        const c = document.createElement('canvas'); c.width = canvas.width; c.height = canvas.height;
+        const x = c.getContext('2d'); x.drawImage(canvas, 0, 0);
+        if (cicActivas) x.drawImage(capaCic, 0, 0, c.width, c.height);
+        return c;
+      }
+
       // Web Audio API + Micrófono (voz -> texto -> imagen + espectro en vivo)
       let audioCtx = null, analyser = null, audioData = null, masterGain = null, sonidoActivo = false;
       let nodosPaisaje = [], audioTimer = null, audioEl = null, rotacionTimer = null;
@@ -1317,11 +1448,11 @@
       }
 
       function registrarInstanteEnGaleria() {
-        renderFrame(performance.now() * 0.001, 0.016);
+        const final = lienzoFinal();
         const mini = document.createElement('canvas');
         const mw = 480, mh = Math.max(240, Math.round(mw * (canvas.height / Math.max(1, canvas.width))));
         mini.width = mw; mini.height = mh;
-        mini.getContext('2d').drawImage(canvas, 0, 0, mw, mh);
+        mini.getContext('2d').drawImage(final, 0, 0, mw, mh);
         const thumb = mini.toDataURL('image/jpeg', 0.86);
         const palabra = inputPalabra.value.trim();
         const temp = parseFloat(inputTemp.value).toFixed(2);
@@ -1335,20 +1466,21 @@
 
       btnArchivar.addEventListener('click', () => {
         registrarInstanteEnGaleria();
+        const final = lienzoFinal();
         const fmt = formatoDescarga.value, base = 'palimpsesto-webgl-' + Date.now(), a = document.createElement('a');
-        if (fmt === 'jpg') { a.download = base + '.jpg'; a.href = canvas.toDataURL('image/jpeg', 0.94); a.click(); }
+        if (fmt === 'jpg') { a.download = base + '.jpg'; a.href = final.toDataURL('image/jpeg', 0.94); a.click(); }
         else if (fmt === 'tiff') {
           const tmp = document.createElement('canvas'); tmp.width = canvas.width; tmp.height = canvas.height;
-          tmp.getContext('2d').drawImage(canvas, 0, 0);
+          tmp.getContext('2d').drawImage(final, 0, 0);
           const url = URL.createObjectURL(crearTiffBlob(tmp)); a.download = base + '.tif'; a.href = url; a.click();
           setTimeout(() => URL.revokeObjectURL(url), 4000);
         } else if (fmt === 'print') {
           const pw = 2400, ph = Math.max(1200, Math.round(pw * (canvas.height / Math.max(1, canvas.width))));
           const hi = document.createElement('canvas'); hi.width = pw; hi.height = ph;
           const hctx = hi.getContext('2d'); hctx.imageSmoothingEnabled = true; hctx.imageSmoothingQuality = 'high';
-          hctx.drawImage(canvas, 0, 0, pw, ph);
+          hctx.drawImage(final, 0, 0, pw, ph);
           a.download = base + '-impresion-2400px.png'; a.href = hi.toDataURL('image/png'); a.click();
-        } else { a.download = base + '.png'; a.href = canvas.toDataURL('image/png'); a.click(); }
+        } else { a.download = base + '.png'; a.href = final.toDataURL('image/png'); a.click(); }
         btnArchivar.textContent = 'Archivado en galería';
         setTimeout(() => { btnArchivar.textContent = 'Archivar y descargar'; }, 1800);
       });

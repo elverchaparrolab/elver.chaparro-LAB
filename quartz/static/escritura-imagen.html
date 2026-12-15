@@ -1043,6 +1043,18 @@
       setTimeout(() => URL.revokeObjectURL(url), 1500);
     });
 
+    // Obra que llega desde la Consola: se usa una vez y se borra
+    let obraConsola = null;
+    try {
+      obraConsola = JSON.parse(sessionStorage.getItem('atlas-iconoclash-obra'));
+      sessionStorage.removeItem('atlas-iconoclash-obra');
+    } catch (_) {}
+    if (obraConsola && obraConsola.palabra) inputPalabra.value = obraConsola.palabra;
+    if (obraConsola && /^data:image\//.test(obraConsola.img || '')) {
+      const img = new Image();
+      img.onload = () => { imagenCargada = img; rasgosImagen.nombre = 'obra de la Consola'; ejecutarIteracion(true); };
+      img.src = obraConsola.img;
+    }
     ejecutarIteracion(true);
   })();
   </script>
