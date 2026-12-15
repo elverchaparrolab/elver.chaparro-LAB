@@ -316,7 +316,7 @@
       <div style="display:flex;align-items:flex-start;gap:16px;">
         <a href="https://elverchaparro.com/" aria-label="Volver a Elver Chaparro Cardozo" style="flex:0 0 auto;display:inline-flex;align-items:center;"><img src="https://elverchaparro.com/wp-content/uploads/2026/12/logo-rostro-rojo.png?w=112" width="56" height="56" alt="Elver Chaparro Cardozo" style="border-radius:50%;display:block;"></a>
         <div>
-          <p class="eyebrow">03 / Atlas Iconoclash, Art-Lab Algorítmico</p>
+          <p class="eyebrow">Atlas Iconoclash, Art-Lab Algorítmico</p>
           <h1>Iteración, imagen y <em>escritura</em></h1>
         </div>
       </div>
@@ -372,12 +372,12 @@
         <aside class="visor-compacto" aria-label="Imagen algorítmica iterada">
           <div class="visor-head">
             <h2>Imagen iterada</h2>
-            <span class="meta-mono" id="lbl-semilla">#001 · S-4102</span>
+            <span class="meta-mono" id="lbl-semilla">Iteración 1, S-4102</span>
           </div>
           <div class="lienzo-caja" id="lienzo-caja" title="Haz clic para iterar otra imagen y reescribir">
             <canvas id="lienzo-iter" width="600" height="600" aria-label="Imagen algorítmica generada para disparar la escritura"></canvas>
           </div>
-          <p class="visor-ficha" id="visor-ficha">Trazo: retícula y arco · Contraste alto · Sin imagen cargada</p>
+          <p class="visor-ficha" id="visor-ficha">Trazo: retícula y arco. Contraste alto. Sin imagen cargada.</p>
           <div class="visor-acciones">
             <button type="button" class="btn btn-sec" id="btn-solo-imagen">Iterar solo imagen</button>
             <div class="visor-acciones-fila">
@@ -403,8 +403,8 @@
           </div>
 
           <div class="texto-meta-bar">
-            <span>Género: <strong id="meta-genero">Poema (extensión variable)</strong> · Regla: <strong id="meta-norma">Verso libre</strong></span>
-            <span>Extensión: <strong id="meta-conteo">0 palabras · 0 versos</strong></span>
+            <span>Género: <strong id="meta-genero">Poema (extensión variable)</strong> | Regla: <strong id="meta-norma">Verso libre</strong></span>
+            <span>Extensión: <strong id="meta-conteo">0 palabras, 0 versos</strong></span>
           </div>
 
           <article class="texto-cuerpo" id="texto-salida" aria-live="polite"></article>
@@ -436,9 +436,9 @@
 
   <footer class="pie-sitio" aria-label="Información legal y licencias">
     <div class="wrap">
-      <p><a href="https://elverchaparro.com/">Inicio</a> · <a href="https://elverchaparrolab.github.io/elver.chaparro-LAB/" target="_blank" rel="noreferrer noopener">Mi Jardín digital ↗</a> · <a href="https://elverchaparro.com/mapa-del-sitio/">Mapa del sitio y ayuda</a> · <a href="https://elverchaparro.com/politica-de-privacidad/">Política de privacidad y cookies</a></p>
+      <p><a href="https://elverchaparro.com/">Inicio</a> | <a href="https://elverchaparrolab.github.io/elver.chaparro-LAB/" target="_blank" rel="noreferrer noopener">Mi Jardín digital ↗</a> | <a href="https://elverchaparro.com/mapa-del-sitio/">Mapa del sitio y ayuda</a> | <a href="https://elverchaparro.com/politica-de-privacidad/">Política de privacidad y cookies</a></p>
       <p>Tratamiento de datos y cookies: este laboratorio se ejecuta localmente en tu navegador (Canvas, Audio y micrófono opcional) sin enviar tus palabras, imágenes ni textos a servidores externos ni instalar cookies publicitarias.</p>
-      <p>© 2026 Elver Chaparro Cardozo · Aplicación desarrollada por Elver Chaparro Cardozo (v1.2) · Contenidos bajo licencia <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noreferrer noopener">Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0)</a></p>
+      <p>© 2026 Elver Chaparro Cardozo. Aplicación desarrollada por Elver Chaparro Cardozo (v1.2). Contenidos bajo licencia <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noreferrer noopener">Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0)</a></p>
       <p class="pie-visitas"><img src="https://hits.sh/elverchaparro.com.svg?style=flat-square&amp;label=Visitas&amp;color=2E6B47&amp;labelColor=1E1F22" alt="Contador de visitas de elverchaparro.com" height="20" style="vertical-align:middle"></p>
     </div>
   </footer>
@@ -618,8 +618,8 @@
         ctx.fillRect(rng() * W, rng() * H, 1.5, 1.5);
       }
 
-      lblSemilla.textContent = '#' + String(iteracion).padStart(3, '0') + ' · S-' + (seed % 10000);
-      visorFicha.textContent = 'Montaje: ' + modos[modoIdx] + ' · Figuras: ' + figuras + ' · Imagen base: ' + rasgosImagen.nombre;
+      lblSemilla.textContent = 'Iteración ' + iteracion + ', S-' + (seed % 10000);
+      visorFicha.textContent = 'Montaje: ' + modos[modoIdx] + '. Figuras: ' + figuras + '. Imagen base: ' + rasgosImagen.nombre;
       return { modo: modos[modoIdx], figuras, pal };
     }
 
@@ -705,7 +705,7 @@
 
       const plantillas = [
         () => `Sobre ${artDef(s1)} ${adj(a1, s1)}, ${palabra} ${v1} ${lug}`,
-        () => `No es ${s1.w} sino ${s2.w}: lo que ${v1} ${sonTxt}`,
+        () => `Entre ${s1.w} y ${s2.w}: lo que ${v1} ${sonTxt}`,
         () => `Cada línea en ${latTxt} ${v1} ${artIndef(s1)} ${adj(a1, s1)}`,
         () => `Donde ${palabra} calla, ${artDef(s2)} ${v1} ${s1.g === 'f' ? 'su propia ' : 'su propio '}${s1.w}`,
         () => `${cap(s1.w)} y ${s2.w} se cruzan sin pedir permiso`,
@@ -819,7 +819,7 @@
           const lugDest = pick(LEX.lugaresDestino, rng);
           const moldes = [
             `Cada vez que el sistema recalculaba la posición ${deArt(s1)}, un detalle ${a1.m} emergía ${lug} y contradecía la versión anterior.`,
-            `Quien miraba la escena desde el borde notaba cómo ${palabra} ${v1} la superficie ${deArt(s2)}, dejando apenas un rastro ${a2.m}.`,
+            `Quien miraba la escena desde el borde notaba cómo ${palabra} ${v1} la superficie ${deArt(s2)} y dejaba un rastro ${a2.m}.`,
             `Una máquina ${v1} ${sonDesc} junto a ${artIndef(s1)} ${adj(a1, s1)}, y ese cruce bastaba para alterar la memoria del archivo.`,
             `En la carpeta siguiente aparecían anotaciones al margen: fechas tachadas, medidas de ${s2.w} y preguntas sobre si ${artDef(s1)} pertenecía al mismo cuerpo o a otro montaje.`,
             `A medida que avanzaba la iteración ${iteracion}, las líneas del fondo parecían desplazarse hacia ${lugDest}, como si el archivo buscara otra forma de decir “${palabra}”.`,
@@ -914,7 +914,7 @@
       const seed = hashStr(base);
       const metaImg = recalcularImagen
         ? renderizarImagen(seed)
-        : { modo: visorFicha.textContent.split('·')[0].replace('Montaje:', '').trim(), figuras: 20 };
+        : { modo: visorFicha.textContent.split('.')[0].replace('Montaje:', '').trim(), figuras: 20 };
 
       const seedTexto = hashStr(base + '|' + generoActual + '|' + iteracion);
       if (generoActual === 'poema') generarPoema(seedTexto, metaImg);

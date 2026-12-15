@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Consola de creación de imágenes algorítmicas · Atlas Iconoclash</title>
+<title>Consola de creación de imágenes algorítmicas | Atlas Iconoclash</title>
 <meta name="description" content="Crea imágenes con reglas y azar, compara variaciones, sigue el recorrido de cada iteración y guarda la obra con su ficha.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -131,7 +131,7 @@
     <div class="lab">
       <div class="izq">
         <section class="paso p1" aria-labelledby="t1">
-          <h2 id="t1">1. Partir</h2>
+          <h2 id="t1">Partir</h2>
           <p>De una palabra y, si quieres, de una imagen.</p>
           <form class="fila" id="form">
             <input class="crece" id="prompt" type="text" aria-label="Palabra o frase, en español o inglés" placeholder="Palabra o frase (ES / EN)" autocomplete="off" maxlength="160" required>
@@ -152,7 +152,7 @@
         </section>
 
         <section class="paso p2" aria-labelledby="t2">
-          <h2 id="t2">2. Definir reglas</h2>
+          <h2 id="t2">Definir reglas</h2>
           <p>Cambian la obra sin cambiar la semilla.</p>
           <div class="formas" id="formas" role="group" aria-label="Lenguaje plástico">
             <button type="button" class="btn sec" data-forma="hibrido">Híbrido</button>
@@ -214,7 +214,7 @@
         </section>
 
         <section class="paso p3" aria-labelledby="t3">
-          <h2 id="t3">3. Iterar</h2>
+          <h2 id="t3">Iterar</h2>
           <p>Elige una variación y la consola derivará otras cuatro a partir de ella.</p>
           <div class="variaciones" id="variaciones"></div>
           <button type="button" class="btn" id="iterar">Otras cuatro variaciones</button>
@@ -228,7 +228,7 @@
         </section>
 
         <section class="paso p4" aria-labelledby="t4">
-          <h2 id="t4">4. Guardar</h2>
+          <h2 id="t4">Guardar</h2>
           <p>Descargas un .zip con la imagen y su ficha: palabra, semilla, reglas, recorrido, autoría y licencia.</p>
           <div class="fila">
             <input class="crece" id="autoria" type="text" aria-label="Autoría" placeholder="Autoría (opcional)" maxlength="120">
@@ -255,15 +255,15 @@
 
     <section class="critica" aria-label="Marco conceptual">
       <div>
-        <h2>1. Iteración, reglas y creatividad</h2>
+        <h2>Iteración, reglas y creatividad</h2>
         <p>Un modelo de lenguaje divide el texto en tokens, los convierte en vectores que cambian según el contexto y calcula qué es más probable que siga; luego elige al azar entre esas opciones. Esta consola imita ese proceso sin red neuronal: cada palabra se corta en fragmentos que reciben un número, y ese número, junto con una semilla al azar, decide formas y colores. Por eso una variación puede cambiar de dos maneras: con otra semilla, como cuando un modelo vuelve a elegir, o con la misma semilla y otras reglas. Aquí la temperatura es cromática (del frío al cálido); en un modelo de lenguaje, en cambio, regula cuánto se arriesga al elegir. Esa variación sirve para probar desvíos y construir otras imágenes y relatos, siempre dentro de reglas que alguien definió.</p>
       </div>
       <div>
-        <h2>2. Morfología y montaje visual</h2>
+        <h2>Morfología y montaje visual</h2>
         <p>Como en los paneles del Atlas Mnemosyne de Aby Warburg, reunir formas, fotografías y coordenadas fuera de un orden cronológico permite ver relaciones nuevas. El montaje que descargas pone tus iteraciones en un mismo panel para compararlas. En tiempos de posverdad y relatos automatizados, probar distintas morfologías visuales (veladuras, trazos gestuales, figuras y geometrías de distintos campos) ayuda a desarmar cómo se fabrica una imagen creíble y qué decisiones quedan detrás.</p>
       </div>
       <div>
-        <h2>3. Modelos neuronales reales y creación artística</h2>
+        <h2>Modelos neuronales reales y creación artística</h2>
         <p>En un modelo de difusión real, la imagen parte de ruido y se aclara paso a paso según las palabras que ingresas. Quien crea orienta ese proceso mediante prompts, guías, semillas o modelos afinados (<em>LoRA</em>), dentro de los sesgos propios de cada archivo de entrenamiento.</p>
         <p>Este lienzo funciona directo en tu navegador. Si quieres pasar a modelos abiertos de difusión (como <em>FLUX</em> o <em>Stable Diffusion</em>, en flujos de texto a imagen o <em>Img2Img</em> y con complementos como <em>ControlNet</em>), puedes descargarlos desde <a href="https://huggingface.co/models" target="_blank" rel="noopener noreferrer">Hugging Face</a> y correrlos en local con <code>Diffusers</code> o <code>ComfyUI</code>.</p>
         <p><strong>Prompt de tu obra:</strong> <em id="prompt-dif"></em></p>
