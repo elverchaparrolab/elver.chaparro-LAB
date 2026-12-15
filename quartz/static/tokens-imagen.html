@@ -474,6 +474,7 @@
         </div>
         <div class="lienzo-marco" id="lienzo-marco">
           <canvas id="lienzo" width="800" height="800"></canvas>
+          <canvas id="lienzo-gpu" width="800" height="800" style="display:none;"></canvas>
           <div class="lienzo-hud" id="lienzo-hud" aria-hidden="true">
             <div class="lienzo-hud-top">
               <span id="hud-capas">GESTOS INSCRITOS: 0</span>
@@ -560,6 +561,13 @@
     const climaBadge = document.getElementById('clima-badge');
     const canvas = document.getElementById('lienzo');
     const ctx = canvas.getContext('2d');
+    const canvasGpu = document.getElementById('lienzo-gpu');
+    const gl = canvasGpu ? canvasGpu.getContext('webgl2', { alpha: false, antialias: false, preserveDrawingBuffer: false }) : null;
+    const canvasVisible = gl ? canvasGpu : canvas;
+    if (gl) {
+      canvas.style.display = 'none';
+      canvasGpu.style.display = 'block';
+    }
     const ficha = document.getElementById('ficha');
     const semillaTxt = document.getElementById('semilla-txt');
     const btnIterar = document.getElementById('iterar');
@@ -1425,9 +1433,10 @@
       if (pat) { ctx.fillStyle = pat; ctx.fillRect(0, 0, W, H); }
       ctx.restore();
 
-      ficha.textContent = 'Lenguaje: ' + formaActiva + ' · textura: ' + texturaUsada + ' · T=' + temp.toFixed(2) + ' · saturación ' + sat + '% · semilla #' + seed;
+      ficha.textContent = 'Lenguaje: ' + formaActiva + ' · textura: ' + texturaUsada + (gl ? ' · GPU WebGL2' : '') + ' · T=' + temp.toFixed(2) + ' · saturación ' + sat + '% · semilla #' + seed;
       campoBaseCtx.clearRect(0, 0, W, H);
       campoBaseCtx.drawImage(canvas, 0, 0);
+      if (typeof subirFuenteGpu === 'function') subirFuenteGpu(true);
     }
 
     // Texturas pictóricas materiales (lino/papel, empaste con relieve, marmolado fluido, tinta nerviosa y aguada, bruma y chispas)
@@ -1647,15 +1656,20 @@
     }
 
     btnDescargar.addEventListener('click', () => {
+      if (typeof renderGpuFrame === 'function') renderGpuFrame(performance.now() * 0.001, 0.016);
+      const src = canvasVisible;
       const fmt = formatoDescarga.value;
       const base = 'atlas-iconoclash-' + formaActiva + '-' + ultimaSemilla;
       const a = document.createElement('a');
       if (fmt === 'jpg') {
         a.download = base + '.jpg';
-        a.href = canvas.toDataURL('image/jpeg', 0.94);
+        a.href = src.toDataURL('image/jpeg', 0.94);
         a.click();
       } else if (fmt === 'tiff') {
-        const url = URL.createObjectURL(crearTiffBlob(canvas));
+        const tmp = document.createElement('canvas');
+        tmp.width = src.width; tmp.height = src.height;
+        tmp.getContext('2d').drawImage(src, 0, 0);
+        const url = URL.createObjectURL(crearTiffBlob(tmp));
         a.download = base + '.tif';
         a.href = url;
         a.click();
@@ -1666,13 +1680,13 @@
         const hctx = hi.getContext('2d');
         hctx.imageSmoothingEnabled = true;
         hctx.imageSmoothingQuality = 'high';
-        hctx.drawImage(canvas, 0, 0, 2400, 2400);
+        hctx.drawImage(src, 0, 0, 2400, 2400);
         a.download = base + '-impresion-2400px.png';
         a.href = hi.toDataURL('image/png');
         a.click();
       } else {
         a.download = base + '.png';
-        a.href = canvas.toDataURL('image/png');
+        a.href = src.toDataURL('image/png');
         a.click();
       }
     });
@@ -1735,12 +1749,12 @@
 
     btnGrabar.addEventListener('click', () => {
       if (recorder && recorder.state === 'recording') { recorder.stop(); return; }
-      if (!canvas.captureStream || typeof MediaRecorder === 'undefined') { ficha.textContent = 'Tu navegador no soporta grabación directa de video desde canvas.'; return; }
+      if (!canvasVisible.captureStream || typeof MediaRecorder === 'undefined') { ficha.textContent = 'Tu navegador no soporta grabación directa de video desde canvas.'; return; }
       if (!palimpsestoActivo && !animando && (!audioEl || audioEl.paused)) {
         animando = true; btnAnimar.textContent = 'Pausar'; ultimoFrameMs = 0; animRaf = requestAnimationFrame(bucleAnimacionLibre);
       }
       chunksVideo = [];
-      const stream = canvas.captureStream(12);
+      const stream = canvasVisible.captureStream(24);
       const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
       recorder = new MediaRecorder(stream, { mimeType: mime });
       recorder.ondataavailable = ev => { if (ev.data.size > 0) chunksVideo.push(ev.data); };
@@ -2136,7 +2150,7 @@
       btnHerramienta.style.display = 'inline-block';
       btnOlvidar.style.display = 'inline-block';
       notaPalimpsesto.style.display = 'block';
-      canvas.classList.add('campo-activo');
+      canvasVisible.classList.add('campo-activo');
       lienzoHud.classList.add('visible');
       actualizarHudPalimpsesto();
       if (!palimpsestoRaf) palimpsestoRaf = requestAnimationFrame(buclePalimpsesto);
@@ -2153,11 +2167,12 @@
       btnHerramienta.style.display = 'none';
       btnOlvidar.style.display = 'none';
       notaPalimpsesto.style.display = 'none';
-      canvas.classList.remove('campo-activo');
+      canvasVisible.classList.remove('campo-activo');
       lienzoHud.classList.remove('visible');
       // La lámina queda con sus cicatrices al salir del modo
       ctx.drawImage(campoBaseCanvas, 0, 0);
       ctx.drawImage(cicatrizCanvas, 0, 0);
+      if (typeof subirFuenteGpu === 'function') subirFuenteGpu(true);
     }
 
     btnPalimpsesto.addEventListener('click', () => {
@@ -2182,16 +2197,16 @@
     });
 
     function coordsCanvas(e) {
-      const r = canvas.getBoundingClientRect();
+      const r = canvasVisible.getBoundingClientRect();
       return {
         x: ((e.clientX - r.left) / r.width) * canvas.width,
         y: ((e.clientY - r.top) / r.height) * canvas.height
       };
     }
 
-    canvas.addEventListener('pointerdown', e => {
+    canvasVisible.addEventListener('pointerdown', e => {
       if (!palimpsestoActivo) return;
-      try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* puntero sintético o ya liberado */ }
+      try { canvasVisible.setPointerCapture(e.pointerId); } catch (err) { /* puntero sintético o ya liberado */ }
       trazando = true;
       ultimoInputMs = performance.now();
       ultimoPtr = coordsCanvas(e);
@@ -2201,7 +2216,15 @@
       hudCentro.style.opacity = '0';
     });
 
-    canvas.addEventListener('pointermove', e => {
+    canvasVisible.addEventListener('pointermove', e => {
+      const r = canvasVisible.getBoundingClientRect();
+      if (typeof gpuMouse !== 'undefined') {
+        const nx = (e.clientX - r.left) / r.width;
+        const ny = 1.0 - (e.clientY - r.top) / r.height;
+        const dist = Math.hypot(nx - gpuMouse.x, ny - gpuMouse.y);
+        gpuMouse.x = nx; gpuMouse.y = ny;
+        gpuForce = Math.min(1.0, Math.max(gpuForce, dist * 16.0 + 0.15));
+      }
       if (!palimpsestoActivo || !trazando) return;
       ultimoInputMs = performance.now();
       const p = coordsCanvas(e);
@@ -2216,9 +2239,172 @@
       trazando = false;
       programarGuardado();
     }
-    canvas.addEventListener('pointerup', terminarTrazo);
-    canvas.addEventListener('pointercancel', terminarTrazo);
+    canvasVisible.addEventListener('pointerup', terminarTrazo);
+    canvasVisible.addEventListener('pointercancel', terminarTrazo);
     window.addEventListener('pagehide', () => { if (memoriaCargada) escribirMemoria(); });
+
+    // Motor GPU WebGL2 (advección fluida continua, relieve especular y grano sobre la obra 2D)
+    let subirFuenteGpu = null, renderGpuFrame = null;
+    let gpuMouse = { x: 0.5, y: 0.5 }, gpuPrevMouse = { x: 0.5, y: 0.5 }, gpuForce = 0;
+    if (gl) {
+      const VS_GPU = `#version 300 es
+      in vec2 aPos;
+      out vec2 vUv;
+      void main() { vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }`;
+
+      const SIM_GPU = `#version 300 es
+      precision highp float;
+      in vec2 vUv;
+      out vec4 outColor;
+      uniform sampler2D uState;
+      uniform sampler2D uSource;
+      uniform float uTime;
+      uniform vec2 uMouse;
+      uniform vec2 uPrevMouse;
+      uniform float uForce;
+      uniform float uTemp;
+      uniform float uResetMix;
+
+      float hash(vec2 p) {
+        p = fract(p * vec2(123.34, 456.21));
+        p += dot(p, p + 45.32);
+        return fract(p.x * p.y);
+      }
+      float noise(vec2 p) {
+        vec2 i = floor(p), f = fract(p), u = f * f * (3.0 - 2.0 * f);
+        return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
+                   mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
+      }
+      float fbm(vec2 p) {
+        float v = 0.0, a = 0.5;
+        for (int i = 0; i < 4; i++) { v += a * noise(p); p *= 2.02; a *= 0.5; }
+        return v;
+      }
+      float distSeg(vec2 p, vec2 a, vec2 b) {
+        vec2 pa = p - a, ba = b - a;
+        float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-6), 0.0, 1.0);
+        return length(pa - ba * h);
+      }
+
+      void main() {
+        vec2 px = vec2(1.0 / 800.0);
+        float eps = 0.014;
+        vec2 np = vUv * 3.0 + vec2(uTime * 0.04, -uTime * 0.03);
+        vec2 curl = vec2(fbm(np + vec2(0.0, eps)) - fbm(np - vec2(0.0, eps)),
+                        -(fbm(np + vec2(eps, 0.0)) - fbm(np - vec2(eps, 0.0)))) / (2.0 * eps);
+        float d = distSeg(vUv, uPrevMouse, uMouse);
+        float empujon = exp(-(d * d) / 0.0045) * uForce;
+        vec2 uvBack = clamp(vUv - curl * (0.00055 + empujon * 0.0045), px, 1.0 - px);
+
+        vec4 prev = texture(uState, uvBack);
+        vec4 src  = texture(uSource, vec2(vUv.x, 1.0 - vUv.y));
+        vec4 n1 = texture(uState, clamp(uvBack + vec2(px.x, 0.0), px, 1.0 - px));
+        vec4 n2 = texture(uState, clamp(uvBack - vec2(px.x, 0.0), px, 1.0 - px));
+        vec4 n3 = texture(uState, clamp(uvBack + vec2(0.0, px.y), px, 1.0 - px));
+        vec4 n4 = texture(uState, clamp(uvBack - vec2(0.0, px.y), px, 1.0 - px));
+        vec4 fluido = (prev * 4.0 + n1 + n2 + n3 + n4) / 8.0;
+
+        vec4 res = mix(fluido, src, uResetMix);
+        res.rgb += empujon * mix(vec3(0.08, 0.16, 0.24), vec3(0.26, 0.14, 0.05), uTemp) * 0.35;
+        outColor = clamp(res, 0.0, 1.0);
+      }`;
+
+      const DISP_GPU = `#version 300 es
+      precision highp float;
+      in vec2 vUv;
+      out vec4 outColor;
+      uniform sampler2D uState;
+      uniform float uTime;
+
+      float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
+
+      void main() {
+        vec2 px = vec2(1.0 / 800.0);
+        vec3 c = texture(uState, vUv).rgb;
+        float hL = dot(texture(uState, vUv - vec2(px.x * 2.0, 0.0)).rgb, vec3(0.3, 0.5, 0.2));
+        float hR = dot(texture(uState, vUv + vec2(px.x * 2.0, 0.0)).rgb, vec3(0.3, 0.5, 0.2));
+        float hD = dot(texture(uState, vUv - vec2(0.0, px.y * 2.0)).rgb, vec3(0.3, 0.5, 0.2));
+        float hU = dot(texture(uState, vUv + vec2(0.0, px.y * 2.0)).rgb, vec3(0.3, 0.5, 0.2));
+        vec3 normal = normalize(vec3((hL - hR) * 3.2, (hD - hU) * 3.2, 0.55));
+        vec3 luzDir = normalize(vec3(-0.35, 0.65, 0.68));
+        float dif = max(dot(normal, luzDir), 0.0);
+        float esp = pow(max(dot(reflect(-luzDir, normal), vec3(0.0, 0.0, 1.0)), 0.0), 16.0);
+
+        vec3 col = c * (0.88 + 0.26 * dif) + vec3(0.98, 0.92, 0.82) * esp * 0.14;
+        float grano = (hash(gl_FragCoord.xy + fract(uTime * 11.7)) - 0.5) * 0.025;
+        outColor = vec4(clamp(col + grano, 0.0, 1.0), 1.0);
+      }`;
+
+      const comp = (t, s) => { const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh); return sh; };
+      const prog = (vs, fs) => { const p = gl.createProgram(); gl.attachShader(p, comp(gl.VERTEX_SHADER, vs)); gl.attachShader(p, comp(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p); return p; };
+      const pSim = prog(VS_GPU, SIM_GPU), pDisp = prog(VS_GPU, DISP_GPU);
+
+      const qb = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, qb);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      const bindQ = p => { const l = gl.getAttribLocation(p, 'aPos'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0); };
+
+      const mkTex = () => {
+        const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 800, 800, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        return t;
+      };
+      const srcTex = mkTex();
+      const fbos = [gl.createFramebuffer(), gl.createFramebuffer()], texs = [mkTex(), mkTex()];
+      fbos.forEach((f, i) => { gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texs[i], 0); });
+      let gPing = 0, gResetMix = 1.0;
+
+      subirFuenteGpu = (duro) => {
+        gl.bindTexture(gl.TEXTURE_2D, srcTex);
+        gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, canvas);
+        gResetMix = duro ? 1.0 : 0.25;
+      };
+
+      renderGpuFrame = (tSec) => {
+        if (palimpsestoActivo) {
+          gl.bindTexture(gl.TEXTURE_2D, srcTex);
+          gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, canvas);
+          gResetMix = 0.65;
+        }
+        const next = 1 - gPing;
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[next]);
+        gl.viewport(0, 0, 800, 800);
+        gl.useProgram(pSim); gl.bindBuffer(gl.ARRAY_BUFFER, qb); bindQ(pSim);
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texs[gPing]);
+        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, srcTex);
+        gl.uniform1i(gl.getUniformLocation(pSim, 'uState'), 0);
+        gl.uniform1i(gl.getUniformLocation(pSim, 'uSource'), 1);
+        gl.uniform1f(gl.getUniformLocation(pSim, 'uTime'), tSec);
+        gl.uniform2f(gl.getUniformLocation(pSim, 'uMouse'), gpuMouse.x, gpuMouse.y);
+        gl.uniform2f(gl.getUniformLocation(pSim, 'uPrevMouse'), gpuPrevMouse.x, gpuPrevMouse.y);
+        gl.uniform1f(gl.getUniformLocation(pSim, 'uForce'), gpuForce);
+        gl.uniform1f(gl.getUniformLocation(pSim, 'uTemp'), parseFloat(tempInput.value));
+        gl.uniform1f(gl.getUniformLocation(pSim, 'uResetMix'), gResetMix);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        gPing = next;
+        gResetMix = palimpsestoActivo ? 0.5 : 0.045;
+
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.viewport(0, 0, 800, 800);
+        gl.useProgram(pDisp); bindQ(pDisp);
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texs[gPing]);
+        gl.uniform1i(gl.getUniformLocation(pDisp, 'uState'), 0);
+        gl.uniform1f(gl.getUniformLocation(pDisp, 'uTime'), tSec);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      };
+
+      const loopGpu = ahora => {
+        renderGpuFrame(ahora * 0.001);
+        gpuPrevMouse.x = gpuMouse.x; gpuPrevMouse.y = gpuMouse.y;
+        gpuForce *= 0.85;
+        requestAnimationFrame(loopGpu);
+      };
+      requestAnimationFrame(loopGpu);
+    }
 
     actualizarEtiquetasPanel();
     dibujar(tokenizar('alegría'), 41029, 'alegría');
