@@ -338,8 +338,9 @@
         <div class="ctrl-grupo">
           <a class="btn btn-sec" href="https://elverchaparro.com/laboratorio-creacion-artistica-algoritmica/">← Art-Lab Algorítmico</a>
           <a class="btn btn-sec" href="https://elverchaparro.com/">Página principal</a>
-          <a class="btn btn-sec" href="palimpsesto-webgl.html">Palimpsesto WebGL</a>
-          <a class="btn btn-sec" href="escritura-imagen.html">Iteración y escritura</a>
+          <a class="btn btn-sec" href="palimpsesto-webgl.html">Palimpsesto</a>
+          <a class="btn btn-sec" href="tokens-imagen.html">Consola 2D</a>
+          <a class="btn btn-sec" href="mapa-polifonia.html" aria-current="page">Cartografías</a>
         </div>
       </div>
     </header>
@@ -542,16 +543,17 @@
       <section aria-label="Marco conceptual: psicogeografía y ciudades algorítmicas" style="border-top:2px solid var(--tinta);padding:34px 0 36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;">
         <div>
           <h2 style="font-family:'Alegreya',Georgia,serif;font-weight:500;font-size:23px;line-height:1.15;margin-bottom:8px;">Cartografías sonoras y psicogeografía</h2>
-          <p style="font-size:15.5px;color:var(--gris);">A mediados del siglo XX, Guy Debord propuso la <em>psicogeografía</em> para estudiar cómo la arquitectura, las calles y las atmósferas urbanas afectan las emociones y los comportamientos de quienes las habitan. Su método era la <em>deriva</em>: recorrer la ciudad sin seguir la ruta útil del trabajo o el consumo, dejándose guiar por el azar, los cruces y la escucha. Una cartografía sonora traslada esa práctica al registro acústico para trazar un archivo vivo de campanas, tráfico, quebradas, voces y silencios situados.</p>
+          <p style="font-size:15.5px;color:var(--gris);">A mediados del siglo XX, Guy Debord (1958) propuso la <em>psicogeografía</em> para estudiar cómo la arquitectura, las calles y las atmósferas urbanas afectan las emociones y los comportamientos de quienes las habitan. Su método era la <em>deriva</em>: recorrer la ciudad sin seguir la ruta útil del trabajo o el consumo, atento no al mero azar sino a las solicitaciones psicogeográficas del terreno, los cruces y la escucha. Una cartografía sonora traslada esa práctica al registro acústico para trazar un archivo vivo de campanas, tráfico, quebradas, voces y silencios situados.</p>
         </div>
         <div>
           <h2 style="font-family:'Alegreya',Georgia,serif;font-weight:500;font-size:23px;line-height:1.15;margin-bottom:8px;">Nuevo urbanismo y ciudades algorítmicas</h2>
-          <p style="font-size:15.5px;color:var(--gris);">Hoy la experiencia urbana no depende solo del trazado físico de las calles. El nuevo urbanismo convive con ciudades algorítmicas gobernadas por aplicaciones de navegación, coordenadas GPS, sensores y sistemas de recomendación que deciden por dónde caminamos y qué lugares aparecen visibles. Frente a esa geometría optimizada, registrar un punto con su propia fotografía y sonido devuelve densidad histórica y cotidiana a cada coordenada.</p>
+          <p style="font-size:15.5px;color:var(--gris);">El nuevo urbanismo convive con ciudades algorítmicas gobernadas por aplicaciones de navegación, coordenadas GPS, sensores y sistemas de recomendación que deciden por dónde caminamos y qué lugares aparecen visibles. Frente a esa geometría optimizada, registrar un punto con su propia fotografía y sonido conserva la experiencia cotidiana de cada coordenada.</p>
         </div>
         <div>
           <h2 style="font-family:'Alegreya',Georgia,serif;font-weight:500;font-size:23px;line-height:1.15;margin-bottom:8px;">La deriva algorítmica</h2>
-          <p style="font-size:15.5px;color:var(--gris);">Hablar de deriva algorítmica significa usar el propio cálculo, las coordenadas y la mezcla polifónica para interrumpir el trayecto previsible. Al combinar puntos de cualquier territorio en capas de color, superponer sonidos y traducir ese recorrido en una imagen cartográfica y un texto aleatorio, el algoritmo deja de ordenar el paso y se convierte en un instrumento para desviar la mirada y reescribir el territorio.</p>
+          <p style="font-size:15.5px;color:var(--gris);">Hablar de deriva algorítmica significa usar el propio cálculo, las coordenadas y la mezcla polifónica para interrumpir el trayecto previsible. Al combinar puntos de cualquier territorio en capas de color, superponer sonidos y traducir ese recorrido en una imagen cartográfica y un texto aleatorio, el algoritmo sirve para desviar la mirada y reescribir el territorio.</p>
         </div>
+        <p style="grid-column:1 / -1;font-size:13.5px;color:var(--gris);border-top:1px solid var(--filete-suave);padding-top:12px;">Referencia: Debord, G. (1958). Théorie de la dérive. <em>Internationale Situationniste</em>, (2), 19–23.</p>
       </section>
 
       <section aria-label="Autoría y herramientas especializadas" style="border-top:1px solid var(--filete-suave);padding:20px 0 28px;font-size:14.5px;color:var(--gris);">
@@ -580,6 +582,19 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
   (() => {
+    const escapeHtml = (v) => String(v == null ? '' : v)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    const esUrlSegura = (url, tipo) => {
+      const s = String(url || '').trim();
+      if (!s) return '';
+      if (/^img-derivas\/[a-zA-Z0-9._-]+$/.test(s)) return s;
+      if (/^https:\/\/[^\s"'<>]+$/i.test(s)) return s;
+      if (/^http:\/\/(?:127\.0\.0\.1|localhost)(?::\d+)?\/[^\s"'<>]*$/i.test(s)) return s;
+      if (tipo === 'image' && /^data:image\/[a-z0-9.+-]+;base64,/i.test(s)) return s;
+      if (tipo === 'audio' && /^data:audio\/[a-z0-9.+-]+;base64,/i.test(s)) return s;
+      return '';
+    };
     const lblRuta = document.getElementById('lbl-ruta');
     const inputGmaps = document.getElementById('input-gmaps');
     const btnAddGmaps = document.getElementById('btn-agregar-gmaps');
@@ -753,7 +768,7 @@
         previewPunto.innerHTML = '<span class="meta-mono">Haz clic en el mapa para crear un punto.</span>';
         return;
       }
-      lblPuntoActivo.textContent = `${p.id} · ${p.lat.toFixed(3)}, ${p.lon.toFixed(3)}`;
+      lblPuntoActivo.textContent = `${p.id} | ${p.lat.toFixed(3)}, ${p.lon.toFixed(3)}`;
       ptNombre.value = p.nombre || '';
       ptCategoria.value = p.categoria || 'Urbano';
       ptImgUrl.value = p.imagen || '';
@@ -761,9 +776,11 @@
       ptNota.value = p.nota || '';
 
       let html = '';
-      if (p.imagen) html += `<img src="${p.imagen}" alt="${p.nombre}">`;
-      if (p.audio) html += `<audio controls src="${p.audio}"></audio>`;
-      if (!p.imagen && !p.audio) {
+      const imgSeg = esUrlSegura(p.imagen, 'image');
+      const audSeg = esUrlSegura(p.audio, 'audio');
+      if (imgSeg) html += `<img src="${escapeHtml(imgSeg)}" alt="${escapeHtml(p.nombre)}">`;
+      if (audSeg) html += `<audio controls src="${escapeHtml(audSeg)}"></audio>`;
+      if (!imgSeg && !audSeg) {
         html = '<span class="meta-mono">Sin imagen ni audio adjuntos todavía en este punto.</span>';
       }
       previewPunto.innerHTML = html;
@@ -807,17 +824,19 @@
     }
 
     function popupHtml(p, idx) {
-      const imgTag = p.imagen
-        ? `<img src="${p.imagen}" alt="${p.nombre}" style="width:100%;max-height:130px;object-fit:cover;margin:6px 0;border:1px solid #17181A;display:block;">`
+      const imgSeg = esUrlSegura(p.imagen, 'image');
+      const audSeg = esUrlSegura(p.audio, 'audio');
+      const imgTag = imgSeg
+        ? `<img src="${escapeHtml(imgSeg)}" alt="${escapeHtml(p.nombre)}" style="width:100%;max-height:130px;object-fit:cover;margin:6px 0;border:1px solid #17181A;display:block;">`
         : '';
-      const audTag = p.audio
-        ? `<audio controls src="${p.audio}" style="width:100%;height:34px;margin-top:6px;"></audio>`
+      const audTag = audSeg
+        ? `<audio controls src="${escapeHtml(audSeg)}" style="width:100%;height:34px;margin-top:6px;"></audio>`
         : '<p style="font-size:12px;color:#55585E;margin-top:4px;">Sin audio adjunto</p>';
       return `<div style="min-width:210px;max-width:250px;font-family:'Alegreya Sans',sans-serif;">
-        <div style="font-size:11px;text-transform:uppercase;color:#992B25;font-weight:700;">${p.categoria}</div>
-        <strong style="font-size:15px;color:#17181A;">${idx + 1}. ${p.nombre}</strong>
+        <div style="font-size:11px;text-transform:uppercase;color:#992B25;font-weight:700;">${escapeHtml(p.categoria)}</div>
+        <strong style="font-size:15px;color:#17181A;">${idx + 1}. ${escapeHtml(p.nombre)}</strong>
         ${imgTag}
-        ${p.nota ? `<p style="font-size:13px;color:#55585E;margin:4px 0;">${p.nota}</p>` : ''}
+        ${p.nota ? `<p style="font-size:13px;color:#55585E;margin:4px 0;">${escapeHtml(p.nota)}</p>` : ''}
         ${audTag}
       </div>`;
     }
@@ -868,14 +887,15 @@
       filtrados.forEach(({ p, idx }) => {
         const div = document.createElement('div');
         div.className = 'item-punto' + (idx === puntoActivoIdx ? ' activo' : '');
-        const thumb = p.imagen ? `<img class="item-thumb" src="${p.imagen}" alt="">` : '';
+        const imgSeg = esUrlSegura(p.imagen, 'image');
+        const thumb = imgSeg ? `<img class="item-thumb" src="${escapeHtml(imgSeg)}" alt="">` : '';
         const estadoAud = p.audio ? 'con audio' : 'sin audio';
         div.innerHTML = `
           <div class="item-info">
             ${thumb}
             <div>
-              <div class="item-titulo">${idx + 1}. ${p.nombre}</div>
-              <div class="item-meta">${p.categoria} · ${p.lat.toFixed(3)}, ${p.lon.toFixed(3)} · ${estadoAud}</div>
+              <div class="item-titulo">${idx + 1}. ${escapeHtml(p.nombre)}</div>
+              <div class="item-meta">${escapeHtml(p.categoria)} | ${p.lat.toFixed(3)}, ${p.lon.toFixed(3)} | ${estadoAud}</div>
             </div>
           </div>
           <div class="ctrl-grupo">
@@ -1034,7 +1054,7 @@
         ctx.fillText(String(i + 1), p.x + 11, p.y + 4);
       });
 
-      lblSemilla.textContent = '#' + String(iteracion).padStart(3, '0') + ' · S-' + (seed % 10000);
+      lblSemilla.textContent = '#' + String(iteracion).padStart(3, '0') + ' | S-' + (seed % 10000);
     }
 
     function generarTextoRecorrido() {
@@ -1054,15 +1074,15 @@
       const sonidoTexto = () => (!capasActivas.length ? 'el silencio del lugar' : pick(detalles[pick(capasActivas)]));
 
       if (generoActual === 'poema') {
-        tituloActual = `Poema itinerante (${estaciones.length} puntos · ${km} km)`;
+        tituloActual = `Poema itinerante (${estaciones.length} puntos, ${km} km)`;
         const versos = [];
         estaciones.forEach((e, i) => {
           versos.push(`Punto ${i + 1} en ${e.nombre} (${e.lat.toFixed(3)}, ${e.lon.toFixed(3)}):`);
           versos.push(`alguien escucha ${sonidoTexto()}`);
           versos.push(e.nota ? `y anota: “${e.nota}”.` : `y anota el giro del camino sobre el mapa.`);
         });
-        textoSalida.innerHTML = `<h3>${tituloActual}</h3><p class="texto-sub">Polifonía: ${capasActivas.join(' + ') || 'silencio'} · Iteración #${iteracion}</p>` +
-          `<p class="parrafo">${versos.map(v => `<span class="verso">${v}</span>`).join('')}</p>`;
+        textoSalida.innerHTML = `<h3>${escapeHtml(tituloActual)}</h3><p class="texto-sub">Polifonía: ${escapeHtml(capasActivas.join(' + ') || 'silencio')} | Iteración #${iteracion}</p>` +
+          `<p class="parrafo">${versos.map(v => `<span class="verso">${escapeHtml(v)}</span>`).join('')}</p>`;
         textoPlano = `${tituloActual}\n\n` + versos.join('\n');
         return;
       }
@@ -1074,8 +1094,8 @@
           const accion = pick(['recuerda', 'atraviesa', 'intercambia', 'guarda']);
           return `[${e.nombre}] ${sujeto} ${accion} ${sonidoTexto()} en ${e.lat.toFixed(3)}, ${e.lon.toFixed(3)}.`;
         });
-        textoSalida.innerHTML = `<h3>${tituloActual}</h3><p class="texto-sub">${estaciones.length} estaciones encadenadas · ${km} km</p>` +
-          lineas.map(l => `<p class="parrafo">${l}</p>`).join('');
+        textoSalida.innerHTML = `<h3>${escapeHtml(tituloActual)}</h3><p class="texto-sub">${estaciones.length} estaciones encadenadas | ${km} km</p>` +
+          lineas.map(l => `<p class="parrafo">${escapeHtml(l)}</p>`).join('');
         textoPlano = `${tituloActual}\n\n` + lineas.join('\n');
         return;
       }
@@ -1086,8 +1106,8 @@
         const notaTxt = e.nota ? ` Registro del lugar: ${e.nota}` : '';
         return `${inicio} ${e.nombre} (${e.lat.toFixed(4)}, ${e.lon.toFixed(4)}), donde se cruzaban ${sonidoTexto()} y ${sonidoTexto()}.${notaTxt}`;
       });
-      textoSalida.innerHTML = `<h3>${tituloActual}</h3><p class="texto-sub">Polifonía: ${capasActivas.join(', ') || 'ninguna'} · ${estaciones.length} puntos</p>` +
-        parrafos.map(p => `<p class="parrafo">${p}</p>`).join('');
+      textoSalida.innerHTML = `<h3>${escapeHtml(tituloActual)}</h3><p class="texto-sub">Polifonía: ${escapeHtml(capasActivas.join(', ') || 'ninguna')} | ${estaciones.length} puntos</p>` +
+        parrafos.map(p => `<p class="parrafo">${escapeHtml(p)}</p>`).join('');
       textoPlano = `${tituloActual}\n\n` + parrafos.join('\n\n');
     }
 
@@ -1124,12 +1144,16 @@
       guardarHistorial();
       p.nombre = (ptNombre.value || '').trim() || p.nombre;
       p.categoria = ptCategoria.value;
-      p.imagen = (ptImgUrl.value || '').trim();
-      p.audio = (ptAudUrl.value || '').trim();
+      const imgRaw = (ptImgUrl.value || '').trim();
+      const audRaw = (ptAudUrl.value || '').trim();
+      p.imagen = esUrlSegura(imgRaw, 'image');
+      p.audio = esUrlSegura(audRaw, 'audio');
       p.nota = (ptNota.value || '').trim();
       iteracion++;
       actualizarTodo(false);
-      estadoPunto.textContent = `Cambios guardados en “${p.nombre}”.`;
+      estadoPunto.textContent = (imgRaw && !p.imagen) || (audRaw && !p.audio)
+        ? 'Guardado omitiendo URL con protocolo no admitido.'
+        : `Cambios guardados en “${p.nombre}”.`;
     });
 
     btnBorrarPunto.addEventListener('click', () => {
@@ -1177,8 +1201,12 @@
     });
 
     btnGps.addEventListener('click', () => {
-      if (!navigator.geolocation) return;
+      if (!navigator.geolocation) {
+        estadoPunto.textContent = 'Este navegador no admite geolocalización.';
+        return;
+      }
       navigator.geolocation.getCurrentPosition((pos) => {
+        guardarHistorial();
         estaciones.push({
           id: 'gps-' + Date.now().toString(36),
           lat: Number(pos.coords.latitude.toFixed(5)),
@@ -1192,6 +1220,8 @@
         puntoActivoIdx = estaciones.length - 1;
         iteracion++;
         actualizarTodo(true);
+      }, () => {
+        estadoPunto.textContent = 'No se pudo obtener la ubicación GPS (permiso denegado o no disponible).';
       });
     });
 
@@ -1301,9 +1331,21 @@
         try {
           const data = JSON.parse(r.result);
           if (Array.isArray(data.estaciones)) {
+            const limpias = data.estaciones
+              .filter(e => e && Number.isFinite(Number(e.lat)) && Number.isFinite(Number(e.lon)))
+              .map((e, i) => ({
+                id: String(e.id || `imp-${i + 1}`).slice(0, 60),
+                lat: Math.max(-90, Math.min(90, Number(e.lat))),
+                lon: Math.max(-180, Math.min(180, Number(e.lon))),
+                nombre: String(e.nombre || `Punto ${i + 1}`).slice(0, 120),
+                categoria: String(e.categoria || 'Urbano').slice(0, 40),
+                imagen: esUrlSegura(e.imagen, 'image'),
+                audio: esUrlSegura(e.audio, 'audio'),
+                nota: String(e.nota || '').slice(0, 800)
+              }));
             guardarHistorial();
-            estaciones = data.estaciones;
-            if (data.colorMapa) {
+            estaciones = limpias;
+            if (typeof data.colorMapa === 'string' && /^#[0-9a-fA-F]{6}$/.test(data.colorMapa)) {
               colorMapa = data.colorMapa;
               selectColorMapa.value = colorMapa;
             }
@@ -1316,8 +1358,30 @@
           estadoPunto.textContent = 'El archivo no tiene un formato de mapa .json válido.';
         }
       };
+      r.onerror = () => { estadoPunto.textContent = 'No se pudo leer el archivo seleccionado.'; };
       r.readAsText(f);
     });
+
+    function generarTIFFMapa(imgData) {
+      const w = imgData.width, h = imgData.height, rgba = imgData.data;
+      const rgbLen = w * h * 3, ifdOffset = 8 + rgbLen, numEntries = 10;
+      const extraOffset = ifdOffset + 2 + numEntries * 12 + 4;
+      const buf = new ArrayBuffer(extraOffset + 6), dv = new DataView(buf), u8 = new Uint8Array(buf);
+      dv.setUint16(0, 0x4949, true); dv.setUint16(2, 42, true); dv.setUint32(4, 8, true);
+      let p = 8;
+      for (let i = 0; i < rgba.length; i += 4) { u8[p++] = rgba[i]; u8[p++] = rgba[i + 1]; u8[p++] = rgba[i + 2]; }
+      dv.setUint16(ifdOffset, numEntries, true);
+      let e = ifdOffset + 2;
+      const tag = (id, type, count, val) => {
+        dv.setUint16(e, id, true); dv.setUint16(e + 2, type, true); dv.setUint32(e + 4, count, true); dv.setUint32(e + 8, val, true); e += 12;
+      };
+      tag(256, 4, 1, w); tag(257, 4, 1, h); tag(258, 3, 3, extraOffset);
+      tag(259, 3, 1, 1); tag(262, 3, 1, 2); tag(273, 4, 1, 8);
+      tag(277, 3, 1, 3); tag(278, 4, 1, h); tag(279, 4, 1, rgbLen); tag(284, 3, 1, 1);
+      dv.setUint32(e, 0, true);
+      dv.setUint16(extraOffset, 8, true); dv.setUint16(extraOffset + 2, 8, true); dv.setUint16(extraOffset + 4, 8, true);
+      return new Blob([buf], { type: 'image/tiff' });
+    }
 
     btnDescImg.addEventListener('click', () => {
       const fmt = formatoImg.value;
@@ -1331,9 +1395,19 @@
         a.click();
         return;
       }
+      if (fmt === 'tiff') {
+        const blob = generarTIFFMapa(ctx.getImageData(0, 0, canvas.width, canvas.height));
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.download = `cartografia-${iteracion}.tif`;
+        a.href = url;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        return;
+      }
       const mime = fmt === 'jpg' ? 'image/jpeg' : 'image/png';
       const a = document.createElement('a');
-      a.download = `cartografia-${iteracion}.${fmt === 'tiff' ? 'png' : fmt}`;
+      a.download = `cartografia-${iteracion}.${fmt}`;
       a.href = canvas.toDataURL(mime, 0.95);
       a.click();
     });
@@ -1345,7 +1419,7 @@
       setTimeout(() => URL.revokeObjectURL(url), 1500);
     });
     btnDoc.addEventListener('click', () => {
-      const html = `<html><head><meta charset="utf-8"></head><body><h1>${tituloActual}</h1><pre style="font-family:Georgia,serif;white-space:pre-wrap;">${textoPlano}</pre></body></html>`;
+      const html = `<html><head><meta charset="utf-8"></head><body><h1>${escapeHtml(tituloActual)}</h1><pre style="font-family:Georgia,serif;white-space:pre-wrap;">${escapeHtml(textoPlano)}</pre></body></html>`;
       const url = URL.createObjectURL(new Blob([html], { type: 'application/msword;charset=utf-8' }));
       const a = document.createElement('a'); a.download = `deriva-${iteracion}.doc`; a.href = url; a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1500);

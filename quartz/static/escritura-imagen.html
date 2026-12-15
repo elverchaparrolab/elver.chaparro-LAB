@@ -325,8 +325,9 @@
         <div class="ctrl-grupo">
           <a class="btn btn-sec" href="https://elverchaparro.com/laboratorio-creacion-artistica-algoritmica/">← Art-Lab Algorítmico</a>
           <a class="btn btn-sec" href="https://elverchaparro.com/">Página principal</a>
-          <a class="btn btn-sec" href="palimpsesto-webgl.html">Palimpsesto WebGL</a>
-          <a class="btn btn-sec" href="tokens-imagen.html">Consola 2D →</a>
+          <a class="btn btn-sec" href="palimpsesto-webgl.html">Palimpsesto</a>
+          <a class="btn btn-sec" href="tokens-imagen.html">Consola 2D</a>
+          <a class="btn btn-sec" href="mapa-polifonia.html">Cartografías</a>
         </div>
       </div>
     </header>
@@ -422,7 +423,7 @@
 
       <section aria-label="Autoría y herramientas especializadas" style="border-top:1px solid var(--filete-suave);padding:20px 0 28px;font-size:14.5px;color:var(--gris);">
         <p style="margin-bottom:6px;color:var(--tinta);"><strong>Aplicación desarrollada por Elver Chaparro Cardozo, versión 1.2</strong></p>
-        <p>Software y herramientas especializadas: HTML5, CSS3, JavaScript (ES6+), generación visual en <strong>Canvas 2D</strong>, captura sonora con <strong>Web Audio API</strong>, exportación de textos (<code>.txt</code>, <code>.doc</code>) e imágenes (PNG, JPG, TIFF) y publicación estática en <strong>GitHub Pages</strong> con almacenamiento en <strong>Hugging Face</strong>.</p>
+        <p>Software y herramientas especializadas: HTML5, CSS3, JavaScript (ES6+), generación visual en <strong>Canvas 2D</strong>, captura sonora con <strong>Web Audio API</strong>, exportación de textos (<code>.txt</code>, <code>.doc</code>) e imágenes (PNG, JPG, TIFF) y publicación estática en <strong>GitHub Pages</strong>.</p>
       </section>
     </main>
   </div>
@@ -445,6 +446,9 @@
 
   <script>
   (() => {
+    const escapeHtml = (v) => String(v == null ? '' : v)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     const canvas = document.getElementById('lienzo-iter');
     const ctx = canvas.getContext('2d');
     const inputPalabra = document.getElementById('input-palabra');
@@ -759,10 +763,10 @@
       tituloActual = `Poema de ${palabra} (${versos.length} versos)`;
       metaGenero.textContent = 'Poema (extensión variable)';
       metaNorma.textContent = norma.nombre;
-      metaConteo.textContent = `${totalPalabras} palabras · ${versos.length} versos`;
+      metaConteo.textContent = `${totalPalabras} palabras | ${versos.length} versos`;
 
-      let html = `<h3 class="titulo-obra">${tituloActual}</h3>`;
-      html += `<p class="subtitulo-norma">Norma aplicada: ${norma.nombre} · Montaje: ${metaImg.modo} · Coordenada ${coord.lat.toFixed(2)}, ${coord.lon.toFixed(2)}</p>`;
+      let html = `<h3 class="titulo-obra">${escapeHtml(tituloActual)}</h3>`;
+      html += `<p class="subtitulo-norma">Norma aplicada: ${escapeHtml(norma.nombre)} | Montaje: ${escapeHtml(metaImg.modo)} | Coordenada ${coord.lat.toFixed(2)}, ${coord.lon.toFixed(2)}</p>`;
 
       const tamEstrofa = norma.estrofa || versos.length;
       let txtPlano = `${tituloActual}\n${norma.nombre}\n\n`;
@@ -771,7 +775,7 @@
         html += `<div class="poema-estrofa">`;
         bloque.forEach((v, j) => {
           const sangria = (norma.estrofa === 4 && j % 2 === 1) ? ' sangria' : '';
-          html += `<span class="poema-verso${sangria}">${v}</span>`;
+          html += `<span class="poema-verso${sangria}">${escapeHtml(v)}</span>`;
           txtPlano += (sangria ? '    ' : '') + v + '\n';
         });
         html += `</div>`;
@@ -844,13 +848,13 @@
       tituloActual = `Relato desde “${palabra}”`;
       metaGenero.textContent = 'Relato / minificción (hasta 1000 palabras)';
       metaNorma.textContent = 'Prosa narrativa de montaje';
-      metaConteo.textContent = `${palabrasTotales} palabras · ${parrafos.length} párrafos`;
+      metaConteo.textContent = `${palabrasTotales} palabras | ${parrafos.length} párrafos`;
 
-      let html = `<h3 class="titulo-obra">${tituloActual}</h3>`;
-      html += `<p class="subtitulo-norma">Iteración #${iteracion} · Base: ${metaImg.modo} · ${palabrasTotales} palabras</p>`;
+      let html = `<h3 class="titulo-obra">${escapeHtml(tituloActual)}</h3>`;
+      html += `<p class="subtitulo-norma">Iteración #${iteracion} | Base: ${escapeHtml(metaImg.modo)} | ${palabrasTotales} palabras</p>`;
       let txtPlano = `${tituloActual}\n\n`;
       parrafos.forEach(p => {
-        html += `<p class="relato-parrafo">${p}</p>`;
+        html += `<p class="relato-parrafo">${escapeHtml(p)}</p>`;
         txtPlano += p + '\n\n';
       });
       textoSalida.innerHTML = html;
@@ -891,16 +895,16 @@
         fragmentos.push({ voz, texto });
       }
 
-      tituloActual = `Cadáver exquisito · “${palabra}”`;
+      tituloActual = `Cadáver exquisito | “${palabra}”`;
       metaGenero.textContent = 'Cadáver exquisito extenso';
       metaNorma.textContent = 'Yuxtaposición surrealista a cuatro voces';
-      metaConteo.textContent = `${totalPalabras} palabras · ${fragmentos.length} fragmentos`;
+      metaConteo.textContent = `${totalPalabras} palabras | ${fragmentos.length} fragmentos`;
 
-      let html = `<h3 class="titulo-obra">${tituloActual}</h3>`;
-      html += `<p class="subtitulo-norma">Cadáver exquisito · ${fragmentos.length} turnos encadenados · Montaje ${metaImg.modo}</p>`;
+      let html = `<h3 class="titulo-obra">${escapeHtml(tituloActual)}</h3>`;
+      html += `<p class="subtitulo-norma">Cadáver exquisito | ${fragmentos.length} turnos encadenados | Montaje ${escapeHtml(metaImg.modo)}</p>`;
       let txtPlano = `${tituloActual}\n\n`;
       fragmentos.forEach(f => {
-        html += `<div class="cadaver-turno"><span class="cadaver-voz">${f.voz}</span>${f.texto}</div>`;
+        html += `<div class="cadaver-turno"><span class="cadaver-voz">${escapeHtml(f.voz)}</span>${escapeHtml(f.texto)}</div>`;
         txtPlano += `[${f.voz}] ${f.texto}\n`;
       });
       textoSalida.innerHTML = html;
@@ -972,11 +976,16 @@
     });
 
     btnGeo.addEventListener('click', () => {
-      if (!navigator.geolocation) return;
+      if (!navigator.geolocation) {
+        estadoIter.textContent = 'Este navegador no admite geolocalización.';
+        return;
+      }
       navigator.geolocation.getCurrentPosition((pos) => {
         inputCoord.value = `${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)}`;
         iteracion++;
         ejecutarIteracion(true);
+      }, () => {
+        estadoIter.textContent = 'No se pudo obtener la ubicación GPS (permiso denegado o no disponible).';
       });
     });
 
@@ -992,7 +1001,12 @@
       }
       try {
         micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (!audioCtx || audioCtx.state === 'closed') {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          await audioCtx.resume();
+        }
         const src = audioCtx.createMediaStreamSource(micStream);
         analyser = audioCtx.createAnalyser();
         analyser.fftSize = 256;
@@ -1092,7 +1106,7 @@
     });
 
     btnDoc.addEventListener('click', () => {
-      const htmlDoc = `<html><head><meta charset="utf-8"></head><body><h1>${tituloActual}</h1><pre style="font-family:Georgia,serif;white-space:pre-wrap;">${textoPlanoActual}</pre></body></html>`;
+      const htmlDoc = `<html><head><meta charset="utf-8"></head><body><h1>${escapeHtml(tituloActual)}</h1><pre style="font-family:Georgia,serif;white-space:pre-wrap;">${escapeHtml(textoPlanoActual)}</pre></body></html>`;
       const blob = new Blob([htmlDoc], { type: 'application/msword;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -1111,7 +1125,7 @@
       if (rawObra) {
         const obra = JSON.parse(rawObra);
         if (obra && obra.palabra) inputPalabra.value = obra.palabra;
-        if (obra && obra.img) {
+        if (obra && typeof obra.img === 'string' && /^data:image\/[a-z0-9.+-]+;base64,/i.test(obra.img)) {
           inicioDiferido = true;
           const img = new Image();
           img.onload = () => {

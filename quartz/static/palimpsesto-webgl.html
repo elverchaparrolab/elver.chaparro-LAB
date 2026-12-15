@@ -413,8 +413,9 @@
         <div class="ctrl-grupo">
           <a class="btn btn-sec" href="https://elverchaparro.com/laboratorio-creacion-artistica-algoritmica/">← Art-Lab Algorítmico</a>
           <a class="btn btn-sec" href="https://elverchaparro.com/">Página principal</a>
-          <a class="btn btn-sec" href="escritura-imagen.html">Iteración, imagen y escritura</a>
-          <a class="btn btn-sec" href="tokens-imagen.html">Ir a Consola 2D →</a>
+          <a class="btn btn-sec" href="tokens-imagen.html">Consola 2D</a>
+          <a class="btn btn-sec" href="escritura-imagen.html">Escritura</a>
+          <a class="btn btn-sec" href="mapa-polifonia.html">Cartografías</a>
         </div>
       </div>
     </header>
@@ -502,20 +503,20 @@
       <section class="critica" aria-label="Marco conceptual">
         <div>
           <h2>Arte poshumano y agencia distribuida</h2>
-          <p>En el arte poshumano, la creación deja de entenderse como el gesto soberano de un sujeto humano sobre una materia pasiva. La obra emerge de un ensamblaje entre percepción humana, código, micrófonos, memoria de máquina y entorno técnico. Estas prácticas no ilustran un mundo previo: observan qué ocurre cuando la agencia estética se reparte entre quien escribe, habla o traza y los procesos de cálculo que interpretan o deforman esa presencia.</p>
+          <p>En el arte poshumano, la obra surge de un ensamblaje entre percepción humana, código, micrófonos, memoria de máquina y entorno técnico. Estas prácticas observan qué ocurre cuando la agencia estética se reparte entre quien escribe, habla o traza y los procesos de cálculo que interpretan o deforman esa presencia.</p>
         </div>
         <div>
           <h2>Interacciones algorítmicas</h2>
-          <p>Una interacción algorítmica no se reduce a un botón de causa y efecto. Cuando un sistema traduce la voz, la temperatura de una palabra o el movimiento del puntero en ubicaciones espaciales, frecuencias y reglas de decaimiento, establece una mediación activa con umbrales y sesgos propios. Trabajar en este cruce permite observar cómo el cálculo produce sentido y de qué manera la acción humana modifica el estado del sistema.</p>
+          <p>Una interacción algorítmica traduce la voz, la temperatura de una palabra o el movimiento del puntero en ubicaciones espaciales, frecuencias y reglas de decaimiento. Al establecer esa mediación activa con umbrales y sesgos propios, permite observar cómo el cálculo produce sentido y de qué manera la acción humana modifica el estado del sistema.</p>
         </div>
         <div>
           <h2>Estéticas WebGL</h2>
-          <p>Hablar de estéticas WebGL supone desplazar la mirada desde la imagen fija o vectorial hacia el comportamiento continuo de la luz y el fluido calculados píxel a píxel en la GPU. A diferencia de la ilustración fija, el shader opera en tiempo real: la turbulencia y la cicatriz luminosa cambian sesenta veces por segundo, así que cada captura registra apenas un corte transitorio.</p>
+          <p>Hablar de estéticas WebGL supone desplazar la mirada desde la imagen fija o vectorial hacia el comportamiento continuo de la luz y el fluido calculados píxel a píxel en la GPU. Como plantea Iglesias (2026) sobre los sistemas generativos en contextos de exhibición, la turbulencia y la cicatriz luminosa cambian sesenta veces por segundo, así que cada captura registra apenas un corte transitorio.</p>
         </div>
       </section>
 
       <section class="ficha-editorial" aria-label="Referencia">
-        <p class="ficha-cita">Iglesias, A. (2026). <em>El comportamiento como estructura</em>.</p>
+        <p class="ficha-cita">Iglesias, A. (2026). <em>El comportamiento como estructura: notas sobre sistemas generativos en contextos de exhibición</em> [Documento de trabajo, versión 1.0]. PROJEKTA2.</p>
       </section>
 
       <section aria-label="Autoría y herramientas especializadas" style="border-top:1px solid var(--filete-suave);padding:20px 0 28px;font-size:14.5px;color:var(--gris);">
@@ -1311,11 +1312,12 @@
         galeriaGrid.innerHTML = '';
         items.forEach((it, idx) => {
           const card = document.createElement('article'); card.className = 'lamina-card';
-          const img = document.createElement('img'); img.src = it.thumb;
-          img.alt = 'Instante ' + (items.length - idx) + (it.palabra ? ' · ' + it.palabra : '');
+          const thumbSeg = (typeof it.thumb === 'string' && /^data:image\/[a-z0-9.+-]+;base64,/i.test(it.thumb)) ? it.thumb : '';
+          const img = document.createElement('img'); if (thumbSeg) img.src = thumbSeg;
+          img.alt = 'Instante ' + (items.length - idx) + (it.palabra ? ' | ' + it.palabra : '');
           const body = document.createElement('div'); body.className = 'lamina-body';
           const meta = document.createElement('div'); meta.className = 'lamina-meta';
-          meta.textContent = `#${String(items.length - idx).padStart(2, '0')} · T=${it.temp} · ${it.sonido} · ${it.huellas} huellas`;
+          meta.textContent = `#${String(items.length - idx).padStart(2, '0')} | T=${it.temp} | ${it.sonido} | ${it.huellas} huellas`;
           const pr = document.createElement('p'); pr.className = 'lamina-prompt'; pr.textContent = it.prompt;
           const acc = document.createElement('div'); acc.className = 'lamina-acciones';
           const btnCop = document.createElement('button'); btnCop.type = 'button'; btnCop.className = 'btn btn-sec';
@@ -1324,7 +1326,7 @@
             try { await navigator.clipboard.writeText(it.prompt); btnCop.textContent = 'Copiado'; setTimeout(() => { btnCop.textContent = 'Copiar prompt'; }, 1500); } catch (_) {}
           });
           const btnBajar = document.createElement('a'); btnBajar.className = 'btn btn-sec';
-          btnBajar.href = it.thumb; btnBajar.download = 'instante-palimpsesto-' + it.ts + '.jpg';
+          if (thumbSeg) btnBajar.href = thumbSeg; btnBajar.download = 'instante-palimpsesto-' + it.ts + '.jpg';
           btnBajar.textContent = 'Descargar JPG';
           acc.append(btnCop, btnBajar);
           body.append(meta, pr, acc);
@@ -1388,7 +1390,7 @@
       btnExportarJson.addEventListener('click', () => {
         const items = leerGaleria();
         if (!items.length) { hfEstado.textContent = 'Archiva al menos un instante antes de exportar la serie JSON para Hugging Face.'; return; }
-        const payload = { proyecto: 'Atlas Iconoclash · Palimpsesto WebGL2', autor: 'Elver Chaparro Cardozo (Elvervisual)', exportado: new Date().toISOString(), total: items.length, laminas: items };
+        const payload = { proyecto: 'Atlas Iconoclash | Palimpsesto WebGL2', autor: 'Elver Chaparro Cardozo (Elvervisual)', exportado: new Date().toISOString(), total: items.length, laminas: items };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a'); a.download = 'palimpsesto-serie-' + Date.now() + '.json'; a.href = url; a.click();
@@ -1400,12 +1402,16 @@
         const raw = hfUrlInput.value.trim();
         if (!raw) { hfEstado.textContent = 'Pega una URL directa de audio (por ejemplo de huggingface.co/datasets/.../resolve/main/...).'; return; }
         const urlFinal = raw.includes('huggingface.co/datasets/') ? raw.replace('/blob/', '/resolve/') : raw;
+        if (!/^https:\/\/[^\s"'<>]+$/i.test(urlFinal)) {
+          hfEstado.textContent = 'Solo se admiten enlaces HTTPS válidos para audio remoto.';
+          return;
+        }
         try {
           if (micActivo) desactivarMicrofono();
           asegurarAudioCtx(true);
           limpiarPaisaje();
           if (rotacionTimer) { clearInterval(rotacionTimer); rotacionTimer = null; }
-          if (audioEl) { audioEl.pause(); URL.revokeObjectURL(audioEl.src); }
+          if (audioEl) { audioEl.pause(); if (audioEl.src && audioEl.src.startsWith('blob:')) URL.revokeObjectURL(audioEl.src); }
           audioEl = new Audio(); audioEl.crossOrigin = 'anonymous'; audioEl.loop = true; audioEl.src = urlFinal;
           audioCtx.createMediaElementSource(audioEl).connect(masterGain);
           audioEl.play().then(() => {
@@ -1419,16 +1425,22 @@
 
       renderGaleria();
 
+      canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); });
+
       let ultimoMs = performance.now();
       function loop(ahora) {
-        const dt = Math.min(0.05, Math.max(0.001, (ahora - ultimoMs) * 0.001));
-        ultimoMs = ahora;
-        renderFrame(ahora * 0.001, dt);
-        prevMouse.x = mouse.x; prevMouse.y = mouse.y;
-        force *= 0.86; wordForce *= 0.94; rupture *= 0.90;
-        cursorVis.x += (targetVis.x - cursorVis.x) * 0.25;
-        cursorVis.y += (targetVis.y - cursorVis.y) * 0.25;
-        reticula.style.transform = `translate3d(${cursorVis.x}px, ${cursorVis.y}px, 0)`;
+        if (!document.hidden) {
+          const dt = Math.min(0.05, Math.max(0.001, (ahora - ultimoMs) * 0.001));
+          ultimoMs = ahora;
+          renderFrame(ahora * 0.001, dt);
+          prevMouse.x = mouse.x; prevMouse.y = mouse.y;
+          force *= 0.86; wordForce *= 0.94; rupture *= 0.90;
+          cursorVis.x += (targetVis.x - cursorVis.x) * 0.25;
+          cursorVis.y += (targetVis.y - cursorVis.y) * 0.25;
+          reticula.style.transform = `translate3d(${cursorVis.x}px, ${cursorVis.y}px, 0)`;
+        } else {
+          ultimoMs = ahora;
+        }
         requestAnimationFrame(loop);
       }
       requestAnimationFrame(loop);

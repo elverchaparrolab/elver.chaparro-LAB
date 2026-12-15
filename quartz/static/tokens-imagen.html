@@ -265,7 +265,8 @@
       </div>
       <div>
         <h2>Morfología y montaje visual</h2>
-        <p>Como en los paneles del Atlas Mnemosyne de Aby Warburg, reunir formas, fotografías y coordenadas fuera de un orden cronológico permite ver relaciones nuevas. El montaje que descargas pone tus iteraciones en un mismo panel para compararlas. En tiempos de posverdad y relatos automatizados, probar distintas morfologías visuales (veladuras, trazos gestuales, figuras y geometrías de distintos campos) ayuda a desarmar cómo se fabrica una imagen creíble y qué decisiones quedan detrás.</p>
+        <p>Como en los paneles del <em>Atlas Mnemosyne</em> de Aby Warburg (2010), reunir formas, fotografías y coordenadas fuera de un orden cronológico permite ver relaciones nuevas. El montaje que descargas pone tus iteraciones en un mismo panel para compararlas. En tiempos de posverdad y relatos automatizados, probar distintas morfologías visuales (veladuras, trazos gestuales, figuras y geometrías de distintos campos) ayuda a desarmar cómo se fabrica una imagen creíble y qué decisiones quedan detrás.</p>
+        <p style="font-size:13.5px;color:var(--gris);margin-top:8px;">Referencia: Warburg, A. (2010). <em>Atlas Mnemosyne</em> (J. Chamorro Mielke, Trad.). Ediciones Akal.</p>
       </div>
       <div>
         <h2>Modelos neuronales reales y creación artística</h2>
@@ -277,8 +278,8 @@
     </section>
 
     <section aria-label="Autoría y herramientas especializadas" style="border-top:1px solid var(--filete);padding:20px 0 28px;font-size:14.5px;color:var(--gris);">
-      <p style="margin-bottom:6px;color:var(--tinta);"><strong>Aplicación elaborada por Elver Chaparro Cardozo, versión 1.2</strong></p>
-      <p>Software y herramientas especializadas: HTML5, CSS3, JavaScript (ES6+), generación visual en <strong>Canvas 2D</strong>, análisis y captura sonora mediante <strong>Web Audio API</strong>, empaquetado local en <code>.zip</code>, publicación en <strong>GitHub Pages</strong> y banco abierto en <strong>Hugging Face Datasets</strong> (<a href="https://huggingface.co/Elvervisual" target="_blank" rel="noopener noreferrer">Elvervisual</a>).</p>
+      <p style="margin-bottom:6px;color:var(--tinta);"><strong>Aplicación desarrollada por Elver Chaparro Cardozo, versión 1.2</strong></p>
+      <p>Software y herramientas especializadas: HTML5, CSS3, JavaScript (ES6+), generación visual en <strong>Canvas 2D</strong> y modo interactivo en <strong>WebGL2 / GLSL</strong>, análisis y captura sonora mediante <strong>Web Audio API</strong>, empaquetado local en <code>.zip</code>, publicación en <strong>GitHub Pages</strong> y banco abierto en <strong>Hugging Face Datasets</strong> (<a href="https://huggingface.co/Elvervisual" target="_blank" rel="noopener noreferrer">Elvervisual</a>).</p>
     </section>
   </main>
 
@@ -288,7 +289,8 @@
       <p>Tratamiento de datos: la consola se ejecuta en tu navegador y no envía tus palabras, imágenes ni audios. Las fuentes tipográficas se cargan desde Google y, solo si abres el banco, las imágenes se cargan desde Hugging Face.</p>
       <p>Fuentes de las imágenes: el banco reúne obras en dominio público, en su mayoría grabados del <em>Orbis Sensualium Pictus</em> de Comenio (1658). Créditos completos en <a href="https://huggingface.co/datasets/Elvervisual/atlas-iconoclash-imagenes" target="_blank" rel="noopener noreferrer">Atlas Iconoclash: banco de imágenes</a>.</p>
       <p>Google Maps, Hugging Face, FLUX y Stable Diffusion son marcas de sus titulares; se mencionan solo como referencia.</p>
-      <p>© 2026 Elver Chaparro Cardozo. Aplicación elaborada por Elver Chaparro Cardozo (versión 1.2). Contenidos bajo licencia <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noreferrer noopener">Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0)</a></p>
+      <p>© 2026 Elver Chaparro Cardozo. Aplicación desarrollada por Elver Chaparro Cardozo, versión 1.2. Contenidos bajo licencia <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noreferrer noopener">Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0)</a></p>
+      <p class="pie-visitas"><img src="https://hits.sh/elverchaparro.com.svg?style=flat-square&amp;label=Visitas&amp;color=2E6B47&amp;labelColor=1E1F22" alt="Contador de visitas de elverchaparro.com" height="20" style="vertical-align:middle"></p>
     </div>
   </footer>
 
@@ -1274,7 +1276,7 @@
     }
 
     function pintarFicha(o) {
-      $('ficha').textContent = `“${o.palabra}” · ${NOMBRES[o.forma]} · textura: ${o.textura}`;
+      $('ficha').textContent = `“${o.palabra}” | ${NOMBRES[o.forma]} | textura: ${o.textura}`;
       $('prompt-dif').textContent = '“' + promptDifusion(o) + '”';
     }
 
@@ -1413,9 +1415,15 @@
       $('banco').replaceChildren(...lista.map(r => {
         const b = document.createElement('button'), im = document.createElement('img');
         b.type = 'button'; b.className = 'lamina';
-        im.loading = 'lazy'; im.alt = ''; im.src = BANCO + '/resolve/main/' + r.archivo_miniatura;
+        const rutaMini = String(r.archivo_miniatura || '').replace(/\.\./g, '').replace(/^\/+/, '');
+        im.loading = 'lazy'; im.alt = '';
+        if (/^[a-zA-Z0-9._\/-]+$/.test(rutaMini)) im.src = BANCO + '/resolve/main/' + rutaMini;
         b.append(im, r.titulo);
         b.addEventListener('click', () => {
+          if (!/^https:\/\/[^\s"'<>]+$/i.test(String(r.url_vista || ''))) {
+            $('banco-estado').textContent = 'URL de imagen no válida.';
+            return;
+          }
           const img = new Image();
           img.crossOrigin = 'anonymous';
           $('banco-estado').textContent = 'Cargando “' + r.titulo + '”…';
@@ -1478,11 +1486,11 @@
         x.fillStyle = '#FFFFFF'; x.font = '500 21px "Alegreya Sans", sans-serif';
         x.fillText(o.n + '. ' + o.cambio, px, py + celda + 28, celda);
         x.fillStyle = '#B9BBC0'; x.font = '17px "Alegreya Sans", sans-serif';
-        x.fillText((o.padre ? 'Desde la ' + o.padre + ' · ' : '') + 'semilla ' + o.semilla, px, py + celda + 52, celda);
+        x.fillText((o.padre ? 'Desde la ' + o.padre + ' | ' : '') + 'semilla ' + o.semilla, px, py + celda + 52, celda);
         await new Promise(r => setTimeout(r, 0));
       }
       x.fillStyle = '#B9BBC0'; x.font = '17px "Alegreya Sans", sans-serif';
-      x.fillText('Consola de creación de imágenes algorítmicas · Atlas Iconoclash', aire, c.height - 26, c.width - aire * 2);
+      x.fillText('Consola de creación de imágenes algorítmicas | Atlas Iconoclash', aire, c.height - 26, c.width - aire * 2);
       descargar(await aBlob(c, 'image/png'), 'atlas-iconoclash-montaje-' + actual.semilla + '.png');
     }));
 
@@ -1546,7 +1554,7 @@
     function crearFicha(o, imagen, pixeles, viva) {
       const b = o.base;
       return {
-        proyecto: 'Atlas Iconoclash · Consola de creación de imágenes algorítmicas',
+        proyecto: 'Atlas Iconoclash | Consola de creación de imágenes algorítmicas',
         herramienta: 'https://elverchaparrolab.github.io/elver.chaparro-LAB/static/tokens-imagen.html',
         imagen, pixeles, fecha: new Date().toISOString(),
         autoria: $('autoria').value.trim() || 'Sin firmar', licencia: $('licencia').value,
@@ -1884,11 +1892,14 @@
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       };
 
+      canvasGpu.addEventListener('webglcontextlost', (e) => { e.preventDefault(); });
       const bucleViva = ahora => {
         if (!vivaActiva) return;
-        renderGpuFrame(ahora * 0.001);
-        gpuPrevMouse.x = gpuMouse.x; gpuPrevMouse.y = gpuMouse.y;
-        gpuForce *= 0.85;
+        if (!document.hidden) {
+          renderGpuFrame(ahora * 0.001);
+          gpuPrevMouse.x = gpuMouse.x; gpuPrevMouse.y = gpuMouse.y;
+          gpuForce *= 0.85;
+        }
         rafViva = requestAnimationFrame(bucleViva);
       };
       $('btn-viva').addEventListener('click', () => {
