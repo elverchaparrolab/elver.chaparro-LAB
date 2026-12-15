@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>De los tokens a la imagen técnica · Atlas Iconoclash</title>
+<title>Laboratorio de creación artística algorítmica · Atlas Iconoclash</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alegreya:ital,wght@0,500;1,700&display=swap" rel="stylesheet">
@@ -22,231 +22,175 @@
     color: var(--tinta);
     font-family: "Alegreya Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 17px;
-    line-height: 1.55;
+    line-height: 1.5;
     overflow-x: clip;
   }
   .wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
 
-  /* Cabecera */
-  header.top {
-    border-bottom: 1px solid var(--filete);
-    padding: 18px 0;
-  }
-  header.top .wrap {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .back {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: var(--tinta);
-    text-decoration: none;
-    font-weight: 500;
-  }
+  /* Cabecera compacta para dar protagonismo inmediato al taller */
+  header.top { border-bottom: 1px solid var(--filete); padding: 12px 0; }
+  header.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .back { display: inline-flex; align-items: center; min-height: 40px; color: var(--tinta); text-decoration: none; font-weight: 500; }
   .back:hover { color: var(--rojo); text-decoration: underline; text-underline-offset: 4px; }
-  .marca {
-    font-family: "Alegreya", Georgia, serif;
-    font-size: 18px;
-    color: var(--gris);
-  }
+  .marca { font-family: "Alegreya", Georgia, serif; font-size: 17px; color: var(--gris); }
   .marca strong { color: var(--tinta); font-weight: 500; }
 
-  /* Intro */
-  .hero { padding: 36px 0 24px; border-bottom: 1px solid var(--filete); }
-  .eyebrow { font-size: 14px; color: var(--rojo); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 8px; }
+  /* Intro compacta */
+  .hero { padding: 20px 0 18px; border-bottom: 1px solid var(--filete); }
+  .eyebrow { font-size: 13px; color: var(--rojo); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 4px; }
   h1 {
     font-family: "Alegreya", Georgia, serif;
     font-weight: 500;
-    font-size: clamp(36px, 4.4vw, 56px);
-    line-height: 1.02;
+    font-size: clamp(30px, 3.6vw, 44px);
+    line-height: 1.04;
     letter-spacing: -0.015em;
-    margin-bottom: 12px;
+    margin-bottom: 6px;
   }
   h1 em { color: var(--rojo); font-style: italic; font-weight: 700; }
-  .lede { font-size: 18.5px; color: var(--gris); max-width: 68ch; }
+  .lede { font-size: 17px; color: var(--gris); max-width: 72ch; }
 
-  /* Layout principal */
+  /* Taller principal: controles a la izquierda, obra + escritura a la derecha */
   .lab {
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    gap: 32px;
-    padding: 32px 0 48px;
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+    gap: 28px;
+    padding: 22px 0 40px;
     align-items: start;
   }
+  .panel-izq { display: flex; flex-direction: column; gap: 14px; }
 
-  /* Columna izquierda: chat + controles */
-  .panel-izq { display: flex; flex-direction: column; gap: 18px; }
-
-  .chat-box {
-    border: 1px solid var(--filete);
-    display: flex;
-    flex-direction: column;
-    background: var(--papel);
-  }
+  /* Consola de creación */
+  .chat-box { border: 1px solid var(--filete); display: flex; flex-direction: column; background: var(--papel); }
   .chat-head {
-    padding: 12px 16px;
+    padding: 10px 14px;
     border-bottom: 1px solid var(--filete);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     background: var(--suave);
   }
   .chat-head strong { font-size: 15px; }
-  .chat-head span { font-size: 13px; color: var(--gris); }
-  .chat-log {
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    min-height: 210px;
-    max-height: 290px;
-    overflow-y: auto;
-  }
-  .msg { display: flex; flex-direction: column; gap: 5px; }
-  .msg-rol { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gris); }
-  .msg.user .msg-rol { color: var(--rojo); }
-  .msg-txt {
-    padding: 10px 12px;
-    background: var(--suave);
-    border-left: 2px solid var(--tinta);
-    font-size: 15px;
-  }
-  .msg.user .msg-txt {
-    background: #FFFFFF;
-    border: 1px solid var(--filete);
-    border-left: 3px solid var(--rojo);
-  }
-  .tokens { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .tok {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 5px;
-    padding: 3px 8px;
-    border: 1px solid var(--filete);
-    background: #FFFFFF;
-    font-size: 13px;
-  }
-  .tok b { color: var(--tinta); font-weight: 700; }
-  .tok small { color: var(--rojo); font-size: 11px; font-family: ui-monospace, monospace; }
+  .chat-head span { font-size: 12.5px; color: var(--gris); }
 
-  .sugerencias {
-    padding: 10px 16px;
-    border-top: 1px solid var(--filete);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    align-items: center;
-    background: var(--suave);
-  }
-  .sug-lbl { font-size: 13px; color: var(--gris); margin-right: 4px; }
-  .chip {
-    background: #FFFFFF;
-    border: 1px solid var(--filete);
-    color: var(--tinta);
-    padding: 5px 10px;
-    min-height: 34px;
-    font-family: inherit;
-    font-size: 13.5px;
-    cursor: pointer;
-  }
-  .chip:hover { border-color: var(--rojo); color: var(--rojo); }
-
-  .chat-form { padding: 14px 16px; border-top: 1px solid var(--filete); }
+  /* Entrada principal arriba para jugar en 3 segundos */
+  .chat-form { padding: 12px 14px; border-bottom: 1px solid var(--filete); display: flex; flex-direction: column; gap: 10px; }
   .input-fila { display: flex; gap: 8px; }
   .input-fila input[type="text"] {
     flex: 1;
-    min-height: 46px;
-    padding: 10px 12px;
+    min-height: 44px;
+    padding: 8px 12px;
     font-family: inherit;
     font-size: 16px;
     border: 1px solid var(--tinta);
     background: #FFFFFF;
     color: var(--tinta);
   }
+  .sugerencias { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .sug-lbl { font-size: 13px; color: var(--gris); }
+  .chip {
+    background: var(--suave);
+    border: 1px solid var(--filete);
+    color: var(--tinta);
+    padding: 6px 12px;
+    min-height: 36px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .chip:hover { border-color: var(--rojo); color: var(--rojo); }
+
+  .chat-log {
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 150px;
+    overflow-y: auto;
+  }
+  .msg { display: flex; flex-direction: column; gap: 4px; }
+  .msg-rol { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gris); }
+  .msg.user .msg-rol { color: var(--rojo); }
+  .msg-txt { padding: 8px 10px; background: var(--suave); border-left: 2px solid var(--tinta); font-size: 14px; }
+  .msg.user .msg-txt { background: #FFFFFF; border: 1px solid var(--filete); border-left: 3px solid var(--rojo); }
+  .tokens { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .tok { display: inline-flex; align-items: baseline; gap: 4px; padding: 2px 7px; border: 1px solid var(--filete); background: #FFFFFF; font-size: 12.5px; }
+  .tok b { color: var(--tinta); font-weight: 700; }
+  .tok small { color: var(--rojo); font-size: 11px; font-family: ui-monospace, monospace; }
+
   .btn {
     min-height: 44px;
-    padding: 0 18px;
+    padding: 0 16px;
     background: var(--tinta);
     color: #FFFFFF;
     border: 0;
     font-family: inherit;
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
   }
-  .btn:hover { background: var(--rojo); }
+  .btn:hover:not(:disabled) { background: var(--rojo); }
   .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .btn-sec {
-    background: #FFFFFF;
-    color: var(--tinta);
-    border: 1px solid var(--tinta);
-  }
+  .btn-sec { background: #FFFFFF; color: var(--tinta); border: 1px solid var(--tinta); }
   .btn-sec:hover:not(:disabled) { background: var(--tinta); color: #FFFFFF; }
+  .btn-rojo { background: var(--rojo); color: #FFFFFF; }
+  .btn-rojo:hover:not(:disabled) { background: var(--tinta); }
 
-  /* Panel de control tipo Photoshop (temperatura, color y forma) */
+  /* Panel cromático y de lenguajes */
   .ps-panel {
     border: 1px solid var(--filete);
     background: #1C1D20;
     color: #F4F2ED;
-    padding: 16px 18px;
+    padding: 14px 16px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
   }
   .ps-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
     border-bottom: 1px solid #32343A;
-    padding-bottom: 8px;
-    font-size: 13px;
+    padding-bottom: 7px;
+    font-size: 12.5px;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: #C9C5BB;
   }
   .ps-head strong { color: #FFFFFF; }
-  .ps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
-  .ps-ctrl { display: flex; flex-direction: column; gap: 5px; font-size: 13.5px; }
+  .ps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+  .ps-ctrl { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
   .ps-ctrl-top { display: flex; justify-content: space-between; color: #D8D6D0; }
   .ps-ctrl-top b { font-family: ui-monospace, monospace; color: #FFFFFF; font-weight: 500; }
 
-  /* Barra degradada estilo Photoshop para temperatura */
   input[type="range"].ps-range {
     -webkit-appearance: none;
     appearance: none;
     width: 100%;
-    height: 8px;
+    height: 7px;
     border-radius: 4px;
     background: #383A42;
     outline: none;
     cursor: pointer;
   }
-  input[type="range"].ps-range.temp-bar {
-    background: linear-gradient(90deg, #2B6CB0 0%, #718096 50%, #DD6B20 82%, #B0121B 100%);
-  }
-  input[type="range"].ps-range.sat-bar {
-    background: linear-gradient(90deg, #4A4D54 0%, #D97706 45%, #E11D48 75%, #2563EB 100%);
-  }
+  input[type="range"].ps-range.temp-bar { background: linear-gradient(90deg, #2B6CB0 0%, #718096 50%, #DD6B20 82%, #B0121B 100%); }
+  input[type="range"].ps-range.sat-bar { background: linear-gradient(90deg, #4A4D54 0%, #D97706 45%, #E11D48 75%, #2563EB 100%); }
   input[type="range"].ps-range::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    width: 16px;
-    height: 16px;
+    width: 15px;
+    height: 15px;
     border-radius: 50%;
     background: #FFFFFF;
     border: 2px solid #17181A;
     box-shadow: 0 1px 3px rgba(0,0,0,0.45);
   }
 
-  .formas-wrap { display: flex; flex-direction: column; gap: 7px; }
-  .formas-lbl { font-size: 13px; color: #D8D6D0; }
-  .formas-grupo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .formas-wrap { display: flex; flex-direction: column; gap: 6px; }
+  .formas-lbl { font-size: 12.5px; color: #D8D6D0; }
+  .formas-grupo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .forma-btn {
     padding: 8px 6px;
     background: #27292E;
@@ -258,145 +202,83 @@
     text-align: center;
   }
   .forma-btn:hover { border-color: #FFFFFF; }
-  .forma-btn.activo {
-    background: var(--rojo);
-    border-color: var(--rojo);
-    color: #FFFFFF;
-    font-weight: 700;
-  }
+  .forma-btn.activo { background: var(--rojo); border-color: var(--rojo); color: #FFFFFF; font-weight: 700; }
 
-  /* Carga o pegado de imagen */
-  .img-entrada {
-    border: 1px dashed var(--filete);
-    padding: 12px 14px;
-    background: var(--suave);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    font-size: 14px;
-  }
-  .img-entrada-acciones { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .img-estado { font-size: 13px; color: var(--gris); }
-  .img-estado strong { color: var(--tinta); }
-
-  /* Panel derecho: visor */
-  .visor {
-    border: 1px solid var(--filete);
-    padding: 18px;
-    background: var(--papel);
-  }
-  .visor-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 12px;
-    gap: 10px;
-  }
-  .visor-head h2 {
-    font-family: "Alegreya", Georgia, serif;
+  /* Entradas multimodales plegadas en pestañas (reduce carga cognitiva) */
+  .multi-box { border: 1px solid var(--filete); background: var(--suave); }
+  .multi-tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--filete); background: #EFECE6; }
+  .multi-tab {
+    flex: 1;
+    min-height: 40px;
+    padding: 6px 10px;
+    background: transparent;
+    border: 0;
+    border-right: 1px solid var(--filete);
+    font-family: inherit;
+    font-size: 13.5px;
     font-weight: 500;
-    font-size: 24px;
+    color: var(--gris);
+    cursor: pointer;
   }
+  .multi-tab:last-child { border-right: 0; }
+  .multi-tab.activo { background: var(--papel); color: var(--tinta); font-weight: 700; box-shadow: inset 0 -2px 0 var(--rojo); }
+  .multi-panel { display: none; padding: 12px 14px; background: var(--papel); flex-direction: column; gap: 10px; }
+  .multi-panel.activo { display: flex; }
+  .img-estado { font-size: 13.5px; color: var(--gris); }
+  .img-estado strong { color: var(--tinta); }
+  .img-entrada-acciones { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  /* Panel derecho: obra visual + escritura creativa */
+  .visor { border: 1px solid var(--filete); padding: 16px; background: var(--papel); }
+  .visor-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; gap: 10px; }
+  .visor-head h2 { font-family: "Alegreya", Georgia, serif; font-weight: 500; font-size: 22px; }
   .semilla { font-size: 13px; color: var(--gris); font-family: ui-monospace, monospace; }
   canvas {
     width: 100%;
+    max-height: 460px;
+    object-fit: contain;
     height: auto;
     aspect-ratio: 1 / 1;
     display: block;
     background: #17181A;
     border: 1px solid var(--tinta);
+    margin: 0 auto;
   }
-  .ficha-img {
-    margin-top: 12px;
-    font-size: 14px;
-    color: var(--gris);
-    min-height: 42px;
-  }
-  .visor-acciones {
-    margin-top: 14px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-  .texto-gen-wrap {
-    margin-top: 18px;
-    padding-top: 16px;
-    border-top: 1px solid var(--filete);
-  }
-  .texto-gen-acciones {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-  }
-  .texto-gen-caja {
-    margin-top: 14px;
-    padding: 16px 18px;
-    background: var(--suave);
-    border-left: 3px solid var(--rojo);
-    display: none;
-  }
-  .texto-gen-caja.visible { display: block; }
-  .texto-gen-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 10px;
-    margin-bottom: 10px;
-    font-size: 13px;
-    color: var(--gris);
-  }
-  .texto-gen-head strong {
-    font-family: "Alegreya", Georgia, serif;
-    font-size: 19px;
-    color: var(--tinta);
-    font-weight: 500;
-  }
-  .texto-gen-cuerpo {
-    font-family: "Alegreya", Georgia, serif;
-    font-size: 17px;
-    line-height: 1.6;
-    color: var(--tinta);
-    white-space: pre-line;
-    max-height: 360px;
-    overflow-y: auto;
-  }
-  .texto-gen-pie {
-    margin-top: 12px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
+  .ficha-img { margin-top: 10px; font-size: 13.5px; color: var(--gris); }
+  .visor-acciones { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
 
-  /* Bloque crítico y guía Hugging Face */
+  /* Bloque literario destacado */
+  .texto-gen-wrap { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--filete); }
+  .texto-gen-titulo-sec { font-family: "Alegreya", Georgia, serif; font-size: 19px; font-weight: 500; margin-bottom: 8px; color: var(--tinta); }
+  .texto-gen-acciones { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .texto-gen-caja { margin-top: 12px; padding: 14px 16px; background: var(--suave); border-left: 3px solid var(--rojo); display: none; }
+  .texto-gen-caja.visible { display: block; }
+  .texto-gen-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px; font-size: 13px; color: var(--gris); }
+  .texto-gen-head strong { font-family: "Alegreya", Georgia, serif; font-size: 19px; color: var(--tinta); font-weight: 500; }
+  .texto-gen-cuerpo { font-family: "Alegreya", Georgia, serif; font-size: 17px; line-height: 1.58; color: var(--tinta); white-space: pre-line; max-height: 320px; overflow-y: auto; }
+  .texto-gen-pie { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* Bloque crítico inferior */
   .critica {
     border-top: 1px solid var(--filete);
-    padding: 36px 0 64px;
+    padding: 34px 0 56px;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 32px;
+    gap: 28px;
   }
-  .critica h3 {
-    font-family: "Alegreya", Georgia, serif;
-    font-weight: 500;
-    font-size: 23px;
-    line-height: 1.15;
-    margin-bottom: 10px;
-  }
+  .critica h3 { font-family: "Alegreya", Georgia, serif; font-weight: 500; font-size: 22px; line-height: 1.15; margin-bottom: 8px; }
   .critica p { font-size: 15.5px; color: var(--gris); margin-bottom: 10px; }
-  .critica code {
-    font-family: ui-monospace, monospace;
-    font-size: 13px;
-    background: var(--suave);
-    padding: 2px 5px;
-    color: var(--tinta);
-  }
+  .critica code { font-family: ui-monospace, monospace; font-size: 13px; background: var(--suave); padding: 2px 5px; color: var(--tinta); }
   .critica a { color: var(--rojo); text-underline-offset: 4px; }
 
+  /* En móvil: primero el disparador de palabra, enseguida el lienzo + escritura, y abajo los controles avanzados */
   @media (max-width: 960px) {
     .lab { grid-template-columns: 1fr; }
+    .panel-izq { display: contents; }
+    .chat-box { order: 1; }
+    .visor { order: 2; }
+    .ps-panel { order: 3; }
+    .multi-box { order: 4; }
     .critica { grid-template-columns: 1fr; }
     .ps-grid { grid-template-columns: 1fr; }
     .formas-grupo { grid-template-columns: repeat(2, 1fr); }
@@ -407,58 +289,58 @@
   <header class="top">
     <div class="wrap">
       <a class="back" href="https://elverchaparro.com/creacion/atlas-iconoclash/">← Volver a Atlas Iconoclash</a>
-      <span class="marca"><strong>Atlas Iconoclash</strong> · Laboratorio de imagen técnica</span>
+      <span class="marca"><strong>Atlas Iconoclash</strong> · Laboratorio de creación artística algorítmica</span>
     </div>
   </header>
 
   <main class="wrap">
     <section class="hero">
-      <p class="eyebrow">Ejercicio interactivo · Palabra, temperatura, lenguaje gráfico y tokens</p>
-      <h1>De los tokens a la <em>imagen</em></h1>
-      <p class="lede">Escribe una palabra o frase en español o inglés, ajusta el panel de temperatura y elige el lenguaje gráfico. También puedes subir o pegar (<code>⌘V</code> en Mac · <code>Ctrl+V</code> en Windows o Linux) una imagen para remezclarla e iterarla.</p>
+      <p class="eyebrow">Laboratorio de estética algorítmica · Imagen y escritura</p>
+      <h1>Consola de creación de imágenes <em>algorítmicas</em></h1>
+      <p class="lede">Escribe cualquier palabra en español o inglés (o toma una al azar) para crear una imagen única, remezclarla con tus fotos, audio o un lugar del mapa, y transformarla en poema, relato o cadáver exquisito.</p>
     </section>
 
-    <section class="lab" aria-label="Consola de tokens, panel de temperatura y lienzo">
+    <section class="lab" aria-label="Consola de creación de imágenes algorítmicas">
       <div class="panel-izq">
         <div class="chat-box">
           <div class="chat-head">
-            <strong>Consola de tokenización</strong>
-            <span>100 % local en tu navegador</span>
-          </div>
-          <div class="chat-log" id="log" aria-live="polite">
-            <div class="msg">
-              <span class="msg-rol">Sistema</span>
-              <div class="msg-txt">Introduce una palabra o frase. El sistema traduce cada término en tokens numéricos, asigna una temperatura cromática (fría o cálida) y compone formas en el lienzo.</div>
-            </div>
-          </div>
-          <div class="sugerencias">
-            <span class="sug-lbl">Diccionario (ES / EN):</span>
-            <button type="button" class="chip" id="btn-azar">Término aleatorio del diccionario</button>
+            <strong>Consola de creación de imágenes algorítmicas</strong>
+            <span>100 % local · sin registro</span>
           </div>
           <form class="chat-form" id="form">
             <div class="input-fila">
               <input id="prompt" type="text" placeholder="Escribe una palabra o frase en español o inglés..." autocomplete="off" required>
-              <button type="submit" class="btn">Generar</button>
+              <button type="submit" class="btn btn-rojo">Crear imagen</button>
+            </div>
+            <div class="sugerencias">
+              <span class="sug-lbl">¿Sin idea?</span>
+              <button type="button" class="chip" id="btn-azar">Término aleatorio del diccionario (ES / EN)</button>
             </div>
           </form>
+          <div class="chat-log" id="log" aria-live="polite">
+            <div class="msg">
+              <span class="msg-rol">Sistema</span>
+              <div class="msg-txt">Introduce una palabra o frase. Cada entrada se fragmenta en tokens y genera una composición visual y literaria irrepetible.</div>
+            </div>
+          </div>
         </div>
 
-        <div class="ps-panel" aria-label="Panel de control cromático y formal">
+        <div class="ps-panel" aria-label="Panel cromático y formal">
           <div class="ps-head">
-            <strong>Panel cromático y formal</strong>
-            <span id="clima-badge">Temperatura: neutra</span>
+            <strong>Temperatura, color y lenguaje plástico</strong>
+            <span id="clima-badge">Temperatura: cálida</span>
           </div>
           <div class="ps-grid">
             <label class="ps-ctrl">
-              <span class="ps-ctrl-top"><span>Temperatura (frío ↔ cálido)</span><b id="val-temp">0.65</b></span>
-              <input id="temp" class="ps-range temp-bar" type="range" min="0.05" max="1.00" step="0.05" value="0.65">
+              <span class="ps-ctrl-top"><span>Temperatura (frío ↔ cálido)</span><b id="val-temp">0.85</b></span>
+              <input id="temp" class="ps-range temp-bar" type="range" min="0.05" max="1.00" step="0.05" value="0.85">
             </label>
             <label class="ps-ctrl">
               <span class="ps-ctrl-top"><span>Saturación cromática</span><b id="val-sat">85 %</b></span>
               <input id="sat" class="ps-range sat-bar" type="range" min="0" max="100" step="5" value="85">
             </label>
             <label class="ps-ctrl">
-              <span class="ps-ctrl-top"><span>Energía / densidad de capas</span><b id="val-dens">60 %</b></span>
+              <span class="ps-ctrl-top"><span>Densidad de capas</span><b id="val-dens">60 %</b></span>
               <input id="dens" class="ps-range" type="range" min="20" max="100" step="5" value="60">
             </label>
             <label class="ps-ctrl">
@@ -467,8 +349,8 @@
             </label>
           </div>
           <div class="formas-wrap">
-            <span class="formas-lbl">Lenguaje pictórico (o mezcla libre):</span>
-            <div class="formas-grupo" role="group" aria-label="Selector de lenguaje pictórico" style="grid-template-columns:repeat(3,1fr);">
+            <span class="formas-lbl">Lenguaje plástico:</span>
+            <div class="formas-grupo" role="group" aria-label="Selector de lenguaje plástico">
               <button type="button" class="forma-btn activo" data-forma="hibrido">Híbrido libre</button>
               <button type="button" class="forma-btn" data-forma="rothko">Veladuras</button>
               <button type="button" class="forma-btn" data-forma="organica">Orgánica</button>
@@ -479,67 +361,72 @@
           </div>
         </div>
 
-        <div class="img-entrada">
-          <div>
-            <div class="img-estado" id="img-estado">Sin imagen base · <strong>sube o pega (⌘V / Ctrl+V)</strong> una imagen</div>
+        <div class="multi-box" aria-label="Entradas opcionales: imagen, sonido y lugar">
+          <div class="multi-tabs" role="tablist">
+            <button type="button" class="multi-tab activo" role="tab" aria-selected="true" data-tab="img">Imagen propia</button>
+            <button type="button" class="multi-tab" role="tab" aria-selected="false" data-tab="audio">Sonido en vivo</button>
+            <button type="button" class="multi-tab" role="tab" aria-selected="false" data-tab="geo">Coordenadas (Maps)</button>
           </div>
-          <div class="img-entrada-acciones">
-            <input type="file" id="archivo-img" accept="image/*" hidden>
-            <button type="button" class="btn btn-sec" id="btn-subir">Subir imagen</button>
-            <button type="button" class="btn btn-sec" id="btn-quitar" disabled>Quitar</button>
-          </div>
-        </div>
 
-        <div class="img-entrada" aria-label="Editor de sonido y audio reactivo" style="flex-direction:column;align-items:stretch;">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
-            <div class="img-estado" id="audio-estado">Sin audio · <strong>sube un audio</strong> para modular tonalidad, gesto y movimiento</div>
+          <div class="multi-panel activo" data-panel="img">
+            <div class="img-estado" id="img-estado">Sube o pega (<code>⌘V</code> en Mac · <code>Ctrl+V</code> en Windows o Linux) una imagen para remezclarla.</div>
+            <div class="img-entrada-acciones">
+              <input type="file" id="archivo-img" accept="image/*" hidden>
+              <button type="button" class="btn btn-sec" id="btn-subir">Subir imagen</button>
+              <button type="button" class="btn btn-sec" id="btn-quitar" disabled>Quitar</button>
+            </div>
+          </div>
+
+          <div class="multi-panel" data-panel="audio">
+            <div class="img-estado" id="audio-estado">Sube un audio para que el volumen y las frecuencias muevan el color y el gesto.</div>
             <div class="img-entrada-acciones">
               <input type="file" id="archivo-audio" accept="audio/*" hidden>
               <button type="button" class="btn btn-sec" id="btn-audio-subir">Subir audio</button>
               <button type="button" class="btn" id="btn-audio-play" disabled>Reproducir</button>
               <button type="button" class="btn btn-sec" id="btn-audio-quitar" disabled>Quitar</button>
             </div>
+            <div class="ps-grid" style="border-top:1px solid var(--filete);padding-top:10px;">
+              <label class="ps-ctrl" style="color:var(--gris);">
+                <span class="ps-ctrl-top" style="color:var(--gris);"><span>Velocidad / tono</span><b id="val-vel" style="color:var(--tinta);">1.0×</b></span>
+                <input id="audio-vel" class="ps-range" type="range" min="0.50" max="1.80" step="0.05" value="1.00">
+              </label>
+              <label class="ps-ctrl" style="color:var(--gris);">
+                <span class="ps-ctrl-top" style="color:var(--gris);"><span>Filtro (graves ↔ agudos)</span><b id="val-filtro" style="color:var(--tinta);">Neutro</b></span>
+                <input id="audio-filtro" class="ps-range" type="range" min="-100" max="100" step="10" value="0">
+              </label>
+              <label class="ps-ctrl" style="color:var(--gris);">
+                <span class="ps-ctrl-top" style="color:var(--gris);"><span>Sensibilidad visual</span><b id="val-sens" style="color:var(--tinta);">1.2×</b></span>
+                <input id="audio-sens" class="ps-range" type="range" min="0.4" max="2.2" step="0.1" value="1.2">
+              </label>
+            </div>
           </div>
-          <div class="ps-grid" style="border-top:1px solid var(--filete);padding-top:10px;margin-top:4px;">
-            <label class="ps-ctrl" style="color:var(--gris);">
-              <span class="ps-ctrl-top" style="color:var(--gris);"><span>Velocidad / tono</span><b id="val-vel" style="color:var(--tinta);">1.0×</b></span>
-              <input id="audio-vel" class="ps-range" type="range" min="0.50" max="1.80" step="0.05" value="1.00">
-            </label>
-            <label class="ps-ctrl" style="color:var(--gris);">
-              <span class="ps-ctrl-top" style="color:var(--gris);"><span>Filtro (graves ↔ agudos)</span><b id="val-filtro" style="color:var(--tinta);">Neutro</b></span>
-              <input id="audio-filtro" class="ps-range" type="range" min="-100" max="100" step="10" value="0">
-            </label>
-            <label class="ps-ctrl" style="color:var(--gris);">
-              <span class="ps-ctrl-top" style="color:var(--gris);"><span>Sensibilidad visual</span><b id="val-sens" style="color:var(--tinta);">1.2×</b></span>
-              <input id="audio-sens" class="ps-range" type="range" min="0.4" max="2.2" step="0.1" value="1.2">
-            </label>
-          </div>
-        </div>
 
-        <div class="img-entrada" aria-label="Geolocalización de Google Maps" style="flex-direction:column;align-items:stretch;">
-          <div class="img-estado" id="geo-estado">Geolocalización · pega coordenadas de Google Maps (ej. <code>5.5353, -73.3678</code>) o una URL con <code>@lat,lng</code></div>
-          <div class="input-fila">
-            <input id="geo-input" type="text" placeholder="Ej. 5.5353, -73.3678 o enlace de Google Maps..." autocomplete="off">
-            <button type="button" class="btn btn-sec" id="btn-geo-generar">Generar lugar</button>
+          <div class="multi-panel" data-panel="geo">
+            <div class="img-estado" id="geo-estado">Pega coordenadas de Google Maps (ej. <code>5.5353, -73.3678</code>) o una URL con <code>@lat,lng</code>.</div>
+            <div class="input-fila">
+              <input id="geo-input" type="text" placeholder="Ej. 5.5353, -73.3678 o enlace de Google Maps..." autocomplete="off">
+              <button type="button" class="btn btn-sec" id="btn-geo-generar">Generar lugar</button>
+            </div>
           </div>
         </div>
       </div>
 
       <div class="visor">
         <div class="visor-head">
-          <h2>Imagen generada</h2>
-          <span class="semilla" id="semilla-txt">semilla: —</span>
+          <h2>Obra generada</h2>
+          <span class="semilla" id="semilla-txt">semilla: 41029</span>
         </div>
         <canvas id="lienzo" width="800" height="800"></canvas>
-        <p class="ficha-img" id="ficha">Escribe una palabra o frase para iniciar.</p>
+        <p class="ficha-img" id="ficha">Lenguaje: hibrido · T=0.85 · saturación 85% · semilla #41029</p>
         <div class="visor-acciones">
-          <button type="button" class="btn btn-sec" id="iterar" disabled>Iterar nueva variación</button>
-          <button type="button" class="btn btn-sec" id="btn-animar">Animar movimiento</button>
-          <button type="button" class="btn" id="descargar" disabled>Descargar PNG</button>
+          <button type="button" class="btn btn-sec" id="iterar">Iterar variación</button>
+          <button type="button" class="btn btn-sec" id="btn-animar">Animar</button>
+          <button type="button" class="btn" id="descargar">Descargar PNG</button>
           <button type="button" class="btn btn-sec" id="btn-grabar">Grabar video (.webm)</button>
         </div>
 
-        <div class="texto-gen-wrap" aria-label="Generador literario desde la imagen">
+        <div class="texto-gen-wrap" aria-label="Escritura creativa desde la imagen">
+          <p class="texto-gen-titulo-sec">Escritura desde la imagen (poema, relato o cadáver exquisito)</p>
           <div class="texto-gen-acciones">
             <button type="button" class="btn btn-sec" id="btn-poema">Generar poema</button>
             <button type="button" class="btn btn-sec" id="btn-relato">Generar relato / minificción</button>
@@ -567,7 +454,7 @@
       </div>
       <div>
         <h3>2. Morfología y montaje visual</h3>
-        <p>Como en las mesas de montaje de Aby Warburg, juntar formas, fotografías y coordenadas fuera de un orden cronológico permite ver relaciones nuevas. En tiempos de posverdad y relatos automatizados, probar distintas morfologías visuales (veladuras, trazos gestuales, figuras y geometrías) ayuda a desarmar cómo se fabrica una imagen creíble y qué decisiones quedan detrás.</p>
+        <p>Como en las mesas de montaje de Aby Warburg, reunir formas, fotografías y coordenadas fuera de un orden cronológico permite ver relaciones nuevas. En tiempos de posverdad y relatos automatizados, probar distintas morfologías visuales (veladuras, trazos gestuales, figuras y geometrías de distintos campos) ayuda a desarmar cómo se fabrica una imagen creíble y qué decisiones quedan detrás.</p>
       </div>
       <div>
         <h3>3. Modelos neuronales reales y creación artística</h3>
@@ -608,19 +495,34 @@
     let imagenBase = null;
     let nombreImagenBase = '';
 
-    // Diccionario afectivo-cromático bilingüe (ES / EN): relaciona palabras con temperatura, saturación y lenguaje pictórico
+    // Pestañas multimodales
+    document.querySelectorAll('.multi-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.tab;
+        document.querySelectorAll('.multi-tab').forEach(t => {
+          const on = t.dataset.tab === target;
+          t.classList.toggle('activo', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        document.querySelectorAll('.multi-panel').forEach(p => {
+          p.classList.toggle('activo', p.dataset.panel === target);
+        });
+      });
+    });
+
+    // Diccionario bilingüe ES / EN
     const LEXICO_EMOCIONAL = [
-      { keys: ['dolor', 'duelo', 'herida', 'tristeza', 'pena', 'ausencia', 'pain', 'grief', 'sorrow', 'wound', 'sadness', 'loss', 'absence', 'trauma'], muestras: ['dolor', 'duelo', 'herida', 'tristeza', 'pain', 'grief', 'sorrow', 'wound'], temp: 0.20, sat: 58, forma: 'rothko', etiqueta: 'fría · campo contenido' },
-      { keys: ['melancol', 'nostalgia', 'silencio', 'noche', 'olvido', 'ruina', 'sombra', 'soledad', 'vacio', 'melanchol', 'silence', 'night', 'oblivion', 'ruin', 'shadow', 'solitude', 'void', 'emptiness', 'ghost', 'espectro'], muestras: ['melancolía', 'nostalgia', 'silencio', 'ruina', 'melancholy', 'silence', 'shadow', 'oblivion'], temp: 0.28, sat: 48, forma: 'rothko', etiqueta: 'fría · veladura lenta' },
-      { keys: ['calma', 'agua', 'mar', 'reposo', 'aire', 'contempla', 'seren', 'paz', 'brisa', 'calm', 'water', 'sea', 'ocean', 'rest', 'air', 'peace', 'breeze', 'breath', 'respir', 'stillness'], muestras: ['calma', 'agua', 'mar', 'serenidad', 'calm', 'water', 'stillness', 'breath'], temp: 0.36, sat: 65, forma: 'organica', etiqueta: 'templada-fría · flujo orgánico' },
-      { keys: ['miedo', 'angustia', 'vertigo', 'incertidumbre', 'temor', 'ansiedad', 'fear', 'dread', 'anxiety', 'vertigo', 'uncertainty', 'chaos', 'caos'], muestras: ['miedo', 'vértigo', 'incertidumbre', 'caos', 'fear', 'anxiety', 'uncertainty', 'chaos'], temp: 0.24, sat: 72, forma: 'gestual', etiqueta: 'fría · tensión gestual' },
-      { keys: ['amor', 'deseo', 'ternura', 'calor', 'abrazo', 'piel', 'love', 'desire', 'tenderness', 'warmth', 'embrace', 'skin', 'intimacy'], muestras: ['amor', 'deseo', 'ternura', 'piel', 'love', 'desire', 'warmth', 'intimacy'], temp: 0.78, sat: 84, forma: 'rothko', etiqueta: 'cálida · veladura íntima' },
-      { keys: ['alegr', 'fiesta', 'luz', 'risa', 'juego', 'vida', 'celebr', 'esperanza', 'euforia', 'joy', 'happi', 'light', 'laugh', 'play', 'life', 'hope', 'euphoria', 'bloom', 'sun'], muestras: ['alegría', 'luz', 'esperanza', 'vida', 'joy', 'light', 'hope', 'bloom'], temp: 0.85, sat: 92, forma: 'organica', etiqueta: 'cálida · expansión luminosa' },
-      { keys: ['rabia', 'furia', 'fuego', 'grito', 'corte', 'iconoclash', 'tormenta', 'fractura', 'rage', 'fury', 'anger', 'fire', 'scream', 'cut', 'clash', 'storm', 'rupture', 'fracture', 'blaze'], muestras: ['rabia', 'fuego', 'tormenta', 'fractura', 'rage', 'storm', 'fire', 'rupture'], temp: 0.95, sat: 95, forma: 'gestual', etiqueta: 'muy cálida · trazo expresionista' },
-      { keys: ['archivo', 'memoria', 'palimpsesto', 'mapa', 'atlas', 'huella', 'fragmento', 'indice', 'tiempo', 'archive', 'memory', 'palimpsest', 'map', 'trace', 'fragment', 'index', 'time', 'grid', 'reticula'], muestras: ['archivo', 'memoria', 'palimpsesto', 'huella', 'archive', 'memory', 'palimpsest', 'trace'], temp: 0.55, sat: 75, forma: 'geometrica', etiqueta: 'neutra · abstracción geométrica' }
+      { keys: ['dolor', 'duelo', 'herida', 'tristeza', 'pena', 'ausencia', 'pain', 'grief', 'sorrow', 'wound', 'sadness', 'loss', 'absence', 'trauma'], muestras: ['dolor', 'duelo', 'herida', 'tristeza', 'pain', 'grief', 'sorrow', 'wound'], temp: 0.20, sat: 58, etiqueta: 'fría · campo contenido' },
+      { keys: ['melancol', 'nostalgia', 'silencio', 'noche', 'olvido', 'ruina', 'sombra', 'soledad', 'vacio', 'melanchol', 'silence', 'night', 'oblivion', 'ruin', 'shadow', 'solitude', 'void', 'emptiness', 'ghost', 'espectro'], muestras: ['melancolía', 'nostalgia', 'silencio', 'ruina', 'melancholy', 'silence', 'shadow', 'oblivion'], temp: 0.28, sat: 48, etiqueta: 'fría · veladura lenta' },
+      { keys: ['calma', 'agua', 'mar', 'reposo', 'aire', 'contempla', 'seren', 'paz', 'brisa', 'calm', 'water', 'sea', 'ocean', 'rest', 'air', 'peace', 'breeze', 'breath', 'respir', 'stillness'], muestras: ['calma', 'agua', 'mar', 'serenidad', 'calm', 'water', 'stillness', 'breath'], temp: 0.36, sat: 65, etiqueta: 'templada-fría · flujo orgánico' },
+      { keys: ['miedo', 'angustia', 'vertigo', 'incertidumbre', 'temor', 'ansiedad', 'fear', 'dread', 'anxiety', 'vertigo', 'uncertainty', 'chaos', 'caos'], muestras: ['miedo', 'vértigo', 'incertidumbre', 'caos', 'fear', 'anxiety', 'uncertainty', 'chaos'], temp: 0.24, sat: 72, etiqueta: 'fría · tensión gestual' },
+      { keys: ['amor', 'deseo', 'ternura', 'calor', 'abrazo', 'piel', 'love', 'desire', 'tenderness', 'warmth', 'embrace', 'skin', 'intimacy'], muestras: ['amor', 'deseo', 'ternura', 'piel', 'love', 'desire', 'warmth', 'intimacy'], temp: 0.78, sat: 84, etiqueta: 'cálida · veladura íntima' },
+      { keys: ['alegr', 'fiesta', 'luz', 'risa', 'juego', 'vida', 'celebr', 'esperanza', 'euforia', 'joy', 'happi', 'light', 'laugh', 'play', 'life', 'hope', 'euphoria', 'bloom', 'sun'], muestras: ['alegría', 'luz', 'esperanza', 'vida', 'joy', 'light', 'hope', 'bloom'], temp: 0.85, sat: 92, etiqueta: 'cálida · expansión luminosa' },
+      { keys: ['rabia', 'furia', 'fuego', 'grito', 'corte', 'iconoclash', 'tormenta', 'fractura', 'rage', 'fury', 'anger', 'fire', 'scream', 'cut', 'clash', 'storm', 'rupture', 'fracture', 'blaze'], muestras: ['rabia', 'fuego', 'tormenta', 'fractura', 'rage', 'storm', 'fire', 'rupture'], temp: 0.95, sat: 95, etiqueta: 'muy cálida · ruptura' },
+      { keys: ['archivo', 'memoria', 'palimpsesto', 'mapa', 'atlas', 'huella', 'fragmento', 'indice', 'tiempo', 'archive', 'memory', 'palimpsest', 'map', 'trace', 'fragment', 'index', 'time', 'grid', 'reticula'], muestras: ['archivo', 'memoria', 'palimpsesto', 'huella', 'archive', 'memory', 'palimpsest', 'trace'], temp: 0.55, sat: 75, etiqueta: 'neutra · montaje' }
     ];
 
-    function detectarEmocion(texto) {
+    function detectarTermino(texto) {
       const norm = texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
       for (const item of LEXICO_EMOCIONAL) {
         if (item.keys.some(k => norm.includes(k))) return item;
@@ -641,753 +543,8 @@
 
     [tempInput, satInput, densInput, mixInput].forEach(el => {
       el.addEventListener('input', () => {
-        // Audio reactivo + mini editor de sonido (Web Audio API) + movimiento y grabación .webm
-    const audioInput = document.getElementById('archivo-audio');
-    const btnAudioSubir = document.getElementById('btn-audio-subir');
-    const btnAudioPlay = document.getElementById('btn-audio-play');
-    const btnAudioQuitar = document.getElementById('btn-audio-quitar');
-    const audioEstado = document.getElementById('audio-estado');
-    const audioVelInput = document.getElementById('audio-vel');
-    const audioFiltroInput = document.getElementById('audio-filtro');
-    const audioSensInput = document.getElementById('audio-sens');
-    const valVel = document.getElementById('val-vel');
-    const valFiltro = document.getElementById('val-filtro');
-    const valSens = document.getElementById('val-sens');
-    const btnAnimar = document.getElementById('btn-animar');
-    const btnGrabar = document.getElementById('btn-grabar');
-
-    let audioEl = null;
-    let audioCtx = null;
-    let analyser = null;
-    let filtroNode = null;
-    let gainNode = null;
-    let audioData = null;
-    let audioRaf = null;
-    let animRaf = null;
-    let animando = false;
-    let ultimoFrameMs = 0;
-    let recorder = null;
-    let chunksVideo = [];
-
-    function aplicarEditorAudio() {
-      const vel = parseFloat(audioVelInput.value);
-      const fil = parseInt(audioFiltroInput.value, 10);
-      const sens = parseFloat(audioSensInput.value);
-      valVel.textContent = vel.toFixed(2).replace(/\.00$/, '.0') + '×';
-      valSens.textContent = sens.toFixed(1) + '×';
-      if (fil < -15) valFiltro.textContent = 'Graves';
-      else if (fil > 15) valFiltro.textContent = 'Agudos';
-      else valFiltro.textContent = 'Neutro';
-
-      if (audioEl) audioEl.playbackRate = vel;
-      if (filtroNode && audioCtx) {
-        if (fil < -15) {
-          filtroNode.type = 'lowpass';
-          filtroNode.frequency.setValueAtTime(Math.max(220, 2600 + fil * 22), audioCtx.currentTime);
-        } else if (fil > 15) {
-          filtroNode.type = 'highpass';
-          filtroNode.frequency.setValueAtTime(120 + fil * 14, audioCtx.currentTime);
-        } else {
-          filtroNode.type = 'allpass';
-        }
-      }
-      if (gainNode && audioCtx) {
-        gainNode.gain.setValueAtTime(Math.min(1.6, 0.7 + sens * 0.35), audioCtx.currentTime);
-      }
-    }
-
-    [audioVelInput, audioFiltroInput, audioSensInput].forEach(el => {
-      el.addEventListener('input', aplicarEditorAudio);
-    });
-
-    function detenerBucleAudio() {
-      if (audioRaf) {
-        cancelAnimationFrame(audioRaf);
-        audioRaf = null;
-      }
-    }
-
-    function detenerAnimacionLibre() {
-      animando = false;
-      btnAnimar.textContent = 'Animar movimiento';
-      if (animRaf) {
-        cancelAnimationFrame(animRaf);
-        animRaf = null;
-      }
-    }
-
-    function bucleAnimacionLibre(ahora) {
-      if (!animando) return;
-      animRaf = requestAnimationFrame(bucleAnimacionLibre);
-      const intervalo = Math.round(120 / parseFloat(audioVelInput.value));
-      if (ahora - ultimoFrameMs < intervalo) return;
-      ultimoFrameMs = ahora;
-      ultimaSemilla = (ultimaSemilla + 137) % 99999;
-      semillaTxt.textContent = 'semilla: ' + ultimaSemilla;
-      dibujar(tokenizar(ultimoPrompt), ultimaSemilla, ultimoPrompt);
-    }
-
-    btnAnimar.addEventListener('click', () => {
-      if (animando) {
-        detenerAnimacionLibre();
-      } else {
-        if (audioEl && !audioEl.paused) {
-          audioEl.pause();
-          detenerBucleAudio();
-          btnAudioPlay.textContent = 'Reproducir';
-        }
-        animando = true;
-        btnAnimar.textContent = 'Pausar movimiento';
-        ultimoFrameMs = 0;
-        animRaf = requestAnimationFrame(bucleAnimacionLibre);
-      }
-    });
-
-    btnGrabar.addEventListener('click', () => {
-      if (recorder && recorder.state === 'recording') {
-        recorder.stop();
-        return;
-      }
-      if (!canvas.captureStream || typeof MediaRecorder === 'undefined') {
-        ficha.textContent = 'Tu navegador no soporta grabación directa de video desde canvas.';
-        return;
-      }
-      if (!animando && (!audioEl || audioEl.paused)) {
-        animando = true;
-        btnAnimar.textContent = 'Pausar movimiento';
-        ultimoFrameMs = 0;
-        animRaf = requestAnimationFrame(bucleAnimacionLibre);
-      }
-      chunksVideo = [];
-      const stream = canvas.captureStream(12);
-      const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
-      recorder = new MediaRecorder(stream, { mimeType: mime });
-      recorder.ondataavailable = ev => { if (ev.data.size > 0) chunksVideo.push(ev.data); };
-      recorder.onstop = () => {
-        const blob = new Blob(chunksVideo, { type: 'video/webm' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.download = 'atlas-iconoclash-' + formaActiva + '-' + ultimaSemilla + '.webm';
-        a.href = url;
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 5000);
-        btnGrabar.textContent = 'Grabar video (.webm)';
-        ficha.textContent = 'Video .webm descargado.';
-      };
-      recorder.start();
-      btnGrabar.textContent = 'Detener grabación';
-      ficha.textContent = 'Grabando movimiento en curso… pulsa "Detener grabación" para descargar el .webm.';
-    });
-
-    function bucleAudio(ahora) {
-      if (!audioEl || audioEl.paused || audioEl.ended) {
-        detenerBucleAudio();
-        btnAudioPlay.textContent = 'Reproducir';
-        return;
-      }
-      audioRaf = requestAnimationFrame(bucleAudio);
-      if (ahora - ultimoFrameMs < 95) return;
-      ultimoFrameMs = ahora;
-
-      analyser.getByteFrequencyData(audioData);
-      const len = audioData.length;
-      let suma = 0, graves = 0, agudos = 0;
-      const corte = Math.floor(len * 0.28);
-      for (let i = 0; i < len; i++) {
-        const v = audioData[i] / 255;
-        suma += v;
-        if (i < corte) graves += v;
-        else agudos += v;
-      }
-      const sens = parseFloat(audioSensInput.value);
-      const intensidad = Math.min(1, (suma / len) * sens);
-      const promGraves = graves / corte;
-      const promAgudos = agudos / Math.max(1, len - corte);
-      const brillo = Math.max(-0.35, Math.min(0.45, (promAgudos - promGraves) * 1.4 * sens));
-
-      const tMod = Math.max(0.05, Math.min(1.0, 0.45 + brillo + intensidad * 0.35));
-      const satMod = Math.max(20, Math.min(100, Math.round(45 + intensidad * 65)));
-      const densMod = Math.max(25, Math.min(100, Math.round(35 + intensidad * 75)));
-
-      tempInput.value = tMod.toFixed(2);
-      satInput.value = String(satMod);
-      densInput.value = String(densMod);
-      // Generador literario (poema / relato corto o minificción de ~450-500 palabras) basado en la imagen actual
-    const btnPoema = document.getElementById('btn-poema');
-    const btnRelato = document.getElementById('btn-relato');
-    const btnCadaver = document.getElementById('btn-cadaver');
-    const textoCaja = document.getElementById('texto-gen-caja');
-    const textoTitulo = document.getElementById('texto-gen-titulo');
-    const textoMeta = document.getElementById('texto-gen-meta');
-    const textoCuerpo = document.getElementById('texto-gen-cuerpo');
-    const btnCopiarTexto = document.getElementById('btn-copiar-texto');
-    const btnBajarTxt = document.getElementById('btn-bajar-txt');
-
-    function rgbAHsl(r, g, b) {
-      r /= 255; g /= 255; b /= 255;
-      const max = Math.max(r, g, b), min = Math.min(r, g, b);
-      let h = 0, s = 0, l = (max + min) / 2;
-      if (max !== min) {
-        const d = max - min;
-        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-        if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
-        else if (max === g) h = ((b - r) / d + 2) / 6;
-        else h = ((r - g) / d + 4) / 6;
-      }
-      return { h: Math.round(h * 360), s: Math.round(s * 100), l: Math.round(l * 100) };
-    }
-
-    function nombrarColor(hsl) {
-      if (hsl.l < 16) return 'negro abisal';
-      if (hsl.l > 86 && hsl.s < 25) return 'blanco hueso';
-      if (hsl.s < 16) return hsl.l > 55 ? 'gris ceniza' : 'grafito húmedo';
-      const h = hsl.h;
-      if (h < 18 || h >= 342) return hsl.l < 42 ? 'carmín profundo' : 'rojo encendido';
-      if (h < 45) return hsl.l > 55 ? 'ámbar luminoso' : 'terracota';
-      if (h < 70) return 'ocre dorado';
-      if (h < 155) return hsl.l < 42 ? 'verde musgo' : 'verde savia';
-      if (h < 205) return 'cian de agua';
-      if (h < 255) return hsl.l < 38 ? 'azul nocturno' : 'azul cobalto';
-      if (h < 295) return 'índigo violeta';
-      return 'magenta velado';
-    }
-
-    function muestrearColoresLienzo() {
-      const W = canvas.width, H = canvas.height;
-      const pts = [[0.2, 0.2], [0.5, 0.25], [0.8, 0.2], [0.25, 0.5], [0.5, 0.5], [0.75, 0.5], [0.2, 0.8], [0.5, 0.78], [0.8, 0.8]];
-      const nombres = [];
-      for (const [px, py] of pts) {
-        const d = ctx.getImageData(Math.floor(W * px), Math.floor(H * py), 1, 1).data;
-        const nombre = nombrarColor(rgbAHsl(d[0], d[1], d[2]));
-        if (!nombres.includes(nombre)) nombres.push(nombre);
-      }
-      return nombres.length >= 2 ? nombres : ['tinta oscura', 'ceniza clara', 'carmín'];
-    }
-
-    function elegir(arr, r) {
-      return arr[Math.floor(r() * arr.length)];
-    }
-
-    function contextoObra() {
-      const tokens = tokenizar(ultimoPrompt || 'archivo');
-      const colores = muestrearColoresLienzo();
-      const temp = parseFloat(tempInput.value);
-      const clima = temp <= 0.35 ? 'frío' : (temp <= 0.65 ? 'templado' : 'cálido');
-      const lenguajes = {
-        hibrido: 'mezcla híbrida de veladuras, trazos y figuras',
-        rothko: 'campos cromáticos en veladura',
-        organica: 'manchas orgánicas húmedo sobre húmedo',
-        geometrica: 'planos geométricos traslúcidos',
-        gestual: 'trazos gestuales y salpicaduras',
-        figuras: 'siluetas y figuras suspendidas'
-      };
-      return {
-        palabra: ultimoPrompt || 'archivo',
-        tokens,
-        colores,
-        temp,
-        clima,
-        lenguaje: lenguajes[formaActiva] || formaActiva,
-        tieneImg: Boolean(imagenBase),
-        tieneAudio: Boolean(audioEl && !audioEl.paused)
-      };
-    }
-
-    function generarTextoLiterario(tipo) {
-      const ctxObra = contextoObra();
-      const rand = crearPRNG((ultimaSemilla + Math.floor(Math.random() * 99991)) >>> 0);
-      const c1 = ctxObra.colores[0];
-      const c2 = ctxObra.colores[1] || c1;
-      const c3 = ctxObra.colores[2] || c1;
-      const tokStr = ctxObra.tokens.map(t => `${t.texto} (#${t.id})`).join(', ');
-      const origenImg = ctxObra.tieneImg ? 'sobre la huella de una fotografía incorporada' : 'desde el lino vacío de la memoria digital';
-      const origenAudio = ctxObra.tieneAudio ? 'al pulso de un sonido que altera cada trazo' : 'en el silencio calculado de la máquina';
-
-      let titulo = '';
-      let texto = '';
-
-      if (tipo === 'cadaver') {
-        titulo = elegir([
-          `Cadáver exquisito · #${ultimaSemilla}`,
-          `Pliegue surrealista sobre "${ctxObra.palabra}"`,
-          `Mesa de montaje #${ultimaSemilla}`
-        ], rand);
-        const sujetos = [
-          `Un reloj de ${c1}`,
-          `La sombra líquida de "${ctxObra.palabra}"`,
-          `Un archivo sin párpados`,
-          `El triángulo dormido del ${c2}`,
-          `Una escalera de sal y ${c3}`,
-          `El espejo que recuerda otra temperatura`
-        ];
-        const verbos = [
-          `desdobla en silencio`,
-          `mastica con paciencia`,
-          `atraviesa sin permiso`,
-          `bautiza con ceniza`,
-          `intercambia de lugar con`,
-          `cose con hilo de cobre`
-        ];
-        const objetos = [
-          `la garganta de un mapa antiguo`,
-          `siete pájaros de grafito húmedo`,
-          `el eco de una fotografía sin fecha`,
-          `un mar doblado dentro de un sobre`,
-          `la espiral secreta del token #${ctxObra.tokens[0].id}`,
-          `una ventana abierta hacia la lluvia inversa`
-        ];
-        const cierresSur = [
-          `mientras ${c2} aprende a pronunciar su propio nombre al revés.`,
-          `bajo la mirada distraída de un faro que solo alumbra hacia adentro.`,
-          `y nadie recuerda qué mano dobló primero el papel.`,
-          `justo antes de que la semilla #${ultimaSemilla} vuelva a cambiar de rostro.`
-        ];
-        const pliegues = [];
-        const numPliegues = 6;
-        for (let p = 0; p < numPliegues; p++) {
-          const s = elegir(sujetos, rand);
-          const v = elegir(verbos, rand);
-          const o = elegir(objetos, rand);
-          const fin = p === numPliegues - 1 ? '\n' + elegir(cierresSur, rand) : '';
-          pliegues.push(`Pliegue ${p + 1} · ${s} ${v} ${o}${fin}`);
-        }
-        texto = pliegues.join('\n\n');
-      } else if (tipo === 'poema') {
-        titulo = elegir([
-          `Poema para "${ctxObra.palabra}"`,
-          `Constelación en ${c1}`,
-          `Variación #${ultimaSemilla}: ${ctxObra.palabra}`
-        ], rand);
-
-        const aperturas = [
-          `Al principio fue solo una palabra: "${ctxObra.palabra}",\npartida en sílabas numéricas (${tokStr})\ncomo quien rasga una carta antes de arrojarla al agua.`,
-          `No hubo pincel ni tela, sino un cálculo breve\nque tradujo "${ctxObra.palabra}" en ${c1} y ${c2},\n${origenImg}.`
-        ];
-        const estrofas = [
-          `En la temperatura ${ctxObra.clima} de esta hora (T=${ctxObra.temp.toFixed(2)}),\nla superficie respira como ${ctxObra.lenguaje};\nlo que parecía fijo tiembla entre ${c1} y ${c3},\ny un borde incierto borra el nombre de las cosas.`,
-          `Cada fragmento conserva una probabilidad mínima:\nla máquina duda entre repetir el archivo\no abrir una grieta de ${c2} en mitad del cuadro,\n${origenAudio}.`,
-          `Quien mira no descifra un código: reconoce un gesto.\nDebajo del grano, "${ctxObra.palabra}" insiste sin pronunciarse,\ncomo una imagen superviviente que cambia de piel\ncada vez que la semilla vuelve a empezar en #${ultimaSemilla}.`
-        ];
-        const cierres = [
-          `Nada queda quieto en este palimpsesto:\nlo que el ojo retiene es apenas la estela del color\nantes de la próxima iteración.`,
-          `Guardamos la lámina antes de que se disuelva:\nun instante de ${c1} sobre ${c2},\nfirmado por el azar y por la mano que preguntó.`
-        ];
-        texto = [elegir(aperturas, rand), ...estrofas.sort(() => rand() - 0.5), elegir(cierres, rand)].join('\n\n');
-      } else {
-        titulo = elegir([
-          `Relato de la semilla #${ultimaSemilla}`,
-          `Minificción en ${c1} y ${c2}`,
-          `Crónica breve de "${ctxObra.palabra}"`
-        ], rand);
-
-        const p1 = `Todo comenzó cuando alguien escribió "${ctxObra.palabra}" frente a una pantalla en blanco para ver qué devolvía el sistema. En un instante, la máquina partió aquella entrada en piezas mínimas (${tokStr}) y las arrojó sobre un plano ${ctxObra.clima}, ${origenImg}. Lo que apareció en pantalla fue una superficie inquieta donde el ${c1} se superponía al ${c2} como en un palimpsesto antiguo.`;
-
-        const p2 = elegir([
-          `Quien observaba el lienzo recordó un archivo olvidado: documentos doblados por la humedad, fotografías de prensa sin pie de foto, márgenes anotados con lápiz rojo. Aquí la materia era luz modulada como ${ctxObra.lenguaje}. Con la temperatura marcada en ${ctxObra.temp.toFixed(2)}, cada capa negociaba entre el cálculo estadístico y el accidente.`,
-          `En el taller costaba distinguir qué parte del gesto venía de la máquina y qué parte de la memoria de quien miraba. A medida que el ${c3} ganaba terreno sobre el ${c1}, la composición tomaba el ritmo de ${ctxObra.lenguaje}, con veladuras cercanas a viejas placas de laboratorio o a una pintura inacabada.`
-        ], rand);
-
-        const p3 = `Durante años se entrenó a los modelos pidiéndoles que reconocieran semáforos, puentes o letras borrosas en pruebas CAPTCHA. Aquella noche el ejercicio buscaba lo contrario: dejar que "${ctxObra.palabra}" desordenara la geometría previsible del algoritmo. ${ctxObra.tieneAudio ? 'Cada vibración del audio empujaba el color hacia bordes inesperados, haciendo que la escena respirara con el sonido.' : 'Bastaba mover apenas el regulador térmico para que la atmósfera virara del recogimiento hacia una energía más viva.'}`;
-
-        const p4 = elegir([
-          `En una segunda lectura, los rastros de ${c2} formaban un mapa sin coordenadas. Señalaban un estado afectivo: la distancia entre lo que se nombra y lo que apenas se intuye. Como en las mesas de montaje donde las imágenes dialogan sin cronología, la pieza número #${ultimaSemilla} reunía fragmentos dispersos para dejar una pregunta abierta.`,
-          `Al acercarse al borde del cuadro, el grano revelaba zonas de indecisión: allí donde el ${c1} tocaba al ${c3}, la forma perdía contorno y se volvía atmósfera. Resultaba difícil decidir si aquel encuentro borraba la figura previa o daba paso a otra distinta.`
-        ], rand);
-
-        const p5 = `Antes de cerrar la sesión, el autor guardó aquella versión como quien sella un cuaderno de campo. Sabía que, si volvía a escribir "${ctxObra.palabra}" al día siguiente, la máquina entregaría otra constelación irrepetible, otro cruce de ${c1} y ${c2}, otra manera de recordarnos que incluso dentro del cálculo habita una forma frágil de invención.`;
-
-        texto = [p1, p2, p3, p4, p5].join('\n\n');
-      }
-
-      const palabras = texto.trim().split(/\s+/).filter(Boolean).length;
-      textoTitulo.textContent = titulo;
-      textoMeta.textContent = `${palabras} palabras`;
-      textoCuerpo.textContent = texto;
-      textoCaja.classList.add('visible');
-    }
-
-    btnPoema.addEventListener('click', () => generarTextoLiterario('poema'));
-    btnRelato.addEventListener('click', () => generarTextoLiterario('relato'));
-    btnCadaver.addEventListener('click', () => generarTextoLiterario('cadaver'));
-
-    btnCopiarTexto.addEventListener('click', async () => {
-      if (!textoCuerpo.textContent) return;
-      try {
-        await navigator.clipboard.writeText(textoTitulo.textContent + '\n\n' + textoCuerpo.textContent);
-        btnCopiarTexto.textContent = '¡Copiado!';
-        setTimeout(() => { btnCopiarTexto.textContent = 'Copiar texto'; }, 1800);
-      } catch (_) {}
-    });
-
-    btnBajarTxt.addEventListener('click', () => {
-      if (!textoCuerpo.textContent) return;
-      const contenido = textoTitulo.textContent + '\n\n' + textoCuerpo.textContent + '\n';
-      const blob = new Blob([contenido], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.download = 'atlas-iconoclash-texto-' + ultimaSemilla + '.txt';
-      a.href = url;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
-    });
-
-    // Geolocalización de Google Maps (lat, lng o URL con @lat,lng)
-    const geoInput = document.getElementById('geo-input');
-    const btnGeoGenerar = document.getElementById('btn-geo-generar');
-    const geoEstado = document.getElementById('geo-estado');
-    let ultimaGeo = '';
-
-    function parsearCoordenadas(raw) {
-      const m = raw.match(/(-?\d{1,2}(?:\.\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:\.\d+)?)/);
-      if (!m) return null;
-      const lat = parseFloat(m[1]);
-      const lng = parseFloat(m[2]);
-      if (Number.isNaN(lat) || Number.isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
-      return { lat, lng };
-    }
-
-    btnGeoGenerar.addEventListener('click', () => {
-      const coords = parsearCoordenadas(geoInput.value.trim());
-      if (!coords) {
-        geoEstado.innerHTML = 'Coordenadas no válidas · usa formato <code>5.5353, -73.3678</code>';
-        return;
-      }
-      // Latitud cercana al ecuador -> más cálida; latitudes altas -> más frías
-      const calidez = Math.max(0.12, Math.min(0.92, 0.90 - (Math.abs(coords.lat) / 90) * 0.78));
-      tempInput.value = calidez.toFixed(2);
-      satInput.value = String(Math.round(55 + (Math.abs(coords.lng) % 45)));
-      actualizarEtiquetasPanel();
-
-      const etiquetaGeo = `${coords.lat.toFixed(4)}, ${coords.lng.toFixed(4)}`;
-      ultimaGeo = etiquetaGeo;
-      geoEstado.innerHTML = 'Coordenadas activas: <strong>' + etiquetaGeo + '</strong> · temperatura modulada por latitud';
-      ejecutar('coordenadas ' + etiquetaGeo, true, false);
-    });
-
-    actualizarEtiquetasPanel();
-
-      const semillaAudio = (ultimaSemilla + Math.floor(intensidad * 997 + promAgudos * 313)) >>> 0;
-      dibujar(tokenizar(ultimoPrompt), semillaAudio, ultimoPrompt);
-    }
-
-    btnAudioSubir.addEventListener('click', () => audioInput.click());
-    audioInput.addEventListener('change', e => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      detenerBucleAudio();
-      detenerAnimacionLibre();
-      if (audioEl) { audioEl.pause(); URL.revokeObjectURL(audioEl.src); }
-      audioEl = new Audio(URL.createObjectURL(file));
-      audioEl.crossOrigin = 'anonymous';
-      audioEl.addEventListener('ended', () => {
-        detenerBucleAudio();
-        btnAudioPlay.textContent = 'Reproducir';
-      });
-      if (!audioCtx) {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new Ctx();
-      }
-      const src = audioCtx.createMediaElementSource(audioEl);
-      filtroNode = audioCtx.createBiquadFilter();
-      gainNode = audioCtx.createGain();
-      analyser = audioCtx.createAnalyser();
-      analyser.fftSize = 256;
-      audioData = new Uint8Array(analyser.frequencyBinCount);
-      src.connect(filtroNode);
-      filtroNode.connect(gainNode);
-      gainNode.connect(analyser);
-      analyser.connect(audioCtx.destination);
-      aplicarEditorAudio();
-
-      audioEstado.innerHTML = 'Audio listo: <strong>' + file.name.slice(0, 26) + '</strong>';
-      btnAudioPlay.disabled = false;
-      btnAudioQuitar.disabled = false;
-      btnAudioPlay.textContent = 'Reproducir';
-    });
-
-    btnAudioPlay.addEventListener('click', async () => {
-      if (!audioEl) return;
-      detenerAnimacionLibre();
-      if (audioCtx && audioCtx.state === 'suspended') await audioCtx.resume();
-      if (audioEl.paused) {
-        aplicarEditorAudio();
-        await audioEl.play();
-        btnAudioPlay.textContent = 'Pausar';
-        ultimoFrameMs = 0;
-        audioRaf = requestAnimationFrame(bucleAudio);
-      } else {
-        audioEl.pause();
-        detenerBucleAudio();
-        btnAudioPlay.textContent = 'Reproducir';
-      }
-    });
-
-    btnAudioQuitar.addEventListener('click', () => {
-      detenerBucleAudio();
-      if (audioEl) { audioEl.pause(); URL.revokeObjectURL(audioEl.src); audioEl = null; }
-      audioInput.value = '';
-      audioEstado.innerHTML = 'Sin audio · <strong>sube un audio</strong> para modular tonalidad, gesto y saturación';
-      btnAudioPlay.disabled = true;
-      btnAudioQuitar.disabled = true;
-      btnAudioPlay.textContent = 'Reproducir';
-    });
-
-    // Generador literario (poema / relato corto o minificción de ~450-500 palabras) basado en la imagen actual
-    const btnPoema = document.getElementById('btn-poema');
-    const btnRelato = document.getElementById('btn-relato');
-    const btnCadaver = document.getElementById('btn-cadaver');
-    const textoCaja = document.getElementById('texto-gen-caja');
-    const textoTitulo = document.getElementById('texto-gen-titulo');
-    const textoMeta = document.getElementById('texto-gen-meta');
-    const textoCuerpo = document.getElementById('texto-gen-cuerpo');
-    const btnCopiarTexto = document.getElementById('btn-copiar-texto');
-    const btnBajarTxt = document.getElementById('btn-bajar-txt');
-
-    function rgbAHsl(r, g, b) {
-      r /= 255; g /= 255; b /= 255;
-      const max = Math.max(r, g, b), min = Math.min(r, g, b);
-      let h = 0, s = 0, l = (max + min) / 2;
-      if (max !== min) {
-        const d = max - min;
-        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-        if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
-        else if (max === g) h = ((b - r) / d + 2) / 6;
-        else h = ((r - g) / d + 4) / 6;
-      }
-      return { h: Math.round(h * 360), s: Math.round(s * 100), l: Math.round(l * 100) };
-    }
-
-    function nombrarColor(hsl) {
-      if (hsl.l < 16) return 'negro abisal';
-      if (hsl.l > 86 && hsl.s < 25) return 'blanco hueso';
-      if (hsl.s < 16) return hsl.l > 55 ? 'gris ceniza' : 'grafito húmedo';
-      const h = hsl.h;
-      if (h < 18 || h >= 342) return hsl.l < 42 ? 'carmín profundo' : 'rojo encendido';
-      if (h < 45) return hsl.l > 55 ? 'ámbar luminoso' : 'terracota';
-      if (h < 70) return 'ocre dorado';
-      if (h < 155) return hsl.l < 42 ? 'verde musgo' : 'verde savia';
-      if (h < 205) return 'cian de agua';
-      if (h < 255) return hsl.l < 38 ? 'azul nocturno' : 'azul cobalto';
-      if (h < 295) return 'índigo violeta';
-      return 'magenta velado';
-    }
-
-    function muestrearColoresLienzo() {
-      const W = canvas.width, H = canvas.height;
-      const pts = [[0.2, 0.2], [0.5, 0.25], [0.8, 0.2], [0.25, 0.5], [0.5, 0.5], [0.75, 0.5], [0.2, 0.8], [0.5, 0.78], [0.8, 0.8]];
-      const nombres = [];
-      for (const [px, py] of pts) {
-        const d = ctx.getImageData(Math.floor(W * px), Math.floor(H * py), 1, 1).data;
-        const nombre = nombrarColor(rgbAHsl(d[0], d[1], d[2]));
-        if (!nombres.includes(nombre)) nombres.push(nombre);
-      }
-      return nombres.length >= 2 ? nombres : ['tinta oscura', 'ceniza clara', 'carmín'];
-    }
-
-    function elegir(arr, r) {
-      return arr[Math.floor(r() * arr.length)];
-    }
-
-    function contextoObra() {
-      const tokens = tokenizar(ultimoPrompt || 'archivo');
-      const colores = muestrearColoresLienzo();
-      const temp = parseFloat(tempInput.value);
-      const clima = temp <= 0.35 ? 'frío' : (temp <= 0.65 ? 'templado' : 'cálido');
-      const lenguajes = {
-        hibrido: 'mezcla híbrida de veladuras, trazos y figuras',
-        rothko: 'campos cromáticos en veladura',
-        organica: 'manchas orgánicas húmedo sobre húmedo',
-        geometrica: 'planos geométricos traslúcidos',
-        gestual: 'trazos gestuales y salpicaduras',
-        figuras: 'siluetas y figuras suspendidas'
-      };
-      return {
-        palabra: ultimoPrompt || 'archivo',
-        tokens,
-        colores,
-        temp,
-        clima,
-        lenguaje: lenguajes[formaActiva] || formaActiva,
-        tieneImg: Boolean(imagenBase),
-        tieneAudio: Boolean(audioEl && !audioEl.paused)
-      };
-    }
-
-    function generarTextoLiterario(tipo) {
-      const ctxObra = contextoObra();
-      const rand = crearPRNG((ultimaSemilla + Math.floor(Math.random() * 99991)) >>> 0);
-      const c1 = ctxObra.colores[0];
-      const c2 = ctxObra.colores[1] || c1;
-      const c3 = ctxObra.colores[2] || c1;
-      const tokStr = ctxObra.tokens.map(t => `${t.texto} (#${t.id})`).join(', ');
-      const origenImg = ctxObra.tieneImg ? 'sobre la huella de una fotografía incorporada' : 'desde el lino vacío de la memoria digital';
-      const origenAudio = ctxObra.tieneAudio ? 'al pulso de un sonido que altera cada trazo' : 'en el silencio calculado de la máquina';
-
-      let titulo = '';
-      let texto = '';
-
-      if (tipo === 'cadaver') {
-        titulo = elegir([
-          `Cadáver exquisito · #${ultimaSemilla}`,
-          `Pliegue surrealista sobre "${ctxObra.palabra}"`,
-          `Mesa de montaje #${ultimaSemilla}`
-        ], rand);
-        const sujetos = [
-          `Un reloj de ${c1}`,
-          `La sombra líquida de "${ctxObra.palabra}"`,
-          `Un archivo sin párpados`,
-          `El triángulo dormido del ${c2}`,
-          `Una escalera de sal y ${c3}`,
-          `El espejo que recuerda otra temperatura`
-        ];
-        const verbos = [
-          `desdobla en silencio`,
-          `mastica con paciencia`,
-          `atraviesa sin permiso`,
-          `bautiza con ceniza`,
-          `intercambia de lugar con`,
-          `cose con hilo de cobre`
-        ];
-        const objetos = [
-          `la garganta de un mapa antiguo`,
-          `siete pájaros de grafito húmedo`,
-          `el eco de una fotografía sin fecha`,
-          `un mar doblado dentro de un sobre`,
-          `la espiral secreta del token #${ctxObra.tokens[0].id}`,
-          `una ventana abierta hacia la lluvia inversa`
-        ];
-        const cierresSur = [
-          `mientras ${c2} aprende a pronunciar su propio nombre al revés.`,
-          `bajo la mirada distraída de un faro que solo alumbra hacia adentro.`,
-          `y nadie recuerda qué mano dobló primero el papel.`,
-          `justo antes de que la semilla #${ultimaSemilla} vuelva a cambiar de rostro.`
-        ];
-        const pliegues = [];
-        const numPliegues = 6;
-        for (let p = 0; p < numPliegues; p++) {
-          const s = elegir(sujetos, rand);
-          const v = elegir(verbos, rand);
-          const o = elegir(objetos, rand);
-          const fin = p === numPliegues - 1 ? '\n' + elegir(cierresSur, rand) : '';
-          pliegues.push(`Pliegue ${p + 1} · ${s} ${v} ${o}${fin}`);
-        }
-        texto = pliegues.join('\n\n');
-      } else if (tipo === 'poema') {
-        titulo = elegir([
-          `Poema para "${ctxObra.palabra}"`,
-          `Constelación en ${c1}`,
-          `Variación #${ultimaSemilla}: ${ctxObra.palabra}`
-        ], rand);
-
-        const aperturas = [
-          `Al principio fue solo una palabra: "${ctxObra.palabra}",\npartida en sílabas numéricas (${tokStr})\ncomo quien rasga una carta antes de arrojarla al agua.`,
-          `No hubo pincel ni tela, sino un cálculo breve\nque tradujo "${ctxObra.palabra}" en ${c1} y ${c2},\n${origenImg}.`
-        ];
-        const estrofas = [
-          `En la temperatura ${ctxObra.clima} de esta hora (T=${ctxObra.temp.toFixed(2)}),\nla superficie respira como ${ctxObra.lenguaje};\nlo que parecía fijo tiembla entre ${c1} y ${c3},\ny un borde incierto borra el nombre de las cosas.`,
-          `Cada fragmento conserva una probabilidad mínima:\nla máquina duda entre repetir el archivo\no abrir una grieta de ${c2} en mitad del cuadro,\n${origenAudio}.`,
-          `Quien mira no descifra un código: reconoce un gesto.\nDebajo del grano, "${ctxObra.palabra}" insiste sin pronunciarse,\ncomo una imagen superviviente que cambia de piel\ncada vez que la semilla vuelve a empezar en #${ultimaSemilla}.`
-        ];
-        const cierres = [
-          `Nada queda quieto en este palimpsesto:\nlo que el ojo retiene es apenas la estela del color\nantes de la próxima iteración.`,
-          `Guardamos la lámina antes de que se disuelva:\nun instante de ${c1} sobre ${c2},\nfirmado por el azar y por la mano que preguntó.`
-        ];
-        texto = [elegir(aperturas, rand), ...estrofas.sort(() => rand() - 0.5), elegir(cierres, rand)].join('\n\n');
-      } else {
-        titulo = elegir([
-          `Relato de la semilla #${ultimaSemilla}`,
-          `Minificción en ${c1} y ${c2}`,
-          `Crónica breve de "${ctxObra.palabra}"`
-        ], rand);
-
-        const p1 = `Todo comenzó cuando alguien escribió "${ctxObra.palabra}" frente a una pantalla en blanco para ver qué devolvía el sistema. En un instante, la máquina partió aquella entrada en piezas mínimas (${tokStr}) y las arrojó sobre un plano ${ctxObra.clima}, ${origenImg}. Lo que apareció en pantalla fue una superficie inquieta donde el ${c1} se superponía al ${c2} como en un palimpsesto antiguo.`;
-
-        const p2 = elegir([
-          `Quien observaba el lienzo recordó un archivo olvidado: documentos doblados por la humedad, fotografías de prensa sin pie de foto, márgenes anotados con lápiz rojo. Aquí la materia era luz modulada como ${ctxObra.lenguaje}. Con la temperatura marcada en ${ctxObra.temp.toFixed(2)}, cada capa negociaba entre el cálculo estadístico y el accidente.`,
-          `En el taller costaba distinguir qué parte del gesto venía de la máquina y qué parte de la memoria de quien miraba. A medida que el ${c3} ganaba terreno sobre el ${c1}, la composición tomaba el ritmo de ${ctxObra.lenguaje}, con veladuras cercanas a viejas placas de laboratorio o a una pintura inacabada.`
-        ], rand);
-
-        const p3 = `Durante años se entrenó a los modelos pidiéndoles que reconocieran semáforos, puentes o letras borrosas en pruebas CAPTCHA. Aquella noche el ejercicio buscaba lo contrario: dejar que "${ctxObra.palabra}" desordenara la geometría previsible del algoritmo. ${ctxObra.tieneAudio ? 'Cada vibración del audio empujaba el color hacia bordes inesperados, haciendo que la escena respirara con el sonido.' : 'Bastaba mover apenas el regulador térmico para que la atmósfera virara del recogimiento hacia una energía más viva.'}`;
-
-        const p4 = elegir([
-          `En una segunda lectura, los rastros de ${c2} formaban un mapa sin coordenadas. Señalaban un estado afectivo: la distancia entre lo que se nombra y lo que apenas se intuye. Como en las mesas de montaje donde las imágenes dialogan sin cronología, la pieza número #${ultimaSemilla} reunía fragmentos dispersos para dejar una pregunta abierta.`,
-          `Al acercarse al borde del cuadro, el grano revelaba zonas de indecisión: allí donde el ${c1} tocaba al ${c3}, la forma perdía contorno y se volvía atmósfera. Resultaba difícil decidir si aquel encuentro borraba la figura previa o daba paso a otra distinta.`
-        ], rand);
-
-        const p5 = `Antes de cerrar la sesión, el autor guardó aquella versión como quien sella un cuaderno de campo. Sabía que, si volvía a escribir "${ctxObra.palabra}" al día siguiente, la máquina entregaría otra constelación irrepetible, otro cruce de ${c1} y ${c2}, otra manera de recordarnos que incluso dentro del cálculo habita una forma frágil de invención.`;
-
-        texto = [p1, p2, p3, p4, p5].join('\n\n');
-      }
-
-      const palabras = texto.trim().split(/\s+/).filter(Boolean).length;
-      textoTitulo.textContent = titulo;
-      textoMeta.textContent = `${palabras} palabras`;
-      textoCuerpo.textContent = texto;
-      textoCaja.classList.add('visible');
-    }
-
-    btnPoema.addEventListener('click', () => generarTextoLiterario('poema'));
-    btnRelato.addEventListener('click', () => generarTextoLiterario('relato'));
-    btnCadaver.addEventListener('click', () => generarTextoLiterario('cadaver'));
-
-    btnCopiarTexto.addEventListener('click', async () => {
-      if (!textoCuerpo.textContent) return;
-      try {
-        await navigator.clipboard.writeText(textoTitulo.textContent + '\n\n' + textoCuerpo.textContent);
-        btnCopiarTexto.textContent = '¡Copiado!';
-        setTimeout(() => { btnCopiarTexto.textContent = 'Copiar texto'; }, 1800);
-      } catch (_) {}
-    });
-
-    btnBajarTxt.addEventListener('click', () => {
-      if (!textoCuerpo.textContent) return;
-      const contenido = textoTitulo.textContent + '\n\n' + textoCuerpo.textContent + '\n';
-      const blob = new Blob([contenido], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.download = 'atlas-iconoclash-texto-' + ultimaSemilla + '.txt';
-      a.href = url;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
-    });
-
-    // Geolocalización de Google Maps (lat, lng o URL con @lat,lng)
-    const geoInput = document.getElementById('geo-input');
-    const btnGeoGenerar = document.getElementById('btn-geo-generar');
-    const geoEstado = document.getElementById('geo-estado');
-    let ultimaGeo = '';
-
-    function parsearCoordenadas(raw) {
-      const m = raw.match(/(-?\d{1,2}(?:\.\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:\.\d+)?)/);
-      if (!m) return null;
-      const lat = parseFloat(m[1]);
-      const lng = parseFloat(m[2]);
-      if (Number.isNaN(lat) || Number.isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
-      return { lat, lng };
-    }
-
-    btnGeoGenerar.addEventListener('click', () => {
-      const coords = parsearCoordenadas(geoInput.value.trim());
-      if (!coords) {
-        geoEstado.innerHTML = 'Coordenadas no válidas · usa formato <code>5.5353, -73.3678</code>';
-        return;
-      }
-      // Latitud cercana al ecuador -> más cálida; latitudes altas -> más frías
-      const calidez = Math.max(0.12, Math.min(0.92, 0.90 - (Math.abs(coords.lat) / 90) * 0.78));
-      tempInput.value = calidez.toFixed(2);
-      satInput.value = String(Math.round(55 + (Math.abs(coords.lng) % 45)));
-      actualizarEtiquetasPanel();
-
-      const etiquetaGeo = `${coords.lat.toFixed(4)}, ${coords.lng.toFixed(4)}`;
-      ultimaGeo = etiquetaGeo;
-      geoEstado.innerHTML = 'Coordenadas activas: <strong>' + etiquetaGeo + '</strong> · temperatura modulada por latitud';
-      ejecutar('coordenadas ' + etiquetaGeo, true, false);
-    });
-
-    actualizarEtiquetasPanel();
-        if (ultimoPrompt) {
-          dibujar(tokenizar(ultimoPrompt), ultimaSemilla, ultimoPrompt);
-        }
+        actualizarEtiquetasPanel();
+        if (ultimoPrompt) dibujar(tokenizar(ultimoPrompt), ultimaSemilla, ultimoPrompt);
       });
     });
 
@@ -1396,13 +553,10 @@
         document.querySelectorAll('.forma-btn').forEach(b => b.classList.remove('activo'));
         btn.classList.add('activo');
         formaActiva = btn.dataset.forma;
-        if (ultimoPrompt) {
-          dibujar(tokenizar(ultimoPrompt), ultimaSemilla, ultimoPrompt);
-        }
+        if (ultimoPrompt) dibujar(tokenizar(ultimoPrompt), ultimaSemilla, ultimoPrompt);
       });
     });
 
-    // Carga de imagen por archivo o portapapeles
     function cargarArchivoImagen(file) {
       if (!file || !file.type.startsWith('image/')) return;
       const reader = new FileReader();
@@ -1428,7 +582,7 @@
       imagenBase = null;
       nombreImagenBase = '';
       archivoInput.value = '';
-      imgEstado.innerHTML = 'Sin imagen base · <strong>sube o pega (⌘V / Ctrl+V)</strong> una imagen';
+      imgEstado.innerHTML = 'Sube o pega (<code>⌘V</code> en Mac · <code>Ctrl+V</code> en Windows o Linux) una imagen para remezclarla.';
       btnQuitar.disabled = true;
       if (ultimoPrompt) dibujar(tokenizar(ultimoPrompt), ultimaSemilla, ultimoPrompt);
     });
@@ -1447,19 +601,15 @@
       const palabras = texto.trim().split(/\s+/).filter(Boolean);
       const lista = [];
       for (const p of palabras) {
-        if (p.length <= 5) {
-          lista.push(p);
-        } else {
+        if (p.length <= 5) lista.push(p);
+        else {
           const corte = Math.ceil(p.length * 0.55);
           lista.push(p.slice(0, corte), '##' + p.slice(corte));
         }
       }
       return lista.map(t => {
         let h = 2166136261;
-        for (let i = 0; i < t.length; i++) {
-          h ^= t.charCodeAt(i);
-          h = Math.imul(h, 16777619);
-        }
+        for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); }
         return { texto: t, id: Math.abs(h) % 50257 };
       });
     }
@@ -1474,24 +624,17 @@
       };
     }
 
-    // Genera un color HSL multicolor guiado por temperatura (0..1) y saturación (0..100)
     function colorCromatico(rand, temp, sat, alpha, tokenHue) {
-      // Frío (0.0 -> 190..265°), Templado (0.5 -> mezcla todo el espectro), Cálido (1.0 -> 340..55°)
       let hue;
-      if (temp < 0.38) {
-        hue = (185 + rand() * 95 + (tokenHue % 30)) % 360;
-      } else if (temp > 0.68) {
-        hue = (335 + rand() * 85 + (tokenHue % 25)) % 360;
-      } else {
-        hue = (tokenHue + rand() * 360) % 360;
-      }
+      if (temp < 0.38) hue = (185 + rand() * 95 + (tokenHue % 30)) % 360;
+      else if (temp > 0.68) hue = (335 + rand() * 85 + (tokenHue % 25)) % 360;
+      else hue = (tokenHue + rand() * 360) % 360;
       const light = Math.round(28 + rand() * 48);
       return `hsla(${Math.round(hue)}, ${sat}%, ${light}%, ${alpha.toFixed(2)})`;
     }
 
-    // Textura táctil de lino y grano pictórico (cacheada una vez)
     let granoCanvas = null;
-    function obtenerGrano(W, H) {
+    function obtenerGrano() {
       if (granoCanvas) return granoCanvas;
       const g = document.createElement('canvas');
       g.width = 256; g.height = 256;
@@ -1510,27 +653,179 @@
       return granoCanvas;
     }
 
-    // Mancha orgánica suave con borde irregular (sin aspecto vectorial)
     function trazarManchaOrganica(cx, cy, rx, ry, puntas, rand) {
       const pts = [];
       for (let i = 0; i < puntas; i++) {
         const a = (Math.PI * 2 / puntas) * i;
         const f = 0.65 + rand() * 0.7;
-        pts.push({
-          x: cx + Math.cos(a) * rx * f,
-          y: cy + Math.sin(a) * ry * f
-        });
+        pts.push({ x: cx + Math.cos(a) * rx * f, y: cy + Math.sin(a) * ry * f });
       }
       ctx.beginPath();
-      const firstMidX = (pts[pts.length - 1].x + pts[0].x) / 2;
-      const firstMidY = (pts[pts.length - 1].y + pts[0].y) / 2;
-      ctx.moveTo(firstMidX, firstMidY);
+      ctx.moveTo((pts[pts.length - 1].x + pts[0].x) / 2, (pts[pts.length - 1].y + pts[0].y) / 2);
       for (let i = 0; i < pts.length; i++) {
-        const p = pts[i];
-        const next = pts[(i + 1) % pts.length];
+        const p = pts[i], next = pts[(i + 1) % pts.length];
         ctx.quadraticCurveTo(p.x, p.y, (p.x + next.x) / 2, (p.y + next.y) / 2);
       }
       ctx.closePath();
+    }
+
+    // Miles de siluetas procedurales (armónicos de Fourier / biología / totémicas / Rorschach / anatómicas / arquitectónicas)
+    function trazarSiluetaProcedural(cx, cy, radioBase, rand, tokId) {
+      const k1 = 1 + Math.floor(rand() * 7);
+      const k2 = 2 + Math.floor(rand() * 11);
+      const a1 = 0.15 + rand() * 0.48;
+      const a2 = 0.08 + rand() * 0.35;
+      const fase1 = rand() * Math.PI * 2;
+      const fase2 = rand() * Math.PI * 2;
+      const simetria = (tokId + Math.floor(rand() * 3)) % 3 === 0;
+      const elongX = 0.55 + rand() * 0.95;
+      const elongY = 0.55 + rand() * 0.95;
+      const pasos = 36;
+      const pts = [];
+      for (let i = 0; i < pasos; i++) {
+        const theta = (Math.PI * 2 / pasos) * i;
+        const angSim = simetria ? Math.abs(Math.sin(theta)) : theta;
+        const mod = 1 + a1 * Math.cos(k1 * angSim + fase1) + a2 * Math.sin(k2 * angSim + fase2);
+        const r = Math.max(radioBase * 0.22, radioBase * mod);
+        pts.push({ x: cx + Math.cos(theta) * r * elongX, y: cy + Math.sin(theta) * r * elongY });
+      }
+      ctx.beginPath();
+      ctx.moveTo((pts[pts.length - 1].x + pts[0].x) / 2, (pts[pts.length - 1].y + pts[0].y) / 2);
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i], next = pts[(i + 1) % pts.length];
+        ctx.quadraticCurveTo(p.x, p.y, (p.x + next.x) / 2, (p.y + next.y) / 2);
+      }
+      ctx.closePath();
+    }
+
+    // Repertorio geométrico multidisciplinar (Bauhaus, Brutalismo, Biología, Arquitectura, Electrónica, líneas punteadas/paralelas/perpendiculares, figuras puras)
+    function dibujarGeometriaMultidisciplinar(W, H, tokens, rand, temp, sat, dens) {
+      const pasos = Math.round(14 + (dens / 100) * 26);
+      let prevX = W * 0.5, prevY = H * 0.5;
+      // Familias: 0=puntos/nodos, 1=paralelas/perpendiculares/punteadas, 2=Bauhaus(arcos/círculos/barras), 3=Brutalismo(bloques masivos),
+      // 4=Biología/Bioingeniería(hélice/celdas), 5=Arquitectura(arcos/bóvedas/retícula), 6=Electrónica(pistas PCB a 45°), 7=Polígonos/Triángulos/Estrellas/Espirales
+      for (let i = 0; i < pasos; i++) {
+        const tok = tokens[i % tokens.length];
+        const fam = (tok.id + i + Math.floor(rand() * 3)) % 8;
+        ctx.save();
+        ctx.filter = `blur(${(0.6 + rand() * 3.5).toFixed(1)}px)`;
+        ctx.globalCompositeOperation = rand() > 0.45 ? 'overlay' : (rand() > 0.5 ? 'screen' : 'source-over');
+        ctx.fillStyle = colorCromatico(rand, temp, sat, 0.28 + rand() * 0.45, tok.id + i * 29);
+        ctx.strokeStyle = colorCromatico(rand, temp, sat, 0.62 + rand() * 0.32, tok.id + i * 43);
+        ctx.lineWidth = 1.2 + rand() * 4.2;
+        if (rand() > 0.55) ctx.setLineDash([4 + Math.round(rand() * 14), 4 + Math.round(rand() * 10)]);
+        else ctx.setLineDash([]);
+
+        const cx = rand() * W, cy = rand() * H;
+        const rad = 35 + rand() * (150 + temp * 80);
+
+        if (fam === 0) {
+          // Puntos, nodos y constelaciones
+          ctx.beginPath(); ctx.moveTo(prevX, prevY); ctx.lineTo(cx, cy); ctx.stroke();
+          for (let p = 0; p < 6; p++) {
+            ctx.beginPath();
+            ctx.arc(cx + (rand() - 0.5) * 110, cy + (rand() - 0.5) * 110, 2.5 + rand() * 10, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else if (fam === 1) {
+          // Líneas paralelas y perpendiculares punteadas o continuas
+          const ang = ((tok.id % 8) / 8) * Math.PI;
+          const dx = Math.cos(ang) * W, dy = Math.sin(ang) * W;
+          const px = -Math.sin(ang) * 24, py = Math.cos(ang) * 24;
+          for (let l = -2; l <= 2; l++) {
+            ctx.beginPath(); ctx.moveTo(cx - dx + px * l, cy - dy + py * l); ctx.lineTo(cx + dx + px * l, cy + dy + py * l); ctx.stroke();
+          }
+          // Perpendicular
+          ctx.beginPath(); ctx.moveTo(cx - px * 8, cy - py * 8); ctx.lineTo(cx + px * 8, cy + py * 8); ctx.stroke();
+        } else if (fam === 2) {
+          // Bauhaus: círculos, cuartos de arco y barras ortogonales
+          ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+          if (rand() > 0.4) ctx.fill(); else ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, rad * 0.72, 0, Math.PI * 0.5 * (1 + (tok.id % 3))); ctx.closePath(); ctx.fill();
+        } else if (fam === 3) {
+          // Brutalismo: bloques masivos asimétricos y vigas en ángulo
+          ctx.translate(cx, cy); ctx.rotate((rand() - 0.5) * 0.35);
+          const bw = 90 + rand() * 260, bh = 35 + rand() * 190;
+          ctx.fillRect(-bw / 2, -bh / 2, bw, bh);
+          ctx.fillRect(-bw * 0.3, bh * 0.2, bw * 0.7, 22);
+        } else if (fam === 4) {
+          // Biología / bioingeniería: doble hélice y celdas hexagonales
+          const pasosH = 18;
+          ctx.beginPath();
+          for (let s = 0; s <= pasosH; s++) {
+            const t = s / pasosH;
+            const hx = cx - rad + t * rad * 2;
+            const hy = cy + Math.sin(t * Math.PI * 3 + tok.id) * (rad * 0.35);
+            if (s === 0) ctx.moveTo(hx, hy); else ctx.lineTo(hx, hy);
+          }
+          ctx.stroke();
+          ctx.beginPath();
+          for (let s = 0; s <= pasosH; s++) {
+            const t = s / pasosH;
+            const hx = cx - rad + t * rad * 2;
+            const hy = cy - Math.sin(t * Math.PI * 3 + tok.id) * (rad * 0.35);
+            if (s === 0) ctx.moveTo(hx, hy); else ctx.lineTo(hx, hy);
+          }
+          ctx.stroke();
+        } else if (fam === 5) {
+          // Arquitectura: bóvedas, arcos y proporciones concéntricas
+          ctx.beginPath();
+          ctx.arc(cx, cy, rad, Math.PI, 0);
+          ctx.lineTo(cx + rad, cy + rad * 0.9);
+          ctx.lineTo(cx - rad, cy + rad * 0.9);
+          ctx.closePath();
+          if (rand() > 0.5) ctx.fill(); else ctx.stroke();
+        } else if (fam === 6) {
+          // Electrónica: pistas de circuito (45° / 90°) con nodos terminales
+          ctx.setLineDash([]);
+          ctx.beginPath();
+          ctx.moveTo(prevX, prevY);
+          const midX = prevX + (cx - prevX) * 0.5;
+          ctx.lineTo(midX, prevY);
+          ctx.lineTo(cx, cy);
+          ctx.stroke();
+          ctx.beginPath(); ctx.arc(cx, cy, 7 + rand() * 6, 0, Math.PI * 2); ctx.fill();
+        } else {
+          // Triángulos, polígonos, estrellas y espirales
+          const sub = (tok.id + i) % 4;
+          if (sub === 0) {
+            ctx.translate(cx, cy); ctx.rotate(rand() * Math.PI * 2);
+            ctx.beginPath(); ctx.moveTo(0, -rad); ctx.lineTo(rad * 0.85, rad * 0.75); ctx.lineTo(-rad * 0.85, rad * 0.75); ctx.closePath();
+            if (rand() > 0.4) ctx.fill(); else ctx.stroke();
+          } else if (sub === 1) {
+            const lados = 5 + (tok.id % 5);
+            ctx.translate(cx, cy); ctx.rotate(rand() * Math.PI);
+            ctx.beginPath();
+            for (let v = 0; v < lados; v++) {
+              const a = (Math.PI * 2 / lados) * v;
+              if (v === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+              else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+            }
+            ctx.closePath(); ctx.fill();
+          } else if (sub === 2) {
+            const puntas = 5 + (tok.id % 4);
+            ctx.translate(cx, cy); ctx.rotate(rand() * Math.PI);
+            ctx.beginPath();
+            for (let v = 0; v < puntas * 2; v++) {
+              const a = (Math.PI / puntas) * v;
+              const rE = v % 2 === 0 ? rad : rad * 0.42;
+              if (v === 0) ctx.moveTo(Math.cos(a) * rE, Math.sin(a) * rE);
+              else ctx.lineTo(Math.cos(a) * rE, Math.sin(a) * rE);
+            }
+            ctx.closePath(); ctx.stroke();
+          } else {
+            ctx.beginPath();
+            for (let a = 0; a < Math.PI * 6; a += 0.2) {
+              const rE = (a / (Math.PI * 6)) * rad;
+              if (a === 0) ctx.moveTo(cx + Math.cos(a) * rE, cy + Math.sin(a) * rE);
+              else ctx.lineTo(cx + Math.cos(a) * rE, cy + Math.sin(a) * rE);
+            }
+            ctx.stroke();
+          }
+        }
+        prevX = cx; prevY = cy;
+        ctx.restore();
+      }
     }
 
     function dibujar(tokens, seed, promptTexto) {
@@ -1541,7 +836,6 @@
       const dens = parseInt(densInput.value, 10);
       const mix = parseInt(mixInput.value, 10) / 100;
 
-      // Fondo base pictórico con veladura atmosférica
       const bgHue = temp < 0.4 ? 222 : (temp > 0.7 ? 14 : (tokens[0].id % 360));
       const bgLight = temp > 0.75 && rand() > 0.5 ? 24 : 14;
       ctx.save();
@@ -1553,23 +847,17 @@
       ctx.fillStyle = gradBg;
       ctx.fillRect(0, 0, W, H);
 
-      // Si hay imagen subida/pegada, se integra pictóricamente como capa base
       if (imagenBase && mix > 0) {
         ctx.save();
         ctx.globalAlpha = mix * 0.85;
         ctx.filter = `blur(${Math.round(2 + (1 - mix) * 6)}px) saturate(${Math.max(40, sat)}%)`;
         const scale = Math.max(W / imagenBase.width, H / imagenBase.height);
-        const dw = imagenBase.width * scale;
-        const dh = imagenBase.height * scale;
+        const dw = imagenBase.width * scale, dh = imagenBase.height * scale;
         ctx.drawImage(imagenBase, (W - dw) / 2, (H - dh) / 2, dw, dh);
-
-        // Veladuras fragmentadas de la propia imagen
         const cortes = Math.round(3 + temp * 6);
         for (let c = 0; c < cortes; c++) {
-          const sx = rand() * imagenBase.width * 0.6;
-          const sy = rand() * imagenBase.height * 0.6;
-          const sw = imagenBase.width * (0.2 + rand() * 0.35);
-          const sh = imagenBase.height * (0.2 + rand() * 0.35);
+          const sx = rand() * imagenBase.width * 0.6, sy = rand() * imagenBase.height * 0.6;
+          const sw = imagenBase.width * (0.2 + rand() * 0.35), sh = imagenBase.height * (0.2 + rand() * 0.35);
           ctx.globalAlpha = mix * (0.22 + rand() * 0.3);
           ctx.drawImage(imagenBase, sx, sy, sw, sh, rand() * W * 0.6, rand() * H * 0.6, W * (0.3 + rand() * 0.35), H * (0.3 + rand() * 0.35));
         }
@@ -1579,9 +867,8 @@
       const intensidadCapas = Math.round(6 + (dens / 100) * 14);
 
       if (formaActiva === 'hibrido') {
-        // Mezcla libre: combina veladuras Rothko + manchas orgánicas + planos geométricos + figuras + trazos gestuales
         const submodos = ['rothko', 'organica', 'geometrica', 'gestual', 'figuras'];
-        const pasosMix = Math.round(8 + (dens / 100) * 14);
+        const pasosMix = Math.round(9 + (dens / 100) * 14);
         for (let i = 0; i < pasosMix; i++) {
           const tok = tokens[i % tokens.length];
           const modo = submodos[Math.floor(rand() * submodos.length)];
@@ -1597,225 +884,73 @@
             trazarManchaOrganica(rand() * W, rand() * H, 55 + rand() * 140, 55 + rand() * 140, 8, rand);
             ctx.fill();
           } else if (modo === 'geometrica') {
-            ctx.save();
-            ctx.filter = `blur(${Math.round(2 + rand() * 7)}px)`;
-            ctx.fillStyle = colorCromatico(rand, temp, sat, 0.28 + rand() * 0.38, tok.id + i * 29);
-            ctx.translate(rand() * W, rand() * H);
-            ctx.rotate((rand() - 0.5) * 0.5);
-            const pw = 70 + rand() * 220, ph = 70 + rand() * 220;
-            ctx.fillRect(-pw / 2, -ph / 2, pw, ph);
-            ctx.restore();
+            dibujarGeometriaMultidisciplinar(W, H, [tok], rand, temp, sat, 15);
           } else if (modo === 'figuras') {
             ctx.filter = `blur(${(1.2 + rand() * 3.5).toFixed(1)}px)`;
             ctx.fillStyle = colorCromatico(rand, temp, sat, 0.35 + rand() * 0.45, tok.id + i * 37);
-            const fx = rand() * W, fy = rand() * H, fr = 35 + rand() * 110;
-            ctx.beginPath();
-            ctx.moveTo(fx, fy - fr);
-            ctx.bezierCurveTo(fx + fr * 0.9, fy - fr * 0.4, fx + fr * 0.7, fy + fr * 0.9, fx, fy + fr);
-            ctx.bezierCurveTo(fx - fr * 0.8, fy + fr * 0.7, fx - fr * 0.9, fy - fr * 0.3, fx, fy - fr);
+            trazarSiluetaProcedural(rand() * W, rand() * H, 45 + rand() * 115, rand, tok.id + i);
             ctx.fill();
           } else {
             ctx.filter = `blur(${(0.8 + rand() * 2).toFixed(1)}px)`;
             ctx.strokeStyle = colorCromatico(rand, temp, sat, 0.45 + rand() * 0.45, tok.id + i * 7);
-            ctx.lineWidth = 3 + rand() * 12;
-            ctx.lineCap = 'round';
-            ctx.beginPath();
-            ctx.moveTo(rand() * W, rand() * H);
-            ctx.quadraticCurveTo(rand() * W, rand() * H, rand() * W, rand() * H);
-            ctx.stroke();
+            ctx.lineWidth = 3 + rand() * 12; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(rand() * W, rand() * H); ctx.quadraticCurveTo(rand() * W, rand() * H, rand() * W, rand() * H); ctx.stroke();
           }
         }
       } else if (formaActiva === 'figuras') {
-        // Figuras y siluetas de distinta naturaleza sobre veladura suave
-        for (let i = 0; i < 6; i++) {
+        for (let i = 0; i < 5; i++) {
           const tok = tokens[i % tokens.length];
-          ctx.filter = `blur(${Math.round(16 + rand() * 20)}px)`;
+          ctx.filter = `blur(${Math.round(16 + rand() * 22)}px)`;
           ctx.globalCompositeOperation = 'source-over';
           ctx.fillStyle = colorCromatico(rand, temp, sat, 0.25 + rand() * 0.25, tok.id + i * 11);
           trazarManchaOrganica(rand() * W, rand() * H, 120 + rand() * 180, 120 + rand() * 180, 9, rand);
           ctx.fill();
         }
-        for (let f = 0; f < Math.round(6 + (dens / 100) * 10); f++) {
+        for (let f = 0; f < Math.round(7 + (dens / 100) * 12); f++) {
           const tok = tokens[f % tokens.length];
           ctx.save();
-          ctx.filter = `blur(${(1 + rand() * 3).toFixed(1)}px)`;
-          ctx.globalCompositeOperation = rand() > 0.5 ? 'overlay' : 'source-over';
-          ctx.fillStyle = colorCromatico(rand, temp, sat, 0.42 + rand() * 0.45, tok.id + f * 31);
-          ctx.translate(rand() * W, rand() * H);
-          ctx.rotate((rand() - 0.5) * Math.PI);
-          const fr = 40 + rand() * 130;
-          ctx.beginPath();
-          ctx.moveTo(0, -fr);
-          ctx.bezierCurveTo(fr * 0.9, -fr * 0.3, fr * 0.6, fr * 0.9, 0, fr);
-          ctx.bezierCurveTo(-fr * 0.7, fr * 0.8, -fr * 0.9, -fr * 0.2, 0, -fr);
-          ctx.fill();
+          ctx.filter = `blur(${(0.8 + rand() * 3.2).toFixed(1)}px)`;
+          ctx.globalCompositeOperation = rand() > 0.5 ? 'overlay' : (rand() > 0.4 ? 'screen' : 'source-over');
+          ctx.fillStyle = colorCromatico(rand, temp, sat, 0.38 + rand() * 0.45, tok.id + f * 31);
+          ctx.strokeStyle = colorCromatico(rand, temp, sat, 0.72, tok.id + f * 17);
+          ctx.lineWidth = 1.5 + rand() * 3;
+          trazarSiluetaProcedural(rand() * W, rand() * H, 42 + rand() * 135, rand, tok.id + f * 7);
+          if (rand() > 0.25) ctx.fill();
+          if (rand() > 0.55) ctx.stroke();
           ctx.restore();
         }
       } else if (formaActiva === 'rothko') {
-        // Campos flotantes luminosos estilo Mark Rothko con bordes difusos y veladuras superpuestas
-        const bandas = 2 + (tokens[0].id % 2); // 2 o 3 grandes campos
+        const bandas = 2 + (tokens[0].id % 2);
         const margenX = W * (0.07 + rand() * 0.04);
         const anchoCampo = W - margenX * 2;
         let yCursor = H * 0.07;
         const altoDisp = H * 0.86 / bandas;
-
         for (let b = 0; b < bandas; b++) {
           const tok = tokens[b % tokens.length];
           const hCampo = altoDisp * (0.76 + rand() * 0.22);
-          const x = margenX + (rand() - 0.5) * 18;
-          const y = yCursor + b * (altoDisp * 0.04);
+          const x = margenX + (rand() - 0.5) * 18, y = yCursor + b * (altoDisp * 0.04);
           const capas = Math.round(4 + (dens / 100) * 6);
-
           for (let k = 0; k < capas; k++) {
-            const blurPx = 18 + rand() * 26;
-            ctx.filter = `blur(${blurPx}px)`;
+            ctx.filter = `blur(${18 + rand() * 26}px)`;
             ctx.globalCompositeOperation = k === 0 ? 'source-over' : (rand() > 0.5 ? 'screen' : 'soft-light');
             ctx.fillStyle = colorCromatico(rand, temp, sat, 0.26 + rand() * 0.32, tok.id + b * 47 + k * 11);
-            trazarManchaOrganica(
-              x + anchoCampo / 2 + (rand() - 0.5) * 20,
-              y + hCampo / 2 + (rand() - 0.5) * 16,
-              anchoCampo * (0.46 + rand() * 0.08),
-              hCampo * (0.45 + rand() * 0.1),
-              10,
-              rand
-            );
+            trazarManchaOrganica(x + anchoCampo / 2 + (rand() - 0.5) * 20, y + hCampo / 2 + (rand() - 0.5) * 16, anchoCampo * (0.46 + rand() * 0.08), hCampo * (0.45 + rand() * 0.1), 10, rand);
             ctx.fill();
           }
           yCursor += altoDisp;
         }
       } else if (formaActiva === 'organica') {
-        // Abstracción orgánica: manchas fluidas húmedo sobre húmedo y veladuras suaves
         for (let i = 0; i < intensidadCapas * 2; i++) {
           const tok = tokens[i % tokens.length];
           ctx.filter = `blur(${Math.round(8 + rand() * 28)}px)`;
           ctx.globalCompositeOperation = rand() > 0.45 ? 'screen' : 'multiply';
           ctx.fillStyle = colorCromatico(rand, temp, sat, 0.22 + rand() * 0.42, tok.id + i * 17);
-          trazarManchaOrganica(
-            rand() * W,
-            rand() * H,
-            60 + rand() * (160 + temp * 120),
-            60 + rand() * (160 + temp * 120),
-            8 + Math.floor(rand() * 5),
-            rand
-          );
+          trazarManchaOrganica(rand() * W, rand() * H, 60 + rand() * (160 + temp * 120), 60 + rand() * (160 + temp * 120), 8 + Math.floor(rand() * 5), rand);
           ctx.fill();
         }
       } else if (formaActiva === 'geometrica') {
-        // Repertorio geométrico completo y predictivo: puntos, líneas, rectas, triángulos, círculos, elipses, cuadriláteros, polígonos, estrellas y espirales
-        const pasosGeo = intensidadCapas + 10;
-        let prevX = W * 0.5, prevY = H * 0.5;
-        for (let i = 0; i < pasosGeo; i++) {
-          const tok = tokens[i % tokens.length];
-          const tipo = (tok.id + i) % 8; // secuencia predictiva guiada por el token
-          ctx.save();
-          ctx.filter = `blur(${(1 + rand() * 5).toFixed(1)}px)`;
-          ctx.globalCompositeOperation = rand() > 0.45 ? 'overlay' : (rand() > 0.5 ? 'screen' : 'source-over');
-          const fillC = colorCromatico(rand, temp, sat, 0.28 + rand() * 0.44, tok.id + i * 29);
-          const strokeC = colorCromatico(rand, temp, sat, 0.55 + rand() * 0.35, tok.id + i * 43);
-          ctx.fillStyle = fillC;
-          ctx.strokeStyle = strokeC;
-          ctx.lineWidth = 1.5 + rand() * 4.5;
-
-          const cx = rand() * W;
-          const cy = rand() * H;
-          const rad = 45 + rand() * (145 + temp * 80);
-
-          if (tipo === 0) {
-            // Puntos y constelación conectada al nodo anterior
-            ctx.beginPath();
-            ctx.moveTo(prevX, prevY);
-            ctx.lineTo(cx, cy);
-            ctx.stroke();
-            for (let p = 0; p < 5; p++) {
-              ctx.beginPath();
-              ctx.arc(cx + (rand() - 0.5) * 90, cy + (rand() - 0.5) * 90, 3 + rand() * 9, 0, Math.PI * 2);
-              ctx.fill();
-            }
-          } else if (tipo === 1) {
-            // Líneas y rectas secantes / paralelas
-            const ang = ((tok.id % 12) / 12) * Math.PI + (rand() - 0.5) * temp * 0.6;
-            const dx = Math.cos(ang) * W, dy = Math.sin(ang) * W;
-            for (let l = -1; l <= 1; l++) {
-              ctx.beginPath();
-              ctx.moveTo(cx - dx + l * 22, cy - dy + l * 22);
-              ctx.lineTo(cx + dx + l * 22, cy + dy + l * 22);
-              ctx.stroke();
-            }
-          } else if (tipo === 2) {
-            // Círculos, elipses y arcos concéntricos
-            ctx.beginPath();
-            ctx.ellipse(cx, cy, rad, rad * (0.55 + rand() * 0.55), rand() * Math.PI, 0, Math.PI * 2);
-            if (rand() > 0.35) ctx.fill();
-            ctx.beginPath();
-            ctx.arc(cx, cy, rad * 0.7, 0, Math.PI * (0.8 + rand() * 1.2));
-            ctx.stroke();
-          } else if (tipo === 3) {
-            // Triángulos (equiláteros, rectángulos o escalenos)
-            ctx.translate(cx, cy);
-            ctx.rotate(rand() * Math.PI * 2);
-            ctx.beginPath();
-            ctx.moveTo(0, -rad);
-            ctx.lineTo(rad * (0.6 + rand() * 0.6), rad * 0.75);
-            ctx.lineTo(-rad * (0.6 + rand() * 0.6), rad * 0.75);
-            ctx.closePath();
-            ctx.fill();
-            if (rand() > 0.4) ctx.stroke();
-          } else if (tipo === 4) {
-            // Cuadriláteros (cuadrado, rectángulo, rombo o trapecio)
-            ctx.translate(cx, cy);
-            ctx.rotate((rand() - 0.5) * (0.25 + temp * 0.8));
-            const pw = 70 + rand() * 210, ph = 70 + rand() * 210;
-            const sesgo = (rand() - 0.5) * 45;
-            ctx.beginPath();
-            ctx.moveTo(-pw / 2 + sesgo, -ph / 2);
-            ctx.lineTo(pw / 2, -ph / 2);
-            ctx.lineTo(pw / 2 - sesgo, ph / 2);
-            ctx.lineTo(-pw / 2, ph / 2);
-            ctx.closePath();
-            ctx.fill();
-          } else if (tipo === 5) {
-            // Polígonos regulares de 5 a 8 lados (pentágono, hexágono, octágono)
-            const lados = 5 + (tok.id % 4);
-            ctx.translate(cx, cy);
-            ctx.rotate(rand() * Math.PI);
-            ctx.beginPath();
-            for (let v = 0; v < lados; v++) {
-              const a = (Math.PI * 2 / lados) * v;
-              const px = Math.cos(a) * rad, py = Math.sin(a) * rad;
-              if (v === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-            }
-            ctx.closePath();
-            ctx.fill();
-            if (rand() > 0.5) ctx.stroke();
-          } else if (tipo === 6) {
-            // Estrellas geométricas
-            const puntas = 5 + (tok.id % 4);
-            ctx.translate(cx, cy);
-            ctx.rotate(rand() * Math.PI);
-            ctx.beginPath();
-            for (let v = 0; v < puntas * 2; v++) {
-              const a = (Math.PI / puntas) * v;
-              const rEst = v % 2 === 0 ? rad : rad * 0.42;
-              const px = Math.cos(a) * rEst, py = Math.sin(a) * rEst;
-              if (v === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-            }
-            ctx.closePath();
-            if (rand() > 0.4) ctx.fill(); else ctx.stroke();
-          } else {
-            // Espiral geométrica
-            ctx.beginPath();
-            for (let a = 0; a < Math.PI * 6; a += 0.2) {
-              const rEsp = (a / (Math.PI * 6)) * rad;
-              const px = cx + Math.cos(a) * rEsp, py = cy + Math.sin(a) * rEsp;
-              if (a === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-            }
-            ctx.stroke();
-          }
-          prevX = cx; prevY = cy;
-          ctx.restore();
-        }
+        dibujarGeometriaMultidisciplinar(W, H, tokens, rand, temp, sat, dens);
       } else {
-        // Expresionismo gestual: veladuras de fondo + trazos amplios de brocha y salpicaduras de pigmento
         for (let i = 0; i < intensidadCapas; i++) {
           const tok = tokens[i % tokens.length];
           ctx.filter = `blur(${Math.round(14 + rand() * 24)}px)`;
@@ -1824,318 +959,45 @@
           trazarManchaOrganica(rand() * W, rand() * H, 100 + rand() * 190, 70 + rand() * 160, 7, rand);
           ctx.fill();
         }
-        // Trazos de brocha orgánicos con múltiples cerdas
         for (let t = 0; t < Math.round(8 + temp * 14); t++) {
           const tok = tokens[t % tokens.length];
           ctx.filter = `blur(${(0.8 + rand() * 2.5).toFixed(1)}px)`;
           ctx.globalCompositeOperation = rand() > 0.4 ? 'source-over' : 'overlay';
-          const x0 = rand() * W, y0 = rand() * H;
-          const x1 = rand() * W, y1 = rand() * H;
-          const x2 = rand() * W, y2 = rand() * H;
+          const x0 = rand() * W, y0 = rand() * H, x1 = rand() * W, y1 = rand() * H, x2 = rand() * W, y2 = rand() * H;
           const cerdas = 4 + Math.floor(rand() * 5);
           for (let c = 0; c < cerdas; c++) {
             const off = (c - cerdas / 2) * (3 + rand() * 5);
             ctx.strokeStyle = colorCromatico(rand, temp, sat, 0.35 + rand() * 0.5, tok.id + c * 7);
-            ctx.lineWidth = 2 + rand() * 10;
-            ctx.lineCap = 'round';
-            ctx.beginPath();
-            ctx.moveTo(x0 + off, y0 + off);
-            ctx.quadraticCurveTo(x1 + off * 1.3, y1 - off, x2 + off, y2 + off);
-            ctx.stroke();
+            ctx.lineWidth = 2 + rand() * 10; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(x0 + off, y0 + off); ctx.quadraticCurveTo(x1 + off * 1.3, y1 - off, x2 + off, y2 + off); ctx.stroke();
           }
-          // Salpicaduras sutiles de pigmento
           if (rand() > 0.45) {
             ctx.fillStyle = colorCromatico(rand, temp, sat, 0.5 + rand() * 0.4, tok.id + 50);
             for (let p = 0; p < 6; p++) {
-              ctx.beginPath();
-              ctx.arc(x1 + (rand() - 0.5) * 90, y1 + (rand() - 0.5) * 90, 1.2 + rand() * 4.5, 0, Math.PI * 2);
-              ctx.fill();
+              ctx.beginPath(); ctx.arc(x1 + (rand() - 0.5) * 90, y1 + (rand() - 0.5) * 90, 1.2 + rand() * 4.5, 0, Math.PI * 2); ctx.fill();
             }
           }
         }
       }
 
-      // Textura de grano y lino sobre toda la pintura
       ctx.filter = 'none';
       ctx.globalCompositeOperation = 'overlay';
-      ctx.globalAlpha = 0.38;
-      const pat = ctx.createPattern(obtenerGrano(W, H), 'repeat');
-      if (pat) {
-        ctx.fillStyle = pat;
-        ctx.fillRect(0, 0, W, H);
-      }
+      ctx.globalAlpha = 0.36;
+      const pat = ctx.createPattern(obtenerGrano(), 'repeat');
+      if (pat) { ctx.fillStyle = pat; ctx.fillRect(0, 0, W, H); }
       ctx.restore();
 
       ficha.textContent = 'Lenguaje: ' + formaActiva + ' · T=' + temp.toFixed(2) + ' · saturación ' + sat + '% · semilla #' + seed;
     }
 
-    function ejecutar(texto, forzarNuevaSemilla = true, aplicarEmocion = true) {
+    function ejecutar(texto, forzarNuevaSemilla = true, aplicarDiccionario = true) {
       const tokens = tokenizar(texto);
-      const emo = aplicarEmocion ? detectarEmocion(texto) : null;
+      const emo = aplicarDiccionario ? detectarTermino(texto) : null;
       if (emo) {
         tempInput.value = emo.temp.toFixed(2);
         satInput.value = String(emo.sat);
-        if (formaActiva !== 'hibrido') {
-          formaActiva = emo.forma;
-          document.querySelectorAll('.forma-btn').forEach(b => {
-            b.classList.toggle('activo', b.dataset.forma === formaActiva);
-          });
-        }
-        // Generador literario (poema / relato corto o minificción de ~450-500 palabras) basado en la imagen actual
-    const btnPoema = document.getElementById('btn-poema');
-    const btnRelato = document.getElementById('btn-relato');
-    const btnCadaver = document.getElementById('btn-cadaver');
-    const textoCaja = document.getElementById('texto-gen-caja');
-    const textoTitulo = document.getElementById('texto-gen-titulo');
-    const textoMeta = document.getElementById('texto-gen-meta');
-    const textoCuerpo = document.getElementById('texto-gen-cuerpo');
-    const btnCopiarTexto = document.getElementById('btn-copiar-texto');
-    const btnBajarTxt = document.getElementById('btn-bajar-txt');
-
-    function rgbAHsl(r, g, b) {
-      r /= 255; g /= 255; b /= 255;
-      const max = Math.max(r, g, b), min = Math.min(r, g, b);
-      let h = 0, s = 0, l = (max + min) / 2;
-      if (max !== min) {
-        const d = max - min;
-        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-        if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
-        else if (max === g) h = ((b - r) / d + 2) / 6;
-        else h = ((r - g) / d + 4) / 6;
+        actualizarEtiquetasPanel();
       }
-      return { h: Math.round(h * 360), s: Math.round(s * 100), l: Math.round(l * 100) };
-    }
-
-    function nombrarColor(hsl) {
-      if (hsl.l < 16) return 'negro abisal';
-      if (hsl.l > 86 && hsl.s < 25) return 'blanco hueso';
-      if (hsl.s < 16) return hsl.l > 55 ? 'gris ceniza' : 'grafito húmedo';
-      const h = hsl.h;
-      if (h < 18 || h >= 342) return hsl.l < 42 ? 'carmín profundo' : 'rojo encendido';
-      if (h < 45) return hsl.l > 55 ? 'ámbar luminoso' : 'terracota';
-      if (h < 70) return 'ocre dorado';
-      if (h < 155) return hsl.l < 42 ? 'verde musgo' : 'verde savia';
-      if (h < 205) return 'cian de agua';
-      if (h < 255) return hsl.l < 38 ? 'azul nocturno' : 'azul cobalto';
-      if (h < 295) return 'índigo violeta';
-      return 'magenta velado';
-    }
-
-    function muestrearColoresLienzo() {
-      const W = canvas.width, H = canvas.height;
-      const pts = [[0.2, 0.2], [0.5, 0.25], [0.8, 0.2], [0.25, 0.5], [0.5, 0.5], [0.75, 0.5], [0.2, 0.8], [0.5, 0.78], [0.8, 0.8]];
-      const nombres = [];
-      for (const [px, py] of pts) {
-        const d = ctx.getImageData(Math.floor(W * px), Math.floor(H * py), 1, 1).data;
-        const nombre = nombrarColor(rgbAHsl(d[0], d[1], d[2]));
-        if (!nombres.includes(nombre)) nombres.push(nombre);
-      }
-      return nombres.length >= 2 ? nombres : ['tinta oscura', 'ceniza clara', 'carmín'];
-    }
-
-    function elegir(arr, r) {
-      return arr[Math.floor(r() * arr.length)];
-    }
-
-    function contextoObra() {
-      const tokens = tokenizar(ultimoPrompt || 'archivo');
-      const colores = muestrearColoresLienzo();
-      const temp = parseFloat(tempInput.value);
-      const clima = temp <= 0.35 ? 'frío' : (temp <= 0.65 ? 'templado' : 'cálido');
-      const lenguajes = {
-        hibrido: 'mezcla híbrida de veladuras, trazos y figuras',
-        rothko: 'campos cromáticos en veladura',
-        organica: 'manchas orgánicas húmedo sobre húmedo',
-        geometrica: 'planos geométricos traslúcidos',
-        gestual: 'trazos gestuales y salpicaduras',
-        figuras: 'siluetas y figuras suspendidas'
-      };
-      return {
-        palabra: ultimoPrompt || 'archivo',
-        tokens,
-        colores,
-        temp,
-        clima,
-        lenguaje: lenguajes[formaActiva] || formaActiva,
-        tieneImg: Boolean(imagenBase),
-        tieneAudio: Boolean(audioEl && !audioEl.paused)
-      };
-    }
-
-    function generarTextoLiterario(tipo) {
-      const ctxObra = contextoObra();
-      const rand = crearPRNG((ultimaSemilla + Math.floor(Math.random() * 99991)) >>> 0);
-      const c1 = ctxObra.colores[0];
-      const c2 = ctxObra.colores[1] || c1;
-      const c3 = ctxObra.colores[2] || c1;
-      const tokStr = ctxObra.tokens.map(t => `${t.texto} (#${t.id})`).join(', ');
-      const origenImg = ctxObra.tieneImg ? 'sobre la huella de una fotografía incorporada' : 'desde el lino vacío de la memoria digital';
-      const origenAudio = ctxObra.tieneAudio ? 'al pulso de un sonido que altera cada trazo' : 'en el silencio calculado de la máquina';
-
-      let titulo = '';
-      let texto = '';
-
-      if (tipo === 'cadaver') {
-        titulo = elegir([
-          `Cadáver exquisito · #${ultimaSemilla}`,
-          `Pliegue surrealista sobre "${ctxObra.palabra}"`,
-          `Mesa de montaje #${ultimaSemilla}`
-        ], rand);
-        const sujetos = [
-          `Un reloj de ${c1}`,
-          `La sombra líquida de "${ctxObra.palabra}"`,
-          `Un archivo sin párpados`,
-          `El triángulo dormido del ${c2}`,
-          `Una escalera de sal y ${c3}`,
-          `El espejo que recuerda otra temperatura`
-        ];
-        const verbos = [
-          `desdobla en silencio`,
-          `mastica con paciencia`,
-          `atraviesa sin permiso`,
-          `bautiza con ceniza`,
-          `intercambia de lugar con`,
-          `cose con hilo de cobre`
-        ];
-        const objetos = [
-          `la garganta de un mapa antiguo`,
-          `siete pájaros de grafito húmedo`,
-          `el eco de una fotografía sin fecha`,
-          `un mar doblado dentro de un sobre`,
-          `la espiral secreta del token #${ctxObra.tokens[0].id}`,
-          `una ventana abierta hacia la lluvia inversa`
-        ];
-        const cierresSur = [
-          `mientras ${c2} aprende a pronunciar su propio nombre al revés.`,
-          `bajo la mirada distraída de un faro que solo alumbra hacia adentro.`,
-          `y nadie recuerda qué mano dobló primero el papel.`,
-          `justo antes de que la semilla #${ultimaSemilla} vuelva a cambiar de rostro.`
-        ];
-        const pliegues = [];
-        const numPliegues = 6;
-        for (let p = 0; p < numPliegues; p++) {
-          const s = elegir(sujetos, rand);
-          const v = elegir(verbos, rand);
-          const o = elegir(objetos, rand);
-          const fin = p === numPliegues - 1 ? '\n' + elegir(cierresSur, rand) : '';
-          pliegues.push(`Pliegue ${p + 1} · ${s} ${v} ${o}${fin}`);
-        }
-        texto = pliegues.join('\n\n');
-      } else if (tipo === 'poema') {
-        titulo = elegir([
-          `Poema para "${ctxObra.palabra}"`,
-          `Constelación en ${c1}`,
-          `Variación #${ultimaSemilla}: ${ctxObra.palabra}`
-        ], rand);
-
-        const aperturas = [
-          `Al principio fue solo una palabra: "${ctxObra.palabra}",\npartida en sílabas numéricas (${tokStr})\ncomo quien rasga una carta antes de arrojarla al agua.`,
-          `No hubo pincel ni tela, sino un cálculo breve\nque tradujo "${ctxObra.palabra}" en ${c1} y ${c2},\n${origenImg}.`
-        ];
-        const estrofas = [
-          `En la temperatura ${ctxObra.clima} de esta hora (T=${ctxObra.temp.toFixed(2)}),\nla superficie respira como ${ctxObra.lenguaje};\nlo que parecía fijo tiembla entre ${c1} y ${c3},\ny un borde incierto borra el nombre de las cosas.`,
-          `Cada fragmento conserva una probabilidad mínima:\nla máquina duda entre repetir el archivo\no abrir una grieta de ${c2} en mitad del cuadro,\n${origenAudio}.`,
-          `Quien mira no descifra un código: reconoce un gesto.\nDebajo del grano, "${ctxObra.palabra}" insiste sin pronunciarse,\ncomo una imagen superviviente que cambia de piel\ncada vez que la semilla vuelve a empezar en #${ultimaSemilla}.`
-        ];
-        const cierres = [
-          `Nada queda quieto en este palimpsesto:\nlo que el ojo retiene es apenas la estela del color\nantes de la próxima iteración.`,
-          `Guardamos la lámina antes de que se disuelva:\nun instante de ${c1} sobre ${c2},\nfirmado por el azar y por la mano que preguntó.`
-        ];
-        texto = [elegir(aperturas, rand), ...estrofas.sort(() => rand() - 0.5), elegir(cierres, rand)].join('\n\n');
-      } else {
-        titulo = elegir([
-          `Relato de la semilla #${ultimaSemilla}`,
-          `Minificción en ${c1} y ${c2}`,
-          `Crónica breve de "${ctxObra.palabra}"`
-        ], rand);
-
-        const p1 = `Todo comenzó cuando alguien escribió "${ctxObra.palabra}" frente a una pantalla en blanco para ver qué devolvía el sistema. En un instante, la máquina partió aquella entrada en piezas mínimas (${tokStr}) y las arrojó sobre un plano ${ctxObra.clima}, ${origenImg}. Lo que apareció en pantalla fue una superficie inquieta donde el ${c1} se superponía al ${c2} como en un palimpsesto antiguo.`;
-
-        const p2 = elegir([
-          `Quien observaba el lienzo recordó un archivo olvidado: documentos doblados por la humedad, fotografías de prensa sin pie de foto, márgenes anotados con lápiz rojo. Aquí la materia era luz modulada como ${ctxObra.lenguaje}. Con la temperatura marcada en ${ctxObra.temp.toFixed(2)}, cada capa negociaba entre el cálculo estadístico y el accidente.`,
-          `En el taller costaba distinguir qué parte del gesto venía de la máquina y qué parte de la memoria de quien miraba. A medida que el ${c3} ganaba terreno sobre el ${c1}, la composición tomaba el ritmo de ${ctxObra.lenguaje}, con veladuras cercanas a viejas placas de laboratorio o a una pintura inacabada.`
-        ], rand);
-
-        const p3 = `Durante años se entrenó a los modelos pidiéndoles que reconocieran semáforos, puentes o letras borrosas en pruebas CAPTCHA. Aquella noche el ejercicio buscaba lo contrario: dejar que "${ctxObra.palabra}" desordenara la geometría previsible del algoritmo. ${ctxObra.tieneAudio ? 'Cada vibración del audio empujaba el color hacia bordes inesperados, haciendo que la escena respirara con el sonido.' : 'Bastaba mover apenas el regulador térmico para que la atmósfera virara del recogimiento hacia una energía más viva.'}`;
-
-        const p4 = elegir([
-          `En una segunda lectura, los rastros de ${c2} formaban un mapa sin coordenadas. Señalaban un estado afectivo: la distancia entre lo que se nombra y lo que apenas se intuye. Como en las mesas de montaje donde las imágenes dialogan sin cronología, la pieza número #${ultimaSemilla} reunía fragmentos dispersos para dejar una pregunta abierta.`,
-          `Al acercarse al borde del cuadro, el grano revelaba zonas de indecisión: allí donde el ${c1} tocaba al ${c3}, la forma perdía contorno y se volvía atmósfera. Resultaba difícil decidir si aquel encuentro borraba la figura previa o daba paso a otra distinta.`
-        ], rand);
-
-        const p5 = `Antes de cerrar la sesión, el autor guardó aquella versión como quien sella un cuaderno de campo. Sabía que, si volvía a escribir "${ctxObra.palabra}" al día siguiente, la máquina entregaría otra constelación irrepetible, otro cruce de ${c1} y ${c2}, otra manera de recordarnos que incluso dentro del cálculo habita una forma frágil de invención.`;
-
-        texto = [p1, p2, p3, p4, p5].join('\n\n');
-      }
-
-      const palabras = texto.trim().split(/\s+/).filter(Boolean).length;
-      textoTitulo.textContent = titulo;
-      textoMeta.textContent = `${palabras} palabras`;
-      textoCuerpo.textContent = texto;
-      textoCaja.classList.add('visible');
-    }
-
-    btnPoema.addEventListener('click', () => generarTextoLiterario('poema'));
-    btnRelato.addEventListener('click', () => generarTextoLiterario('relato'));
-    btnCadaver.addEventListener('click', () => generarTextoLiterario('cadaver'));
-
-    btnCopiarTexto.addEventListener('click', async () => {
-      if (!textoCuerpo.textContent) return;
-      try {
-        await navigator.clipboard.writeText(textoTitulo.textContent + '\n\n' + textoCuerpo.textContent);
-        btnCopiarTexto.textContent = '¡Copiado!';
-        setTimeout(() => { btnCopiarTexto.textContent = 'Copiar texto'; }, 1800);
-      } catch (_) {}
-    });
-
-    btnBajarTxt.addEventListener('click', () => {
-      if (!textoCuerpo.textContent) return;
-      const contenido = textoTitulo.textContent + '\n\n' + textoCuerpo.textContent + '\n';
-      const blob = new Blob([contenido], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.download = 'atlas-iconoclash-texto-' + ultimaSemilla + '.txt';
-      a.href = url;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
-    });
-
-    // Geolocalización de Google Maps (lat, lng o URL con @lat,lng)
-    const geoInput = document.getElementById('geo-input');
-    const btnGeoGenerar = document.getElementById('btn-geo-generar');
-    const geoEstado = document.getElementById('geo-estado');
-    let ultimaGeo = '';
-
-    function parsearCoordenadas(raw) {
-      const m = raw.match(/(-?\d{1,2}(?:\.\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:\.\d+)?)/);
-      if (!m) return null;
-      const lat = parseFloat(m[1]);
-      const lng = parseFloat(m[2]);
-      if (Number.isNaN(lat) || Number.isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
-      return { lat, lng };
-    }
-
-    btnGeoGenerar.addEventListener('click', () => {
-      const coords = parsearCoordenadas(geoInput.value.trim());
-      if (!coords) {
-        geoEstado.innerHTML = 'Coordenadas no válidas · usa formato <code>5.5353, -73.3678</code>';
-        return;
-      }
-      // Latitud cercana al ecuador -> más cálida; latitudes altas -> más frías
-      const calidez = Math.max(0.12, Math.min(0.92, 0.90 - (Math.abs(coords.lat) / 90) * 0.78));
-      tempInput.value = calidez.toFixed(2);
-      satInput.value = String(Math.round(55 + (Math.abs(coords.lng) % 45)));
-      actualizarEtiquetasPanel();
-
-      const etiquetaGeo = `${coords.lat.toFixed(4)}, ${coords.lng.toFixed(4)}`;
-      ultimaGeo = etiquetaGeo;
-      geoEstado.innerHTML = 'Coordenadas activas: <strong>' + etiquetaGeo + '</strong> · temperatura modulada por latitud';
-      ejecutar('coordenadas ' + etiquetaGeo, true, false);
-    });
-
-    actualizarEtiquetasPanel();
-      }
-
       const base = tokens.reduce((acc, t) => acc + t.id, 0);
       const seed = forzarNuevaSemilla ? (base + Math.floor(Math.random() * 99999)) : base;
       ultimoPrompt = texto;
@@ -2150,8 +1012,8 @@
       const mBot = document.createElement('div');
       mBot.className = 'msg';
       const tokHtml = tokens.map(t => `<span class="tok"><b>${t.texto}</b><small>#${t.id}</small></span>`).join('');
-      const notaEmo = emo ? ` · relación afectiva: <em>${emo.etiqueta}</em>` : '';
-      mBot.innerHTML = `<span class="msg-rol">Máquina (tokens → composición)</span><div class="msg-txt"><strong>${tokens.length}</strong> token(s) · T=${parseFloat(tempInput.value).toFixed(2)} · semilla <code>${seed}</code>${notaEmo}<div class="tokens">${tokHtml}</div></div>`;
+      const nota = emo ? ` · clima: <em>${emo.etiqueta}</em>` : '';
+      mBot.innerHTML = `<span class="msg-rol">Máquina (tokens → obra)</span><div class="msg-txt"><strong>${tokens.length}</strong> token(s) · T=${parseFloat(tempInput.value).toFixed(2)} · semilla <code>${seed}</code>${nota}<div class="tokens">${tokHtml}</div></div>`;
       log.appendChild(mBot);
       log.scrollTop = log.scrollHeight;
 
@@ -2168,18 +1030,13 @@
       input.value = '';
     });
 
-    const btnAzar = document.getElementById('btn-azar');
-    if (btnAzar) {
-      btnAzar.addEventListener('click', () => {
-        const grupo = LEXICO_EMOCIONAL[Math.floor(Math.random() * LEXICO_EMOCIONAL.length)];
-        const termino = grupo.muestras[Math.floor(Math.random() * grupo.muestras.length)];
-        ejecutar(termino, true, true);
-      });
-    }
-
-    btnIterar.addEventListener('click', () => {
-      if (ultimoPrompt) ejecutar(ultimoPrompt, true, false);
+    document.getElementById('btn-azar').addEventListener('click', () => {
+      const grupo = LEXICO_EMOCIONAL[Math.floor(Math.random() * LEXICO_EMOCIONAL.length)];
+      const termino = grupo.muestras[Math.floor(Math.random() * grupo.muestras.length)];
+      ejecutar(termino, true, true);
     });
+
+    btnIterar.addEventListener('click', () => { if (ultimoPrompt) ejecutar(ultimoPrompt, true, false); });
 
     btnDescargar.addEventListener('click', () => {
       const a = document.createElement('a');
@@ -2188,7 +1045,7 @@
       a.click();
     });
 
-    // Audio reactivo + mini editor de sonido (Web Audio API) + movimiento y grabación .webm
+    // Audio reactivo + editor de sonido + video .webm
     const audioInput = document.getElementById('archivo-audio');
     const btnAudioSubir = document.getElementById('btn-audio-subir');
     const btnAudioPlay = document.getElementById('btn-audio-play');
@@ -2203,65 +1060,26 @@
     const btnAnimar = document.getElementById('btn-animar');
     const btnGrabar = document.getElementById('btn-grabar');
 
-    let audioEl = null;
-    let audioCtx = null;
-    let analyser = null;
-    let filtroNode = null;
-    let gainNode = null;
-    let audioData = null;
-    let audioRaf = null;
-    let animRaf = null;
-    let animando = false;
-    let ultimoFrameMs = 0;
-    let recorder = null;
-    let chunksVideo = [];
+    let audioEl = null, audioCtx = null, analyser = null, filtroNode = null, gainNode = null, audioData = null;
+    let audioRaf = null, animRaf = null, animando = false, ultimoFrameMs = 0, recorder = null, chunksVideo = [];
 
     function aplicarEditorAudio() {
-      const vel = parseFloat(audioVelInput.value);
-      const fil = parseInt(audioFiltroInput.value, 10);
-      const sens = parseFloat(audioSensInput.value);
+      const vel = parseFloat(audioVelInput.value), fil = parseInt(audioFiltroInput.value, 10), sens = parseFloat(audioSensInput.value);
       valVel.textContent = vel.toFixed(2).replace(/\.00$/, '.0') + '×';
       valSens.textContent = sens.toFixed(1) + '×';
-      if (fil < -15) valFiltro.textContent = 'Graves';
-      else if (fil > 15) valFiltro.textContent = 'Agudos';
-      else valFiltro.textContent = 'Neutro';
-
+      valFiltro.textContent = fil < -15 ? 'Graves' : (fil > 15 ? 'Agudos' : 'Neutro');
       if (audioEl) audioEl.playbackRate = vel;
       if (filtroNode && audioCtx) {
-        if (fil < -15) {
-          filtroNode.type = 'lowpass';
-          filtroNode.frequency.setValueAtTime(Math.max(220, 2600 + fil * 22), audioCtx.currentTime);
-        } else if (fil > 15) {
-          filtroNode.type = 'highpass';
-          filtroNode.frequency.setValueAtTime(120 + fil * 14, audioCtx.currentTime);
-        } else {
-          filtroNode.type = 'allpass';
-        }
+        if (fil < -15) { filtroNode.type = 'lowpass'; filtroNode.frequency.setValueAtTime(Math.max(220, 2600 + fil * 22), audioCtx.currentTime); }
+        else if (fil > 15) { filtroNode.type = 'highpass'; filtroNode.frequency.setValueAtTime(120 + fil * 14, audioCtx.currentTime); }
+        else filtroNode.type = 'allpass';
       }
-      if (gainNode && audioCtx) {
-        gainNode.gain.setValueAtTime(Math.min(1.6, 0.7 + sens * 0.35), audioCtx.currentTime);
-      }
+      if (gainNode && audioCtx) gainNode.gain.setValueAtTime(Math.min(1.6, 0.7 + sens * 0.35), audioCtx.currentTime);
     }
+    [audioVelInput, audioFiltroInput, audioSensInput].forEach(el => el.addEventListener('input', aplicarEditorAudio));
 
-    [audioVelInput, audioFiltroInput, audioSensInput].forEach(el => {
-      el.addEventListener('input', aplicarEditorAudio);
-    });
-
-    function detenerBucleAudio() {
-      if (audioRaf) {
-        cancelAnimationFrame(audioRaf);
-        audioRaf = null;
-      }
-    }
-
-    function detenerAnimacionLibre() {
-      animando = false;
-      btnAnimar.textContent = 'Animar movimiento';
-      if (animRaf) {
-        cancelAnimationFrame(animRaf);
-        animRaf = null;
-      }
-    }
+    function detenerBucleAudio() { if (audioRaf) { cancelAnimationFrame(audioRaf); audioRaf = null; } }
+    function detenerAnimacionLibre() { animando = false; btnAnimar.textContent = 'Animar'; if (animRaf) { cancelAnimationFrame(animRaf); animRaf = null; } }
 
     function bucleAnimacionLibre(ahora) {
       if (!animando) return;
@@ -2275,35 +1093,18 @@
     }
 
     btnAnimar.addEventListener('click', () => {
-      if (animando) {
-        detenerAnimacionLibre();
-      } else {
-        if (audioEl && !audioEl.paused) {
-          audioEl.pause();
-          detenerBucleAudio();
-          btnAudioPlay.textContent = 'Reproducir';
-        }
-        animando = true;
-        btnAnimar.textContent = 'Pausar movimiento';
-        ultimoFrameMs = 0;
-        animRaf = requestAnimationFrame(bucleAnimacionLibre);
+      if (animando) detenerAnimacionLibre();
+      else {
+        if (audioEl && !audioEl.paused) { audioEl.pause(); detenerBucleAudio(); btnAudioPlay.textContent = 'Reproducir'; }
+        animando = true; btnAnimar.textContent = 'Pausar'; ultimoFrameMs = 0; animRaf = requestAnimationFrame(bucleAnimacionLibre);
       }
     });
 
     btnGrabar.addEventListener('click', () => {
-      if (recorder && recorder.state === 'recording') {
-        recorder.stop();
-        return;
-      }
-      if (!canvas.captureStream || typeof MediaRecorder === 'undefined') {
-        ficha.textContent = 'Tu navegador no soporta grabación directa de video desde canvas.';
-        return;
-      }
+      if (recorder && recorder.state === 'recording') { recorder.stop(); return; }
+      if (!canvas.captureStream || typeof MediaRecorder === 'undefined') { ficha.textContent = 'Tu navegador no soporta grabación directa de video desde canvas.'; return; }
       if (!animando && (!audioEl || audioEl.paused)) {
-        animando = true;
-        btnAnimar.textContent = 'Pausar movimiento';
-        ultimoFrameMs = 0;
-        animRaf = requestAnimationFrame(bucleAnimacionLibre);
+        animando = true; btnAnimar.textContent = 'Pausar'; ultimoFrameMs = 0; animRaf = requestAnimationFrame(bucleAnimacionLibre);
       }
       chunksVideo = [];
       const stream = canvas.captureStream(12);
@@ -2313,373 +1114,87 @@
       recorder.onstop = () => {
         const blob = new Blob(chunksVideo, { type: 'video/webm' });
         const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.download = 'atlas-iconoclash-' + formaActiva + '-' + ultimaSemilla + '.webm';
-        a.href = url;
-        a.click();
+        const a = document.createElement('a'); a.download = 'atlas-iconoclash-' + formaActiva + '-' + ultimaSemilla + '.webm'; a.href = url; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 5000);
         btnGrabar.textContent = 'Grabar video (.webm)';
         ficha.textContent = 'Video .webm descargado.';
       };
       recorder.start();
       btnGrabar.textContent = 'Detener grabación';
-      ficha.textContent = 'Grabando movimiento en curso… pulsa "Detener grabación" para descargar el .webm.';
+      ficha.textContent = 'Grabando movimiento… pulsa "Detener grabación" para descargar el .webm.';
     });
 
     function bucleAudio(ahora) {
-      if (!audioEl || audioEl.paused || audioEl.ended) {
-        detenerBucleAudio();
-        btnAudioPlay.textContent = 'Reproducir';
-        return;
-      }
+      if (!audioEl || audioEl.paused || audioEl.ended) { detenerBucleAudio(); btnAudioPlay.textContent = 'Reproducir'; return; }
       audioRaf = requestAnimationFrame(bucleAudio);
       if (ahora - ultimoFrameMs < 95) return;
       ultimoFrameMs = ahora;
-
       analyser.getByteFrequencyData(audioData);
-      const len = audioData.length;
+      const len = audioData.length, corte = Math.floor(len * 0.28);
       let suma = 0, graves = 0, agudos = 0;
-      const corte = Math.floor(len * 0.28);
-      for (let i = 0; i < len; i++) {
-        const v = audioData[i] / 255;
-        suma += v;
-        if (i < corte) graves += v;
-        else agudos += v;
-      }
+      for (let i = 0; i < len; i++) { const v = audioData[i] / 255; suma += v; if (i < corte) graves += v; else agudos += v; }
       const sens = parseFloat(audioSensInput.value);
       const intensidad = Math.min(1, (suma / len) * sens);
-      const promGraves = graves / corte;
-      const promAgudos = agudos / Math.max(1, len - corte);
+      const promGraves = graves / corte, promAgudos = agudos / Math.max(1, len - corte);
       const brillo = Math.max(-0.35, Math.min(0.45, (promAgudos - promGraves) * 1.4 * sens));
-
-      const tMod = Math.max(0.05, Math.min(1.0, 0.45 + brillo + intensidad * 0.35));
-      const satMod = Math.max(20, Math.min(100, Math.round(45 + intensidad * 65)));
-      const densMod = Math.max(25, Math.min(100, Math.round(35 + intensidad * 75)));
-
-      tempInput.value = tMod.toFixed(2);
-      satInput.value = String(satMod);
-      densInput.value = String(densMod);
-      // Generador literario (poema / relato corto o minificción de ~450-500 palabras) basado en la imagen actual
-    const btnPoema = document.getElementById('btn-poema');
-    const btnRelato = document.getElementById('btn-relato');
-    const btnCadaver = document.getElementById('btn-cadaver');
-    const textoCaja = document.getElementById('texto-gen-caja');
-    const textoTitulo = document.getElementById('texto-gen-titulo');
-    const textoMeta = document.getElementById('texto-gen-meta');
-    const textoCuerpo = document.getElementById('texto-gen-cuerpo');
-    const btnCopiarTexto = document.getElementById('btn-copiar-texto');
-    const btnBajarTxt = document.getElementById('btn-bajar-txt');
-
-    function rgbAHsl(r, g, b) {
-      r /= 255; g /= 255; b /= 255;
-      const max = Math.max(r, g, b), min = Math.min(r, g, b);
-      let h = 0, s = 0, l = (max + min) / 2;
-      if (max !== min) {
-        const d = max - min;
-        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-        if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
-        else if (max === g) h = ((b - r) / d + 2) / 6;
-        else h = ((r - g) / d + 4) / 6;
-      }
-      return { h: Math.round(h * 360), s: Math.round(s * 100), l: Math.round(l * 100) };
-    }
-
-    function nombrarColor(hsl) {
-      if (hsl.l < 16) return 'negro abisal';
-      if (hsl.l > 86 && hsl.s < 25) return 'blanco hueso';
-      if (hsl.s < 16) return hsl.l > 55 ? 'gris ceniza' : 'grafito húmedo';
-      const h = hsl.h;
-      if (h < 18 || h >= 342) return hsl.l < 42 ? 'carmín profundo' : 'rojo encendido';
-      if (h < 45) return hsl.l > 55 ? 'ámbar luminoso' : 'terracota';
-      if (h < 70) return 'ocre dorado';
-      if (h < 155) return hsl.l < 42 ? 'verde musgo' : 'verde savia';
-      if (h < 205) return 'cian de agua';
-      if (h < 255) return hsl.l < 38 ? 'azul nocturno' : 'azul cobalto';
-      if (h < 295) return 'índigo violeta';
-      return 'magenta velado';
-    }
-
-    function muestrearColoresLienzo() {
-      const W = canvas.width, H = canvas.height;
-      const pts = [[0.2, 0.2], [0.5, 0.25], [0.8, 0.2], [0.25, 0.5], [0.5, 0.5], [0.75, 0.5], [0.2, 0.8], [0.5, 0.78], [0.8, 0.8]];
-      const nombres = [];
-      for (const [px, py] of pts) {
-        const d = ctx.getImageData(Math.floor(W * px), Math.floor(H * py), 1, 1).data;
-        const nombre = nombrarColor(rgbAHsl(d[0], d[1], d[2]));
-        if (!nombres.includes(nombre)) nombres.push(nombre);
-      }
-      return nombres.length >= 2 ? nombres : ['tinta oscura', 'ceniza clara', 'carmín'];
-    }
-
-    function elegir(arr, r) {
-      return arr[Math.floor(r() * arr.length)];
-    }
-
-    function contextoObra() {
-      const tokens = tokenizar(ultimoPrompt || 'archivo');
-      const colores = muestrearColoresLienzo();
-      const temp = parseFloat(tempInput.value);
-      const clima = temp <= 0.35 ? 'frío' : (temp <= 0.65 ? 'templado' : 'cálido');
-      const lenguajes = {
-        hibrido: 'mezcla híbrida de veladuras, trazos y figuras',
-        rothko: 'campos cromáticos en veladura',
-        organica: 'manchas orgánicas húmedo sobre húmedo',
-        geometrica: 'planos geométricos traslúcidos',
-        gestual: 'trazos gestuales y salpicaduras',
-        figuras: 'siluetas y figuras suspendidas'
-      };
-      return {
-        palabra: ultimoPrompt || 'archivo',
-        tokens,
-        colores,
-        temp,
-        clima,
-        lenguaje: lenguajes[formaActiva] || formaActiva,
-        tieneImg: Boolean(imagenBase),
-        tieneAudio: Boolean(audioEl && !audioEl.paused)
-      };
-    }
-
-    function generarTextoLiterario(tipo) {
-      const ctxObra = contextoObra();
-      const rand = crearPRNG((ultimaSemilla + Math.floor(Math.random() * 99991)) >>> 0);
-      const c1 = ctxObra.colores[0];
-      const c2 = ctxObra.colores[1] || c1;
-      const c3 = ctxObra.colores[2] || c1;
-      const tokStr = ctxObra.tokens.map(t => `${t.texto} (#${t.id})`).join(', ');
-      const origenImg = ctxObra.tieneImg ? 'sobre la huella de una fotografía incorporada' : 'desde el lino vacío de la memoria digital';
-      const origenAudio = ctxObra.tieneAudio ? 'al pulso de un sonido que altera cada trazo' : 'en el silencio calculado de la máquina';
-
-      let titulo = '';
-      let texto = '';
-
-      if (tipo === 'cadaver') {
-        titulo = elegir([
-          `Cadáver exquisito · #${ultimaSemilla}`,
-          `Pliegue surrealista sobre "${ctxObra.palabra}"`,
-          `Mesa de montaje #${ultimaSemilla}`
-        ], rand);
-        const sujetos = [
-          `Un reloj de ${c1}`,
-          `La sombra líquida de "${ctxObra.palabra}"`,
-          `Un archivo sin párpados`,
-          `El triángulo dormido del ${c2}`,
-          `Una escalera de sal y ${c3}`,
-          `El espejo que recuerda otra temperatura`
-        ];
-        const verbos = [
-          `desdobla en silencio`,
-          `mastica con paciencia`,
-          `atraviesa sin permiso`,
-          `bautiza con ceniza`,
-          `intercambia de lugar con`,
-          `cose con hilo de cobre`
-        ];
-        const objetos = [
-          `la garganta de un mapa antiguo`,
-          `siete pájaros de grafito húmedo`,
-          `el eco de una fotografía sin fecha`,
-          `un mar doblado dentro de un sobre`,
-          `la espiral secreta del token #${ctxObra.tokens[0].id}`,
-          `una ventana abierta hacia la lluvia inversa`
-        ];
-        const cierresSur = [
-          `mientras ${c2} aprende a pronunciar su propio nombre al revés.`,
-          `bajo la mirada distraída de un faro que solo alumbra hacia adentro.`,
-          `y nadie recuerda qué mano dobló primero el papel.`,
-          `justo antes de que la semilla #${ultimaSemilla} vuelva a cambiar de rostro.`
-        ];
-        const pliegues = [];
-        const numPliegues = 6;
-        for (let p = 0; p < numPliegues; p++) {
-          const s = elegir(sujetos, rand);
-          const v = elegir(verbos, rand);
-          const o = elegir(objetos, rand);
-          const fin = p === numPliegues - 1 ? '\n' + elegir(cierresSur, rand) : '';
-          pliegues.push(`Pliegue ${p + 1} · ${s} ${v} ${o}${fin}`);
-        }
-        texto = pliegues.join('\n\n');
-      } else if (tipo === 'poema') {
-        titulo = elegir([
-          `Poema para "${ctxObra.palabra}"`,
-          `Constelación en ${c1}`,
-          `Variación #${ultimaSemilla}: ${ctxObra.palabra}`
-        ], rand);
-
-        const aperturas = [
-          `Al principio fue solo una palabra: "${ctxObra.palabra}",\npartida en sílabas numéricas (${tokStr})\ncomo quien rasga una carta antes de arrojarla al agua.`,
-          `No hubo pincel ni tela, sino un cálculo breve\nque tradujo "${ctxObra.palabra}" en ${c1} y ${c2},\n${origenImg}.`
-        ];
-        const estrofas = [
-          `En la temperatura ${ctxObra.clima} de esta hora (T=${ctxObra.temp.toFixed(2)}),\nla superficie respira como ${ctxObra.lenguaje};\nlo que parecía fijo tiembla entre ${c1} y ${c3},\ny un borde incierto borra el nombre de las cosas.`,
-          `Cada fragmento conserva una probabilidad mínima:\nla máquina duda entre repetir el archivo\no abrir una grieta de ${c2} en mitad del cuadro,\n${origenAudio}.`,
-          `Quien mira no descifra un código: reconoce un gesto.\nDebajo del grano, "${ctxObra.palabra}" insiste sin pronunciarse,\ncomo una imagen superviviente que cambia de piel\ncada vez que la semilla vuelve a empezar en #${ultimaSemilla}.`
-        ];
-        const cierres = [
-          `Nada queda quieto en este palimpsesto:\nlo que el ojo retiene es apenas la estela del color\nantes de la próxima iteración.`,
-          `Guardamos la lámina antes de que se disuelva:\nun instante de ${c1} sobre ${c2},\nfirmado por el azar y por la mano que preguntó.`
-        ];
-        texto = [elegir(aperturas, rand), ...estrofas.sort(() => rand() - 0.5), elegir(cierres, rand)].join('\n\n');
-      } else {
-        titulo = elegir([
-          `Relato de la semilla #${ultimaSemilla}`,
-          `Minificción en ${c1} y ${c2}`,
-          `Crónica breve de "${ctxObra.palabra}"`
-        ], rand);
-
-        const p1 = `Todo comenzó cuando alguien escribió "${ctxObra.palabra}" frente a una pantalla en blanco para ver qué devolvía el sistema. En un instante, la máquina partió aquella entrada en piezas mínimas (${tokStr}) y las arrojó sobre un plano ${ctxObra.clima}, ${origenImg}. Lo que apareció en pantalla fue una superficie inquieta donde el ${c1} se superponía al ${c2} como en un palimpsesto antiguo.`;
-
-        const p2 = elegir([
-          `Quien observaba el lienzo recordó un archivo olvidado: documentos doblados por la humedad, fotografías de prensa sin pie de foto, márgenes anotados con lápiz rojo. Aquí la materia era luz modulada como ${ctxObra.lenguaje}. Con la temperatura marcada en ${ctxObra.temp.toFixed(2)}, cada capa negociaba entre el cálculo estadístico y el accidente.`,
-          `En el taller costaba distinguir qué parte del gesto venía de la máquina y qué parte de la memoria de quien miraba. A medida que el ${c3} ganaba terreno sobre el ${c1}, la composición tomaba el ritmo de ${ctxObra.lenguaje}, con veladuras cercanas a viejas placas de laboratorio o a una pintura inacabada.`
-        ], rand);
-
-        const p3 = `Durante años se entrenó a los modelos pidiéndoles que reconocieran semáforos, puentes o letras borrosas en pruebas CAPTCHA. Aquella noche el ejercicio buscaba lo contrario: dejar que "${ctxObra.palabra}" desordenara la geometría previsible del algoritmo. ${ctxObra.tieneAudio ? 'Cada vibración del audio empujaba el color hacia bordes inesperados, haciendo que la escena respirara con el sonido.' : 'Bastaba mover apenas el regulador térmico para que la atmósfera virara del recogimiento hacia una energía más viva.'}`;
-
-        const p4 = elegir([
-          `En una segunda lectura, los rastros de ${c2} formaban un mapa sin coordenadas. Señalaban un estado afectivo: la distancia entre lo que se nombra y lo que apenas se intuye. Como en las mesas de montaje donde las imágenes dialogan sin cronología, la pieza número #${ultimaSemilla} reunía fragmentos dispersos para dejar una pregunta abierta.`,
-          `Al acercarse al borde del cuadro, el grano revelaba zonas de indecisión: allí donde el ${c1} tocaba al ${c3}, la forma perdía contorno y se volvía atmósfera. Resultaba difícil decidir si aquel encuentro borraba la figura previa o daba paso a otra distinta.`
-        ], rand);
-
-        const p5 = `Antes de cerrar la sesión, el autor guardó aquella versión como quien sella un cuaderno de campo. Sabía que, si volvía a escribir "${ctxObra.palabra}" al día siguiente, la máquina entregaría otra constelación irrepetible, otro cruce de ${c1} y ${c2}, otra manera de recordarnos que incluso dentro del cálculo habita una forma frágil de invención.`;
-
-        texto = [p1, p2, p3, p4, p5].join('\n\n');
-      }
-
-      const palabras = texto.trim().split(/\s+/).filter(Boolean).length;
-      textoTitulo.textContent = titulo;
-      textoMeta.textContent = `${palabras} palabras`;
-      textoCuerpo.textContent = texto;
-      textoCaja.classList.add('visible');
-    }
-
-    btnPoema.addEventListener('click', () => generarTextoLiterario('poema'));
-    btnRelato.addEventListener('click', () => generarTextoLiterario('relato'));
-    btnCadaver.addEventListener('click', () => generarTextoLiterario('cadaver'));
-
-    btnCopiarTexto.addEventListener('click', async () => {
-      if (!textoCuerpo.textContent) return;
-      try {
-        await navigator.clipboard.writeText(textoTitulo.textContent + '\n\n' + textoCuerpo.textContent);
-        btnCopiarTexto.textContent = '¡Copiado!';
-        setTimeout(() => { btnCopiarTexto.textContent = 'Copiar texto'; }, 1800);
-      } catch (_) {}
-    });
-
-    btnBajarTxt.addEventListener('click', () => {
-      if (!textoCuerpo.textContent) return;
-      const contenido = textoTitulo.textContent + '\n\n' + textoCuerpo.textContent + '\n';
-      const blob = new Blob([contenido], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.download = 'atlas-iconoclash-texto-' + ultimaSemilla + '.txt';
-      a.href = url;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
-    });
-
-    // Geolocalización de Google Maps (lat, lng o URL con @lat,lng)
-    const geoInput = document.getElementById('geo-input');
-    const btnGeoGenerar = document.getElementById('btn-geo-generar');
-    const geoEstado = document.getElementById('geo-estado');
-    let ultimaGeo = '';
-
-    function parsearCoordenadas(raw) {
-      const m = raw.match(/(-?\d{1,2}(?:\.\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:\.\d+)?)/);
-      if (!m) return null;
-      const lat = parseFloat(m[1]);
-      const lng = parseFloat(m[2]);
-      if (Number.isNaN(lat) || Number.isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
-      return { lat, lng };
-    }
-
-    btnGeoGenerar.addEventListener('click', () => {
-      const coords = parsearCoordenadas(geoInput.value.trim());
-      if (!coords) {
-        geoEstado.innerHTML = 'Coordenadas no válidas · usa formato <code>5.5353, -73.3678</code>';
-        return;
-      }
-      // Latitud cercana al ecuador -> más cálida; latitudes altas -> más frías
-      const calidez = Math.max(0.12, Math.min(0.92, 0.90 - (Math.abs(coords.lat) / 90) * 0.78));
-      tempInput.value = calidez.toFixed(2);
-      satInput.value = String(Math.round(55 + (Math.abs(coords.lng) % 45)));
+      tempInput.value = Math.max(0.05, Math.min(1.0, 0.45 + brillo + intensidad * 0.35)).toFixed(2);
+      satInput.value = String(Math.max(20, Math.min(100, Math.round(45 + intensidad * 65))));
+      densInput.value = String(Math.max(25, Math.min(100, Math.round(35 + intensidad * 75))));
       actualizarEtiquetasPanel();
-
-      const etiquetaGeo = `${coords.lat.toFixed(4)}, ${coords.lng.toFixed(4)}`;
-      ultimaGeo = etiquetaGeo;
-      geoEstado.innerHTML = 'Coordenadas activas: <strong>' + etiquetaGeo + '</strong> · temperatura modulada por latitud';
-      ejecutar('coordenadas ' + etiquetaGeo, true, false);
-    });
-
-    actualizarEtiquetasPanel();
-
-      const semillaAudio = (ultimaSemilla + Math.floor(intensidad * 997 + promAgudos * 313)) >>> 0;
-      dibujar(tokenizar(ultimoPrompt), semillaAudio, ultimoPrompt);
+      dibujar(tokenizar(ultimoPrompt), (ultimaSemilla + Math.floor(intensidad * 997 + promAgudos * 313)) >>> 0, ultimoPrompt);
     }
 
     btnAudioSubir.addEventListener('click', () => audioInput.click());
     audioInput.addEventListener('change', e => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      detenerBucleAudio();
-      detenerAnimacionLibre();
+      const file = e.target.files && e.target.files[0]; if (!file) return;
+      detenerBucleAudio(); detenerAnimacionLibre();
       if (audioEl) { audioEl.pause(); URL.revokeObjectURL(audioEl.src); }
-      audioEl = new Audio(URL.createObjectURL(file));
-      audioEl.crossOrigin = 'anonymous';
-      audioEl.addEventListener('ended', () => {
-        detenerBucleAudio();
-        btnAudioPlay.textContent = 'Reproducir';
-      });
-      if (!audioCtx) {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new Ctx();
-      }
+      audioEl = new Audio(URL.createObjectURL(file)); audioEl.crossOrigin = 'anonymous';
+      audioEl.addEventListener('ended', () => { detenerBucleAudio(); btnAudioPlay.textContent = 'Reproducir'; });
+      if (!audioCtx) { const Ctx = window.AudioContext || window.webkitAudioContext; audioCtx = new Ctx(); }
       const src = audioCtx.createMediaElementSource(audioEl);
-      filtroNode = audioCtx.createBiquadFilter();
-      gainNode = audioCtx.createGain();
-      analyser = audioCtx.createAnalyser();
-      analyser.fftSize = 256;
-      audioData = new Uint8Array(analyser.frequencyBinCount);
-      src.connect(filtroNode);
-      filtroNode.connect(gainNode);
-      gainNode.connect(analyser);
-      analyser.connect(audioCtx.destination);
+      filtroNode = audioCtx.createBiquadFilter(); gainNode = audioCtx.createGain(); analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 256; audioData = new Uint8Array(analyser.frequencyBinCount);
+      src.connect(filtroNode); filtroNode.connect(gainNode); gainNode.connect(analyser); analyser.connect(audioCtx.destination);
       aplicarEditorAudio();
-
       audioEstado.innerHTML = 'Audio listo: <strong>' + file.name.slice(0, 26) + '</strong>';
-      btnAudioPlay.disabled = false;
-      btnAudioQuitar.disabled = false;
-      btnAudioPlay.textContent = 'Reproducir';
+      btnAudioPlay.disabled = false; btnAudioQuitar.disabled = false; btnAudioPlay.textContent = 'Reproducir';
     });
-
     btnAudioPlay.addEventListener('click', async () => {
       if (!audioEl) return;
       detenerAnimacionLibre();
       if (audioCtx && audioCtx.state === 'suspended') await audioCtx.resume();
-      if (audioEl.paused) {
-        aplicarEditorAudio();
-        await audioEl.play();
-        btnAudioPlay.textContent = 'Pausar';
-        ultimoFrameMs = 0;
-        audioRaf = requestAnimationFrame(bucleAudio);
-      } else {
-        audioEl.pause();
-        detenerBucleAudio();
-        btnAudioPlay.textContent = 'Reproducir';
-      }
+      if (audioEl.paused) { aplicarEditorAudio(); await audioEl.play(); btnAudioPlay.textContent = 'Pausar'; ultimoFrameMs = 0; audioRaf = requestAnimationFrame(bucleAudio); }
+      else { audioEl.pause(); detenerBucleAudio(); btnAudioPlay.textContent = 'Reproducir'; }
     });
-
     btnAudioQuitar.addEventListener('click', () => {
       detenerBucleAudio();
       if (audioEl) { audioEl.pause(); URL.revokeObjectURL(audioEl.src); audioEl = null; }
       audioInput.value = '';
-      audioEstado.innerHTML = 'Sin audio · <strong>sube un audio</strong> para modular tonalidad, gesto y saturación';
-      btnAudioPlay.disabled = true;
-      btnAudioQuitar.disabled = true;
-      btnAudioPlay.textContent = 'Reproducir';
+      audioEstado.innerHTML = 'Sube un audio para que el volumen y las frecuencias muevan el color y el gesto.';
+      btnAudioPlay.disabled = true; btnAudioQuitar.disabled = true; btnAudioPlay.textContent = 'Reproducir';
     });
 
-    // Generador literario (poema / relato corto o minificción de ~450-500 palabras) basado en la imagen actual
+    // Geolocalización (Google Maps)
+    const geoInput = document.getElementById('geo-input');
+    const btnGeoGenerar = document.getElementById('btn-geo-generar');
+    const geoEstado = document.getElementById('geo-estado');
+    btnGeoGenerar.addEventListener('click', () => {
+      const m = geoInput.value.trim().match(/(-?\d{1,2}(?:\.\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:\.\d+)?)/);
+      if (!m) { geoEstado.innerHTML = 'Coordenadas no válidas · usa formato <code>5.5353, -73.3678</code>'; return; }
+      const lat = parseFloat(m[1]), lng = parseFloat(m[2]);
+      if (Number.isNaN(lat) || Number.isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+        geoEstado.innerHTML = 'Coordenadas fuera de rango.'; return;
+      }
+      tempInput.value = Math.max(0.12, Math.min(0.92, 0.90 - (Math.abs(lat) / 90) * 0.78)).toFixed(2);
+      satInput.value = String(Math.round(55 + (Math.abs(lng) % 45)));
+      actualizarEtiquetasPanel();
+      const etiqueta = `${lat.toFixed(4)}, ${lng.toFixed(4)}`;
+      geoEstado.innerHTML = 'Coordenadas activas: <strong>' + etiqueta + '</strong>';
+      ejecutar('coordenadas ' + etiqueta, true, false);
+    });
+
+    // Generador literario desde la imagen (poema, relato/minificción, cadáver exquisito)
     const btnPoema = document.getElementById('btn-poema');
     const btnRelato = document.getElementById('btn-relato');
     const btnCadaver = document.getElementById('btn-cadaver');
@@ -2695,8 +1210,7 @@
       const max = Math.max(r, g, b), min = Math.min(r, g, b);
       let h = 0, s = 0, l = (max + min) / 2;
       if (max !== min) {
-        const d = max - min;
-        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        const d = max - min; s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
         if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
         else if (max === g) h = ((b - r) / d + 2) / 6;
         else h = ((r - g) / d + 4) / 6;
@@ -2731,109 +1245,51 @@
       return nombres.length >= 2 ? nombres : ['tinta oscura', 'ceniza clara', 'carmín'];
     }
 
-    function elegir(arr, r) {
-      return arr[Math.floor(r() * arr.length)];
-    }
+    function elegir(arr, r) { return arr[Math.floor(r() * arr.length)]; }
 
-    function contextoObra() {
+    function generarTextoLiterario(tipo) {
       const tokens = tokenizar(ultimoPrompt || 'archivo');
       const colores = muestrearColoresLienzo();
       const temp = parseFloat(tempInput.value);
       const clima = temp <= 0.35 ? 'frío' : (temp <= 0.65 ? 'templado' : 'cálido');
       const lenguajes = {
-        hibrido: 'mezcla híbrida de veladuras, trazos y figuras',
+        hibrido: 'mezcla libre de veladuras, trazos y geometrías',
         rothko: 'campos cromáticos en veladura',
         organica: 'manchas orgánicas húmedo sobre húmedo',
-        geometrica: 'planos geométricos traslúcidos',
+        geometrica: 'repertorio geométrico multidisciplinar',
         gestual: 'trazos gestuales y salpicaduras',
-        figuras: 'siluetas y figuras suspendidas'
+        figuras: 'siluetas procedurales en suspensión'
       };
-      return {
-        palabra: ultimoPrompt || 'archivo',
-        tokens,
-        colores,
-        temp,
-        clima,
-        lenguaje: lenguajes[formaActiva] || formaActiva,
-        tieneImg: Boolean(imagenBase),
-        tieneAudio: Boolean(audioEl && !audioEl.paused)
-      };
-    }
-
-    function generarTextoLiterario(tipo) {
-      const ctxObra = contextoObra();
+      const lenguaje = lenguajes[formaActiva] || formaActiva;
       const rand = crearPRNG((ultimaSemilla + Math.floor(Math.random() * 99991)) >>> 0);
-      const c1 = ctxObra.colores[0];
-      const c2 = ctxObra.colores[1] || c1;
-      const c3 = ctxObra.colores[2] || c1;
-      const tokStr = ctxObra.tokens.map(t => `${t.texto} (#${t.id})`).join(', ');
-      const origenImg = ctxObra.tieneImg ? 'sobre la huella de una fotografía incorporada' : 'desde el lino vacío de la memoria digital';
-      const origenAudio = ctxObra.tieneAudio ? 'al pulso de un sonido que altera cada trazo' : 'en el silencio calculado de la máquina';
+      const c1 = colores[0], c2 = colores[1] || c1, c3 = colores[2] || c1;
+      const tokStr = tokens.map(t => `${t.texto} (#${t.id})`).join(', ');
+      const origenImg = imagenBase ? 'sobre la huella de una fotografía incorporada' : 'desde el lino vacío de la memoria digital';
+      const origenAudio = (audioEl && !audioEl.paused) ? 'al pulso de un sonido que altera cada trazo' : 'en el silencio calculado de la máquina';
 
-      let titulo = '';
-      let texto = '';
-
+      let titulo = '', texto = '';
       if (tipo === 'cadaver') {
-        titulo = elegir([
-          `Cadáver exquisito · #${ultimaSemilla}`,
-          `Pliegue surrealista sobre "${ctxObra.palabra}"`,
-          `Mesa de montaje #${ultimaSemilla}`
-        ], rand);
-        const sujetos = [
-          `Un reloj de ${c1}`,
-          `La sombra líquida de "${ctxObra.palabra}"`,
-          `Un archivo sin párpados`,
-          `El triángulo dormido del ${c2}`,
-          `Una escalera de sal y ${c3}`,
-          `El espejo que recuerda otra temperatura`
-        ];
-        const verbos = [
-          `desdobla en silencio`,
-          `mastica con paciencia`,
-          `atraviesa sin permiso`,
-          `bautiza con ceniza`,
-          `intercambia de lugar con`,
-          `cose con hilo de cobre`
-        ];
-        const objetos = [
-          `la garganta de un mapa antiguo`,
-          `siete pájaros de grafito húmedo`,
-          `el eco de una fotografía sin fecha`,
-          `un mar doblado dentro de un sobre`,
-          `la espiral secreta del token #${ctxObra.tokens[0].id}`,
-          `una ventana abierta hacia la lluvia inversa`
-        ];
-        const cierresSur = [
-          `mientras ${c2} aprende a pronunciar su propio nombre al revés.`,
-          `bajo la mirada distraída de un faro que solo alumbra hacia adentro.`,
-          `y nadie recuerda qué mano dobló primero el papel.`,
-          `justo antes de que la semilla #${ultimaSemilla} vuelva a cambiar de rostro.`
-        ];
+        titulo = elegir([`Cadáver exquisito · #${ultimaSemilla}`, `Pliegue surrealista sobre "${ultimoPrompt}"`, `Mesa de montaje #${ultimaSemilla}`], rand);
+        const sujetos = [`Un reloj de ${c1}`, `La sombra líquida de "${ultimoPrompt}"`, `Un archivo sin párpados`, `El triángulo dormido del ${c2}`, `Una escalera de sal y ${c3}`, `El espejo que recuerda otra temperatura`];
+        const verbos = [`desdobla en silencio`, `mastica con paciencia`, `atraviesa sin permiso`, `bautiza con ceniza`, `intercambia de lugar con`, `cose con hilo de cobre`];
+        const objetos = [`la garganta de un mapa antiguo`, `siete pájaros de grafito húmedo`, `el eco de una fotografía sin fecha`, `un mar doblado dentro de un sobre`, `la espiral secreta del token #${tokens[0].id}`, `una ventana abierta hacia la lluvia inversa`];
+        const cierres = [`mientras ${c2} aprende a pronunciar su propio nombre al revés.`, `bajo la mirada distraída de un faro que solo alumbra hacia adentro.`, `y nadie recuerda qué mano dobló primero el papel.`, `justo antes de que la semilla #${ultimaSemilla} vuelva a cambiar de rostro.`];
         const pliegues = [];
-        const numPliegues = 6;
-        for (let p = 0; p < numPliegues; p++) {
-          const s = elegir(sujetos, rand);
-          const v = elegir(verbos, rand);
-          const o = elegir(objetos, rand);
-          const fin = p === numPliegues - 1 ? '\n' + elegir(cierresSur, rand) : '';
-          pliegues.push(`Pliegue ${p + 1} · ${s} ${v} ${o}${fin}`);
+        for (let p = 0; p < 6; p++) {
+          const fin = p === 5 ? '\n' + elegir(cierres, rand) : '';
+          pliegues.push(`Pliegue ${p + 1} · ${elegir(sujetos, rand)} ${elegir(verbos, rand)} ${elegir(objetos, rand)}${fin}`);
         }
         texto = pliegues.join('\n\n');
       } else if (tipo === 'poema') {
-        titulo = elegir([
-          `Poema para "${ctxObra.palabra}"`,
-          `Constelación en ${c1}`,
-          `Variación #${ultimaSemilla}: ${ctxObra.palabra}`
-        ], rand);
-
+        titulo = elegir([`Poema para "${ultimoPrompt}"`, `Constelación en ${c1}`, `Variación #${ultimaSemilla}: ${ultimoPrompt}`], rand);
         const aperturas = [
-          `Al principio fue solo una palabra: "${ctxObra.palabra}",\npartida en sílabas numéricas (${tokStr})\ncomo quien rasga una carta antes de arrojarla al agua.`,
-          `No hubo pincel ni tela, sino un cálculo breve\nque tradujo "${ctxObra.palabra}" en ${c1} y ${c2},\n${origenImg}.`
+          `Al principio fue solo una palabra: "${ultimoPrompt}",\npartida en sílabas numéricas (${tokStr})\ncomo quien rasga una carta antes de arrojarla al agua.`,
+          `Un cálculo breve tradujo "${ultimoPrompt}" en ${c1} y ${c2},\n${origenImg}.`
         ];
         const estrofas = [
-          `En la temperatura ${ctxObra.clima} de esta hora (T=${ctxObra.temp.toFixed(2)}),\nla superficie respira como ${ctxObra.lenguaje};\nlo que parecía fijo tiembla entre ${c1} y ${c3},\ny un borde incierto borra el nombre de las cosas.`,
+          `En la temperatura ${clima} de esta hora (T=${temp.toFixed(2)}),\nla superficie respira como ${lenguaje};\nlo que parecía fijo tiembla entre ${c1} y ${c3},\ny un borde incierto borra el nombre de las cosas.`,
           `Cada fragmento conserva una probabilidad mínima:\nla máquina duda entre repetir el archivo\no abrir una grieta de ${c2} en mitad del cuadro,\n${origenAudio}.`,
-          `Quien mira no descifra un código: reconoce un gesto.\nDebajo del grano, "${ctxObra.palabra}" insiste sin pronunciarse,\ncomo una imagen superviviente que cambia de piel\ncada vez que la semilla vuelve a empezar en #${ultimaSemilla}.`
+          `Quien mira reconoce un gesto.\nDebajo del grano, "${ultimoPrompt}" insiste sin pronunciarse,\ncomo una imagen superviviente que cambia de piel\ncada vez que la semilla vuelve a empezar en #${ultimaSemilla}.`
         ];
         const cierres = [
           `Nada queda quieto en este palimpsesto:\nlo que el ojo retiene es apenas la estela del color\nantes de la próxima iteración.`,
@@ -2841,28 +1297,18 @@
         ];
         texto = [elegir(aperturas, rand), ...estrofas.sort(() => rand() - 0.5), elegir(cierres, rand)].join('\n\n');
       } else {
-        titulo = elegir([
-          `Relato de la semilla #${ultimaSemilla}`,
-          `Minificción en ${c1} y ${c2}`,
-          `Crónica breve de "${ctxObra.palabra}"`
-        ], rand);
-
-        const p1 = `Todo comenzó cuando alguien escribió "${ctxObra.palabra}" frente a una pantalla en blanco para ver qué devolvía el sistema. En un instante, la máquina partió aquella entrada en piezas mínimas (${tokStr}) y las arrojó sobre un plano ${ctxObra.clima}, ${origenImg}. Lo que apareció en pantalla fue una superficie inquieta donde el ${c1} se superponía al ${c2} como en un palimpsesto antiguo.`;
-
+        titulo = elegir([`Relato de la semilla #${ultimaSemilla}`, `Minificción en ${c1} y ${c2}`, `Crónica breve de "${ultimoPrompt}"`], rand);
+        const p1 = `Todo comenzó cuando alguien escribió "${ultimoPrompt}" frente a una pantalla en blanco para ver qué devolvía el sistema. En un instante, la máquina partió aquella entrada en piezas mínimas (${tokStr}) y las arrojó sobre un plano ${clima}, ${origenImg}. Lo que apareció en pantalla fue una superficie inquieta donde el ${c1} se superponía al ${c2} como en un palimpsesto antiguo.`;
         const p2 = elegir([
-          `Quien observaba el lienzo recordó un archivo olvidado: documentos doblados por la humedad, fotografías de prensa sin pie de foto, márgenes anotados con lápiz rojo. Aquí la materia era luz modulada como ${ctxObra.lenguaje}. Con la temperatura marcada en ${ctxObra.temp.toFixed(2)}, cada capa negociaba entre el cálculo estadístico y el accidente.`,
-          `En el taller costaba distinguir qué parte del gesto venía de la máquina y qué parte de la memoria de quien miraba. A medida que el ${c3} ganaba terreno sobre el ${c1}, la composición tomaba el ritmo de ${ctxObra.lenguaje}, con veladuras cercanas a viejas placas de laboratorio o a una pintura inacabada.`
+          `Quien observaba el lienzo recordó un archivo olvidado: documentos doblados por la humedad, fotografías de prensa sin pie de foto, márgenes anotados con lápiz rojo. Aquí la materia era luz modulada como ${lenguaje}. Con la temperatura marcada en ${temp.toFixed(2)}, cada capa negociaba entre el cálculo estadístico y el accidente.`,
+          `En el taller costaba distinguir qué parte del gesto venía de la máquina y qué parte de la memoria de quien miraba. A medida que el ${c3} ganaba terreno sobre el ${c1}, la composición tomaba el ritmo de ${lenguaje}, con veladuras cercanas a viejas placas de laboratorio o a una pintura inacabada.`
         ], rand);
-
-        const p3 = `Durante años se entrenó a los modelos pidiéndoles que reconocieran semáforos, puentes o letras borrosas en pruebas CAPTCHA. Aquella noche el ejercicio buscaba lo contrario: dejar que "${ctxObra.palabra}" desordenara la geometría previsible del algoritmo. ${ctxObra.tieneAudio ? 'Cada vibración del audio empujaba el color hacia bordes inesperados, haciendo que la escena respirara con el sonido.' : 'Bastaba mover apenas el regulador térmico para que la atmósfera virara del recogimiento hacia una energía más viva.'}`;
-
+        const p3 = `Durante años se entrenó a los modelos pidiéndoles que reconocieran semáforos, puentes o letras borrosas en pruebas CAPTCHA. Aquella noche el ejercicio buscaba lo contrario: dejar que "${ultimoPrompt}" desordenara la geometría previsible del algoritmo. ${(audioEl && !audioEl.paused) ? 'Cada vibración del audio empujaba el color hacia bordes inesperados, haciendo que la escena respirara con el sonido.' : 'Bastaba mover apenas el regulador térmico para que la atmósfera virara del recogimiento hacia una energía más viva.'}`;
         const p4 = elegir([
           `En una segunda lectura, los rastros de ${c2} formaban un mapa sin coordenadas. Señalaban un estado afectivo: la distancia entre lo que se nombra y lo que apenas se intuye. Como en las mesas de montaje donde las imágenes dialogan sin cronología, la pieza número #${ultimaSemilla} reunía fragmentos dispersos para dejar una pregunta abierta.`,
           `Al acercarse al borde del cuadro, el grano revelaba zonas de indecisión: allí donde el ${c1} tocaba al ${c3}, la forma perdía contorno y se volvía atmósfera. Resultaba difícil decidir si aquel encuentro borraba la figura previa o daba paso a otra distinta.`
         ], rand);
-
-        const p5 = `Antes de cerrar la sesión, el autor guardó aquella versión como quien sella un cuaderno de campo. Sabía que, si volvía a escribir "${ctxObra.palabra}" al día siguiente, la máquina entregaría otra constelación irrepetible, otro cruce de ${c1} y ${c2}, otra manera de recordarnos que incluso dentro del cálculo habita una forma frágil de invención.`;
-
+        const p5 = `Antes de cerrar la sesión, el autor guardó aquella versión como quien sella un cuaderno de campo. Sabía que, si volvía a escribir "${ultimoPrompt}" al día siguiente, la máquina entregaría otra constelación irrepetible, otro cruce de ${c1} y ${c2}, otra manera de recordar que incluso dentro del cálculo habita una forma frágil de invención.`;
         texto = [p1, p2, p3, p4, p5].join('\n\n');
       }
 
@@ -2888,53 +1334,14 @@
 
     btnBajarTxt.addEventListener('click', () => {
       if (!textoCuerpo.textContent) return;
-      const contenido = textoTitulo.textContent + '\n\n' + textoCuerpo.textContent + '\n';
-      const blob = new Blob([contenido], { type: 'text/plain;charset=utf-8' });
+      const blob = new Blob([textoTitulo.textContent + '\n\n' + textoCuerpo.textContent + '\n'], { type: 'text/plain;charset=utf-8' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.download = 'atlas-iconoclash-texto-' + ultimaSemilla + '.txt';
-      a.href = url;
-      a.click();
+      const a = document.createElement('a'); a.download = 'atlas-iconoclash-texto-' + ultimaSemilla + '.txt'; a.href = url; a.click();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
-    });
-
-    // Geolocalización de Google Maps (lat, lng o URL con @lat,lng)
-    const geoInput = document.getElementById('geo-input');
-    const btnGeoGenerar = document.getElementById('btn-geo-generar');
-    const geoEstado = document.getElementById('geo-estado');
-    let ultimaGeo = '';
-
-    function parsearCoordenadas(raw) {
-      const m = raw.match(/(-?\d{1,2}(?:\.\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:\.\d+)?)/);
-      if (!m) return null;
-      const lat = parseFloat(m[1]);
-      const lng = parseFloat(m[2]);
-      if (Number.isNaN(lat) || Number.isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
-      return { lat, lng };
-    }
-
-    btnGeoGenerar.addEventListener('click', () => {
-      const coords = parsearCoordenadas(geoInput.value.trim());
-      if (!coords) {
-        geoEstado.innerHTML = 'Coordenadas no válidas · usa formato <code>5.5353, -73.3678</code>';
-        return;
-      }
-      // Latitud cercana al ecuador -> más cálida; latitudes altas -> más frías
-      const calidez = Math.max(0.12, Math.min(0.92, 0.90 - (Math.abs(coords.lat) / 90) * 0.78));
-      tempInput.value = calidez.toFixed(2);
-      satInput.value = String(Math.round(55 + (Math.abs(coords.lng) % 45)));
-      actualizarEtiquetasPanel();
-
-      const etiquetaGeo = `${coords.lat.toFixed(4)}, ${coords.lng.toFixed(4)}`;
-      ultimaGeo = etiquetaGeo;
-      geoEstado.innerHTML = 'Coordenadas activas: <strong>' + etiquetaGeo + '</strong> · temperatura modulada por latitud';
-      ejecutar('coordenadas ' + etiquetaGeo, true, false);
     });
 
     actualizarEtiquetasPanel();
     dibujar(tokenizar('alegría'), 41029, 'alegría');
-    btnIterar.disabled = false;
-    btnDescargar.disabled = false;
   </script>
 </body>
 </html>
