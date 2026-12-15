@@ -320,6 +320,55 @@
     flex-wrap: wrap;
     gap: 10px;
   }
+  .texto-gen-wrap {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--filete);
+  }
+  .texto-gen-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .texto-gen-caja {
+    margin-top: 14px;
+    padding: 16px 18px;
+    background: var(--suave);
+    border-left: 3px solid var(--rojo);
+    display: none;
+  }
+  .texto-gen-caja.visible { display: block; }
+  .texto-gen-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: var(--gris);
+  }
+  .texto-gen-head strong {
+    font-family: "Alegreya", Georgia, serif;
+    font-size: 19px;
+    color: var(--tinta);
+    font-weight: 500;
+  }
+  .texto-gen-cuerpo {
+    font-family: "Alegreya", Georgia, serif;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--tinta);
+    white-space: pre-line;
+    max-height: 360px;
+    overflow-y: auto;
+  }
+  .texto-gen-pie {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
 
   /* Bloque crítico y guía Hugging Face */
   .critica {
@@ -466,6 +515,14 @@
             </label>
           </div>
         </div>
+
+        <div class="img-entrada" aria-label="Geolocalización de Google Maps" style="flex-direction:column;align-items:stretch;">
+          <div class="img-estado" id="geo-estado">Geolocalización · pega coordenadas de Google Maps (ej. <code>5.5353, -73.3678</code>) o una URL con <code>@lat,lng</code></div>
+          <div class="input-fila">
+            <input id="geo-input" type="text" placeholder="Ej. 5.5353, -73.3678 o enlace de Google Maps..." autocomplete="off">
+            <button type="button" class="btn btn-sec" id="btn-geo-generar">Generar lugar</button>
+          </div>
+        </div>
       </div>
 
       <div class="visor">
@@ -480,6 +537,24 @@
           <button type="button" class="btn btn-sec" id="btn-animar">Animar movimiento</button>
           <button type="button" class="btn" id="descargar" disabled>Descargar PNG</button>
           <button type="button" class="btn btn-sec" id="btn-grabar">Grabar video (.webm)</button>
+        </div>
+
+        <div class="texto-gen-wrap" aria-label="Generador literario desde la imagen">
+          <div class="texto-gen-acciones">
+            <button type="button" class="btn btn-sec" id="btn-poema">Generar poema</button>
+            <button type="button" class="btn btn-sec" id="btn-relato">Generar relato / minificción</button>
+          </div>
+          <div class="texto-gen-caja" id="texto-gen-caja">
+            <div class="texto-gen-head">
+              <strong id="texto-gen-titulo">Texto</strong>
+              <span id="texto-gen-meta">0 palabras</span>
+            </div>
+            <div class="texto-gen-cuerpo" id="texto-gen-cuerpo"></div>
+            <div class="texto-gen-pie">
+              <button type="button" class="btn btn-sec" id="btn-copiar-texto">Copiar texto</button>
+              <button type="button" class="btn btn-sec" id="btn-bajar-txt">Descargar .txt</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -735,7 +810,211 @@
       tempInput.value = tMod.toFixed(2);
       satInput.value = String(satMod);
       densInput.value = String(densMod);
+      // Generador literario (poema / relato corto o minificción de ~450-500 palabras) basado en la imagen actual
+    const btnPoema = document.getElementById('btn-poema');
+    const btnRelato = document.getElementById('btn-relato');
+    const textoCaja = document.getElementById('texto-gen-caja');
+    const textoTitulo = document.getElementById('texto-gen-titulo');
+    const textoMeta = document.getElementById('texto-gen-meta');
+    const textoCuerpo = document.getElementById('texto-gen-cuerpo');
+    const btnCopiarTexto = document.getElementById('btn-copiar-texto');
+    const btnBajarTxt = document.getElementById('btn-bajar-txt');
+
+    function rgbAHsl(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h = 0, s = 0, l = (max + min) / 2;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+        else if (max === g) h = ((b - r) / d + 2) / 6;
+        else h = ((r - g) / d + 4) / 6;
+      }
+      return { h: Math.round(h * 360), s: Math.round(s * 100), l: Math.round(l * 100) };
+    }
+
+    function nombrarColor(hsl) {
+      if (hsl.l < 16) return 'negro abisal';
+      if (hsl.l > 86 && hsl.s < 25) return 'blanco hueso';
+      if (hsl.s < 16) return hsl.l > 55 ? 'gris ceniza' : 'grafito húmedo';
+      const h = hsl.h;
+      if (h < 18 || h >= 342) return hsl.l < 42 ? 'carmín profundo' : 'rojo encendido';
+      if (h < 45) return hsl.l > 55 ? 'ámbar luminoso' : 'terracota';
+      if (h < 70) return 'ocre dorado';
+      if (h < 155) return hsl.l < 42 ? 'verde musgo' : 'verde savia';
+      if (h < 205) return 'cian de agua';
+      if (h < 255) return hsl.l < 38 ? 'azul nocturno' : 'azul cobalto';
+      if (h < 295) return 'índigo violeta';
+      return 'magenta velado';
+    }
+
+    function muestrearColoresLienzo() {
+      const W = canvas.width, H = canvas.height;
+      const pts = [[0.2, 0.2], [0.5, 0.25], [0.8, 0.2], [0.25, 0.5], [0.5, 0.5], [0.75, 0.5], [0.2, 0.8], [0.5, 0.78], [0.8, 0.8]];
+      const nombres = [];
+      for (const [px, py] of pts) {
+        const d = ctx.getImageData(Math.floor(W * px), Math.floor(H * py), 1, 1).data;
+        const nombre = nombrarColor(rgbAHsl(d[0], d[1], d[2]));
+        if (!nombres.includes(nombre)) nombres.push(nombre);
+      }
+      return nombres.length >= 2 ? nombres : ['tinta oscura', 'ceniza clara', 'carmín'];
+    }
+
+    function elegir(arr, r) {
+      return arr[Math.floor(r() * arr.length)];
+    }
+
+    function contextoObra() {
+      const tokens = tokenizar(ultimoPrompt || 'archivo');
+      const colores = muestrearColoresLienzo();
+      const temp = parseFloat(tempInput.value);
+      const clima = temp <= 0.35 ? 'frío' : (temp <= 0.65 ? 'templado' : 'cálido');
+      const lenguajes = {
+        hibrido: 'mezcla híbrida de veladuras, trazos y figuras',
+        rothko: 'campos cromáticos en veladura',
+        organica: 'manchas orgánicas húmedo sobre húmedo',
+        geometrica: 'planos geométricos traslúcidos',
+        gestual: 'trazos gestuales y salpicaduras',
+        figuras: 'siluetas y figuras suspendidas'
+      };
+      return {
+        palabra: ultimoPrompt || 'archivo',
+        tokens,
+        colores,
+        temp,
+        clima,
+        lenguaje: lenguajes[formaActiva] || formaActiva,
+        tieneImg: Boolean(imagenBase),
+        tieneAudio: Boolean(audioEl && !audioEl.paused)
+      };
+    }
+
+    function generarTextoLiterario(tipo) {
+      const ctxObra = contextoObra();
+      const rand = crearPRNG((ultimaSemilla + Math.floor(Math.random() * 99991)) >>> 0);
+      const c1 = ctxObra.colores[0];
+      const c2 = ctxObra.colores[1] || c1;
+      const c3 = ctxObra.colores[2] || c1;
+      const tokStr = ctxObra.tokens.map(t => `${t.texto} (#${t.id})`).join(', ');
+      const origenImg = ctxObra.tieneImg ? 'sobre la huella de una fotografía incorporada' : 'desde el lino vacío de la memoria digital';
+      const origenAudio = ctxObra.tieneAudio ? 'al pulso de un sonido que altera cada trazo' : 'en el silencio calculado de la máquina';
+
+      let titulo = '';
+      let texto = '';
+
+      if (tipo === 'poema') {
+        titulo = elegir([
+          `Poema para "${ctxObra.palabra}"`,
+          `Constelación en ${c1}`,
+          `Variación #${ultimaSemilla}: ${ctxObra.palabra}`
+        ], rand);
+
+        const aperturas = [
+          `Al principio fue solo una palabra: "${ctxObra.palabra}",\npartida en sílabas numéricas (${tokStr})\ncomo quien rasga una carta antes de arrojarla al agua.`,
+          `No hubo pincel ni tela, sino un cálculo breve\nque tradujo "${ctxObra.palabra}" en ${c1} y ${c2},\n${origenImg}.`
+        ];
+        const estrofas = [
+          `En la temperatura ${ctxObra.clima} de esta hora (T=${ctxObra.temp.toFixed(2)}),\nla superficie respira como ${ctxObra.lenguaje};\nlo que parecía fijo tiembla entre ${c1} y ${c3},\ny un borde incierto borra el nombre de las cosas.`,
+          `Cada fragmento conserva una probabilidad mínima:\nla máquina duda entre repetir el archivo\no abrir una grieta de ${c2} en mitad del cuadro,\n${origenAudio}.`,
+          `Quien mira no descifra un código: reconoce un gesto.\nDebajo del grano, "${ctxObra.palabra}" insiste sin pronunciarse,\ncomo una imagen superviviente que cambia de piel\ncada vez que la semilla vuelve a empezar en #${ultimaSemilla}.`
+        ];
+        const cierres = [
+          `Nada queda quieto en este palimpsesto:\nlo que el ojo retiene es apenas la estela del color\nantes de la próxima iteración.`,
+          `Guardamos la lámina antes de que se disuelva:\nun instante de ${c1} sobre ${c2},\nfirmado por el azar y por la mano que preguntó.`
+        ];
+        texto = [elegir(aperturas, rand), ...estrofas.sort(() => rand() - 0.5), elegir(cierres, rand)].join('\n\n');
+      } else {
+        titulo = elegir([
+          `Relato de la semilla #${ultimaSemilla}`,
+          `Minificción en ${c1} y ${c2}`,
+          `Crónica breve de "${ctxObra.palabra}"`
+        ], rand);
+
+        const p1 = `Todo comenzó cuando alguien escribió "${ctxObra.palabra}" frente a una pantalla en blanco, sin saber si buscaba una respuesta o una ruptura. En menos de un parpadeo, el sistema descompuso aquella entrada en piezas mínimas —${tokStr}— y las arrojó sobre un plano ${ctxObra.clima}, ${origenImg}. Lo que emergió no era una ilustración literal ni un diagrama exacto, sino una superficie inquieta donde el ${c1} se superponía al ${c2} con la paciencia de un palimpsesto antiguo.`;
+
+        const p2 = elegir([
+          `Quien observaba el lienzo recordó haber visto algo parecido en un archivo olvidado: documentos doblados por la humedad, fotografías de prensa sin pie de foto, márgenes anotados con lápiz rojo. Aquí, sin embargo, la materia no era papel sino luz modulada como ${ctxObra.lenguaje}. Con la temperatura marcada en ${ctxObra.temp.toFixed(2)}, cada capa parecía negociar entre la obediencia estadística y el accidente.`,
+          `En el taller, nadie sabía con certeza si aquel gesto pertenecía a la máquina o a la memoria de quien miraba. A medida que el ${c3} ganaba terreno sobre el ${c1}, la composición adoptaba el ritmo de ${ctxObra.lenguaje}, dejando ver veladuras que recordaban tanto a las viejas placas de laboratorio como a una pintura inacabada.`
+        ], rand);
+
+        const p3 = `Durante años habían entrenado modelos pidiéndoles que reconocieran objetos cotidianos: semáforos, puentes, letras borrosas en pruebas CAPTCHA. Pero aquella noche el ejercicio era el inverso: no se trataba de clasificar el mundo, sino de dejar que una palabra como "${ctxObra.palabra}" desordenara la geometría previsible del algoritmo. ${ctxObra.tieneAudio ? 'Cada vibración del audio empujaba el color hacia bordes inesperados, haciendo que la escena respirara como un organismo vivo.' : 'Bastaba mover apenas el regulador térmico para que la atmósfera virara del recogimiento hacia una energía desbordada.'}`;
+
+        const p4 = elegir([
+          `En una segunda lectura, alguien notó que los rastros de ${c2} formaban una especie de mapa sin coordenadas. No señalaban un lugar geográfico, sino un estado afectivo: la distancia exacta entre lo que se nombra y lo que apenas se intuye. Como en las mesas de montaje donde las imágenes dialogan sin cronología, la pieza número #${ultimaSemilla} reunía fragmentos dispersos para componer una pregunta abierta.`,
+          `Al acercarse al borde del cuadro, la textura granular revelaba pequeñas zonas de indecisión: allí donde el ${c1} tocaba al ${c3}, la forma dejaba de ser contorno para convertirse en atmósfera. Era imposible decidir si aquel encuentro destruía la figura previa o daba nacimiento a otra completamente distinta.`
+        ], rand);
+
+        const p5 = `Antes de cerrar la sesión, el autor guardó aquella versión como quien sella un cuaderno de campo. Sabía que, si volvía a escribir "${ctxObra.palabra}" al día siguiente, la máquina entregaría otra constelación irrepetible, otro cruce de ${c1} y ${c2}, otra manera de recordarnos que incluso dentro del cálculo habita una forma frágil de invención.`;
+
+        texto = [p1, p2, p3, p4, p5].join('\n\n');
+      }
+
+      const palabras = texto.trim().split(/\s+/).filter(Boolean).length;
+      textoTitulo.textContent = titulo;
+      textoMeta.textContent = `${palabras} palabras`;
+      textoCuerpo.textContent = texto;
+      textoCaja.classList.add('visible');
+    }
+
+    btnPoema.addEventListener('click', () => generarTextoLiterario('poema'));
+    btnRelato.addEventListener('click', () => generarTextoLiterario('relato'));
+
+    btnCopiarTexto.addEventListener('click', async () => {
+      if (!textoCuerpo.textContent) return;
+      try {
+        await navigator.clipboard.writeText(textoTitulo.textContent + '\n\n' + textoCuerpo.textContent);
+        btnCopiarTexto.textContent = '¡Copiado!';
+        setTimeout(() => { btnCopiarTexto.textContent = 'Copiar texto'; }, 1800);
+      } catch (_) {}
+    });
+
+    btnBajarTxt.addEventListener('click', () => {
+      if (!textoCuerpo.textContent) return;
+      const contenido = textoTitulo.textContent + '\n\n' + textoCuerpo.textContent + '\n';
+      const blob = new Blob([contenido], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.download = 'atlas-iconoclash-texto-' + ultimaSemilla + '.txt';
+      a.href = url;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    });
+
+    // Geolocalización de Google Maps (lat, lng o URL con @lat,lng)
+    const geoInput = document.getElementById('geo-input');
+    const btnGeoGenerar = document.getElementById('btn-geo-generar');
+    const geoEstado = document.getElementById('geo-estado');
+    let ultimaGeo = '';
+
+    function parsearCoordenadas(raw) {
+      const m = raw.match(/(-?\d{1,2}(?:\.\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:\.\d+)?)/);
+      if (!m) return null;
+      const lat = parseFloat(m[1]);
+      const lng = parseFloat(m[2]);
+      if (Number.isNaN(lat) || Number.isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
+      return { lat, lng };
+    }
+
+    btnGeoGenerar.addEventListener('click', () => {
+      const coords = parsearCoordenadas(geoInput.value.trim());
+      if (!coords) {
+        geoEstado.innerHTML = 'Coordenadas no válidas · usa formato <code>5.5353, -73.3678</code>';
+        return;
+      }
+      // Latitud cercana al ecuador -> más cálida; latitudes altas -> más frías
+      const calidez = Math.max(0.12, Math.min(0.92, 0.90 - (Math.abs(coords.lat) / 90) * 0.78));
+      tempInput.value = calidez.toFixed(2);
+      satInput.value = String(Math.round(55 + (Math.abs(coords.lng) % 45)));
       actualizarEtiquetasPanel();
+
+      const etiquetaGeo = `${coords.lat.toFixed(4)}, ${coords.lng.toFixed(4)}`;
+      ultimaGeo = etiquetaGeo;
+      geoEstado.innerHTML = 'Coordenadas activas: <strong>' + etiquetaGeo + '</strong> · temperatura modulada por latitud';
+      ejecutar('coordenadas ' + etiquetaGeo, true, false);
+    });
+
+    actualizarEtiquetasPanel();
 
       const semillaAudio = (ultimaSemilla + Math.floor(intensidad * 997 + promAgudos * 313)) >>> 0;
       dibujar(tokenizar(ultimoPrompt), semillaAudio, ultimoPrompt);
@@ -801,6 +1080,210 @@
       btnAudioPlay.disabled = true;
       btnAudioQuitar.disabled = true;
       btnAudioPlay.textContent = 'Reproducir';
+    });
+
+    // Generador literario (poema / relato corto o minificción de ~450-500 palabras) basado en la imagen actual
+    const btnPoema = document.getElementById('btn-poema');
+    const btnRelato = document.getElementById('btn-relato');
+    const textoCaja = document.getElementById('texto-gen-caja');
+    const textoTitulo = document.getElementById('texto-gen-titulo');
+    const textoMeta = document.getElementById('texto-gen-meta');
+    const textoCuerpo = document.getElementById('texto-gen-cuerpo');
+    const btnCopiarTexto = document.getElementById('btn-copiar-texto');
+    const btnBajarTxt = document.getElementById('btn-bajar-txt');
+
+    function rgbAHsl(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h = 0, s = 0, l = (max + min) / 2;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+        else if (max === g) h = ((b - r) / d + 2) / 6;
+        else h = ((r - g) / d + 4) / 6;
+      }
+      return { h: Math.round(h * 360), s: Math.round(s * 100), l: Math.round(l * 100) };
+    }
+
+    function nombrarColor(hsl) {
+      if (hsl.l < 16) return 'negro abisal';
+      if (hsl.l > 86 && hsl.s < 25) return 'blanco hueso';
+      if (hsl.s < 16) return hsl.l > 55 ? 'gris ceniza' : 'grafito húmedo';
+      const h = hsl.h;
+      if (h < 18 || h >= 342) return hsl.l < 42 ? 'carmín profundo' : 'rojo encendido';
+      if (h < 45) return hsl.l > 55 ? 'ámbar luminoso' : 'terracota';
+      if (h < 70) return 'ocre dorado';
+      if (h < 155) return hsl.l < 42 ? 'verde musgo' : 'verde savia';
+      if (h < 205) return 'cian de agua';
+      if (h < 255) return hsl.l < 38 ? 'azul nocturno' : 'azul cobalto';
+      if (h < 295) return 'índigo violeta';
+      return 'magenta velado';
+    }
+
+    function muestrearColoresLienzo() {
+      const W = canvas.width, H = canvas.height;
+      const pts = [[0.2, 0.2], [0.5, 0.25], [0.8, 0.2], [0.25, 0.5], [0.5, 0.5], [0.75, 0.5], [0.2, 0.8], [0.5, 0.78], [0.8, 0.8]];
+      const nombres = [];
+      for (const [px, py] of pts) {
+        const d = ctx.getImageData(Math.floor(W * px), Math.floor(H * py), 1, 1).data;
+        const nombre = nombrarColor(rgbAHsl(d[0], d[1], d[2]));
+        if (!nombres.includes(nombre)) nombres.push(nombre);
+      }
+      return nombres.length >= 2 ? nombres : ['tinta oscura', 'ceniza clara', 'carmín'];
+    }
+
+    function elegir(arr, r) {
+      return arr[Math.floor(r() * arr.length)];
+    }
+
+    function contextoObra() {
+      const tokens = tokenizar(ultimoPrompt || 'archivo');
+      const colores = muestrearColoresLienzo();
+      const temp = parseFloat(tempInput.value);
+      const clima = temp <= 0.35 ? 'frío' : (temp <= 0.65 ? 'templado' : 'cálido');
+      const lenguajes = {
+        hibrido: 'mezcla híbrida de veladuras, trazos y figuras',
+        rothko: 'campos cromáticos en veladura',
+        organica: 'manchas orgánicas húmedo sobre húmedo',
+        geometrica: 'planos geométricos traslúcidos',
+        gestual: 'trazos gestuales y salpicaduras',
+        figuras: 'siluetas y figuras suspendidas'
+      };
+      return {
+        palabra: ultimoPrompt || 'archivo',
+        tokens,
+        colores,
+        temp,
+        clima,
+        lenguaje: lenguajes[formaActiva] || formaActiva,
+        tieneImg: Boolean(imagenBase),
+        tieneAudio: Boolean(audioEl && !audioEl.paused)
+      };
+    }
+
+    function generarTextoLiterario(tipo) {
+      const ctxObra = contextoObra();
+      const rand = crearPRNG((ultimaSemilla + Math.floor(Math.random() * 99991)) >>> 0);
+      const c1 = ctxObra.colores[0];
+      const c2 = ctxObra.colores[1] || c1;
+      const c3 = ctxObra.colores[2] || c1;
+      const tokStr = ctxObra.tokens.map(t => `${t.texto} (#${t.id})`).join(', ');
+      const origenImg = ctxObra.tieneImg ? 'sobre la huella de una fotografía incorporada' : 'desde el lino vacío de la memoria digital';
+      const origenAudio = ctxObra.tieneAudio ? 'al pulso de un sonido que altera cada trazo' : 'en el silencio calculado de la máquina';
+
+      let titulo = '';
+      let texto = '';
+
+      if (tipo === 'poema') {
+        titulo = elegir([
+          `Poema para "${ctxObra.palabra}"`,
+          `Constelación en ${c1}`,
+          `Variación #${ultimaSemilla}: ${ctxObra.palabra}`
+        ], rand);
+
+        const aperturas = [
+          `Al principio fue solo una palabra: "${ctxObra.palabra}",\npartida en sílabas numéricas (${tokStr})\ncomo quien rasga una carta antes de arrojarla al agua.`,
+          `No hubo pincel ni tela, sino un cálculo breve\nque tradujo "${ctxObra.palabra}" en ${c1} y ${c2},\n${origenImg}.`
+        ];
+        const estrofas = [
+          `En la temperatura ${ctxObra.clima} de esta hora (T=${ctxObra.temp.toFixed(2)}),\nla superficie respira como ${ctxObra.lenguaje};\nlo que parecía fijo tiembla entre ${c1} y ${c3},\ny un borde incierto borra el nombre de las cosas.`,
+          `Cada fragmento conserva una probabilidad mínima:\nla máquina duda entre repetir el archivo\no abrir una grieta de ${c2} en mitad del cuadro,\n${origenAudio}.`,
+          `Quien mira no descifra un código: reconoce un gesto.\nDebajo del grano, "${ctxObra.palabra}" insiste sin pronunciarse,\ncomo una imagen superviviente que cambia de piel\ncada vez que la semilla vuelve a empezar en #${ultimaSemilla}.`
+        ];
+        const cierres = [
+          `Nada queda quieto en este palimpsesto:\nlo que el ojo retiene es apenas la estela del color\nantes de la próxima iteración.`,
+          `Guardamos la lámina antes de que se disuelva:\nun instante de ${c1} sobre ${c2},\nfirmado por el azar y por la mano que preguntó.`
+        ];
+        texto = [elegir(aperturas, rand), ...estrofas.sort(() => rand() - 0.5), elegir(cierres, rand)].join('\n\n');
+      } else {
+        titulo = elegir([
+          `Relato de la semilla #${ultimaSemilla}`,
+          `Minificción en ${c1} y ${c2}`,
+          `Crónica breve de "${ctxObra.palabra}"`
+        ], rand);
+
+        const p1 = `Todo comenzó cuando alguien escribió "${ctxObra.palabra}" frente a una pantalla en blanco, sin saber si buscaba una respuesta o una ruptura. En menos de un parpadeo, el sistema descompuso aquella entrada en piezas mínimas —${tokStr}— y las arrojó sobre un plano ${ctxObra.clima}, ${origenImg}. Lo que emergió no era una ilustración literal ni un diagrama exacto, sino una superficie inquieta donde el ${c1} se superponía al ${c2} con la paciencia de un palimpsesto antiguo.`;
+
+        const p2 = elegir([
+          `Quien observaba el lienzo recordó haber visto algo parecido en un archivo olvidado: documentos doblados por la humedad, fotografías de prensa sin pie de foto, márgenes anotados con lápiz rojo. Aquí, sin embargo, la materia no era papel sino luz modulada como ${ctxObra.lenguaje}. Con la temperatura marcada en ${ctxObra.temp.toFixed(2)}, cada capa parecía negociar entre la obediencia estadística y el accidente.`,
+          `En el taller, nadie sabía con certeza si aquel gesto pertenecía a la máquina o a la memoria de quien miraba. A medida que el ${c3} ganaba terreno sobre el ${c1}, la composición adoptaba el ritmo de ${ctxObra.lenguaje}, dejando ver veladuras que recordaban tanto a las viejas placas de laboratorio como a una pintura inacabada.`
+        ], rand);
+
+        const p3 = `Durante años habían entrenado modelos pidiéndoles que reconocieran objetos cotidianos: semáforos, puentes, letras borrosas en pruebas CAPTCHA. Pero aquella noche el ejercicio era el inverso: no se trataba de clasificar el mundo, sino de dejar que una palabra como "${ctxObra.palabra}" desordenara la geometría previsible del algoritmo. ${ctxObra.tieneAudio ? 'Cada vibración del audio empujaba el color hacia bordes inesperados, haciendo que la escena respirara como un organismo vivo.' : 'Bastaba mover apenas el regulador térmico para que la atmósfera virara del recogimiento hacia una energía desbordada.'}`;
+
+        const p4 = elegir([
+          `En una segunda lectura, alguien notó que los rastros de ${c2} formaban una especie de mapa sin coordenadas. No señalaban un lugar geográfico, sino un estado afectivo: la distancia exacta entre lo que se nombra y lo que apenas se intuye. Como en las mesas de montaje donde las imágenes dialogan sin cronología, la pieza número #${ultimaSemilla} reunía fragmentos dispersos para componer una pregunta abierta.`,
+          `Al acercarse al borde del cuadro, la textura granular revelaba pequeñas zonas de indecisión: allí donde el ${c1} tocaba al ${c3}, la forma dejaba de ser contorno para convertirse en atmósfera. Era imposible decidir si aquel encuentro destruía la figura previa o daba nacimiento a otra completamente distinta.`
+        ], rand);
+
+        const p5 = `Antes de cerrar la sesión, el autor guardó aquella versión como quien sella un cuaderno de campo. Sabía que, si volvía a escribir "${ctxObra.palabra}" al día siguiente, la máquina entregaría otra constelación irrepetible, otro cruce de ${c1} y ${c2}, otra manera de recordarnos que incluso dentro del cálculo habita una forma frágil de invención.`;
+
+        texto = [p1, p2, p3, p4, p5].join('\n\n');
+      }
+
+      const palabras = texto.trim().split(/\s+/).filter(Boolean).length;
+      textoTitulo.textContent = titulo;
+      textoMeta.textContent = `${palabras} palabras`;
+      textoCuerpo.textContent = texto;
+      textoCaja.classList.add('visible');
+    }
+
+    btnPoema.addEventListener('click', () => generarTextoLiterario('poema'));
+    btnRelato.addEventListener('click', () => generarTextoLiterario('relato'));
+
+    btnCopiarTexto.addEventListener('click', async () => {
+      if (!textoCuerpo.textContent) return;
+      try {
+        await navigator.clipboard.writeText(textoTitulo.textContent + '\n\n' + textoCuerpo.textContent);
+        btnCopiarTexto.textContent = '¡Copiado!';
+        setTimeout(() => { btnCopiarTexto.textContent = 'Copiar texto'; }, 1800);
+      } catch (_) {}
+    });
+
+    btnBajarTxt.addEventListener('click', () => {
+      if (!textoCuerpo.textContent) return;
+      const contenido = textoTitulo.textContent + '\n\n' + textoCuerpo.textContent + '\n';
+      const blob = new Blob([contenido], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.download = 'atlas-iconoclash-texto-' + ultimaSemilla + '.txt';
+      a.href = url;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    });
+
+    // Geolocalización de Google Maps (lat, lng o URL con @lat,lng)
+    const geoInput = document.getElementById('geo-input');
+    const btnGeoGenerar = document.getElementById('btn-geo-generar');
+    const geoEstado = document.getElementById('geo-estado');
+    let ultimaGeo = '';
+
+    function parsearCoordenadas(raw) {
+      const m = raw.match(/(-?\d{1,2}(?:\.\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:\.\d+)?)/);
+      if (!m) return null;
+      const lat = parseFloat(m[1]);
+      const lng = parseFloat(m[2]);
+      if (Number.isNaN(lat) || Number.isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
+      return { lat, lng };
+    }
+
+    btnGeoGenerar.addEventListener('click', () => {
+      const coords = parsearCoordenadas(geoInput.value.trim());
+      if (!coords) {
+        geoEstado.innerHTML = 'Coordenadas no válidas · usa formato <code>5.5353, -73.3678</code>';
+        return;
+      }
+      // Latitud cercana al ecuador -> más cálida; latitudes altas -> más frías
+      const calidez = Math.max(0.12, Math.min(0.92, 0.90 - (Math.abs(coords.lat) / 90) * 0.78));
+      tempInput.value = calidez.toFixed(2);
+      satInput.value = String(Math.round(55 + (Math.abs(coords.lng) % 45)));
+      actualizarEtiquetasPanel();
+
+      const etiquetaGeo = `${coords.lat.toFixed(4)}, ${coords.lng.toFixed(4)}`;
+      ultimaGeo = etiquetaGeo;
+      geoEstado.innerHTML = 'Coordenadas activas: <strong>' + etiquetaGeo + '</strong> · temperatura modulada por latitud';
+      ejecutar('coordenadas ' + etiquetaGeo, true, false);
     });
 
     actualizarEtiquetasPanel();
@@ -1210,7 +1693,211 @@
             b.classList.toggle('activo', b.dataset.forma === formaActiva);
           });
         }
-        actualizarEtiquetasPanel();
+        // Generador literario (poema / relato corto o minificción de ~450-500 palabras) basado en la imagen actual
+    const btnPoema = document.getElementById('btn-poema');
+    const btnRelato = document.getElementById('btn-relato');
+    const textoCaja = document.getElementById('texto-gen-caja');
+    const textoTitulo = document.getElementById('texto-gen-titulo');
+    const textoMeta = document.getElementById('texto-gen-meta');
+    const textoCuerpo = document.getElementById('texto-gen-cuerpo');
+    const btnCopiarTexto = document.getElementById('btn-copiar-texto');
+    const btnBajarTxt = document.getElementById('btn-bajar-txt');
+
+    function rgbAHsl(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h = 0, s = 0, l = (max + min) / 2;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+        else if (max === g) h = ((b - r) / d + 2) / 6;
+        else h = ((r - g) / d + 4) / 6;
+      }
+      return { h: Math.round(h * 360), s: Math.round(s * 100), l: Math.round(l * 100) };
+    }
+
+    function nombrarColor(hsl) {
+      if (hsl.l < 16) return 'negro abisal';
+      if (hsl.l > 86 && hsl.s < 25) return 'blanco hueso';
+      if (hsl.s < 16) return hsl.l > 55 ? 'gris ceniza' : 'grafito húmedo';
+      const h = hsl.h;
+      if (h < 18 || h >= 342) return hsl.l < 42 ? 'carmín profundo' : 'rojo encendido';
+      if (h < 45) return hsl.l > 55 ? 'ámbar luminoso' : 'terracota';
+      if (h < 70) return 'ocre dorado';
+      if (h < 155) return hsl.l < 42 ? 'verde musgo' : 'verde savia';
+      if (h < 205) return 'cian de agua';
+      if (h < 255) return hsl.l < 38 ? 'azul nocturno' : 'azul cobalto';
+      if (h < 295) return 'índigo violeta';
+      return 'magenta velado';
+    }
+
+    function muestrearColoresLienzo() {
+      const W = canvas.width, H = canvas.height;
+      const pts = [[0.2, 0.2], [0.5, 0.25], [0.8, 0.2], [0.25, 0.5], [0.5, 0.5], [0.75, 0.5], [0.2, 0.8], [0.5, 0.78], [0.8, 0.8]];
+      const nombres = [];
+      for (const [px, py] of pts) {
+        const d = ctx.getImageData(Math.floor(W * px), Math.floor(H * py), 1, 1).data;
+        const nombre = nombrarColor(rgbAHsl(d[0], d[1], d[2]));
+        if (!nombres.includes(nombre)) nombres.push(nombre);
+      }
+      return nombres.length >= 2 ? nombres : ['tinta oscura', 'ceniza clara', 'carmín'];
+    }
+
+    function elegir(arr, r) {
+      return arr[Math.floor(r() * arr.length)];
+    }
+
+    function contextoObra() {
+      const tokens = tokenizar(ultimoPrompt || 'archivo');
+      const colores = muestrearColoresLienzo();
+      const temp = parseFloat(tempInput.value);
+      const clima = temp <= 0.35 ? 'frío' : (temp <= 0.65 ? 'templado' : 'cálido');
+      const lenguajes = {
+        hibrido: 'mezcla híbrida de veladuras, trazos y figuras',
+        rothko: 'campos cromáticos en veladura',
+        organica: 'manchas orgánicas húmedo sobre húmedo',
+        geometrica: 'planos geométricos traslúcidos',
+        gestual: 'trazos gestuales y salpicaduras',
+        figuras: 'siluetas y figuras suspendidas'
+      };
+      return {
+        palabra: ultimoPrompt || 'archivo',
+        tokens,
+        colores,
+        temp,
+        clima,
+        lenguaje: lenguajes[formaActiva] || formaActiva,
+        tieneImg: Boolean(imagenBase),
+        tieneAudio: Boolean(audioEl && !audioEl.paused)
+      };
+    }
+
+    function generarTextoLiterario(tipo) {
+      const ctxObra = contextoObra();
+      const rand = crearPRNG((ultimaSemilla + Math.floor(Math.random() * 99991)) >>> 0);
+      const c1 = ctxObra.colores[0];
+      const c2 = ctxObra.colores[1] || c1;
+      const c3 = ctxObra.colores[2] || c1;
+      const tokStr = ctxObra.tokens.map(t => `${t.texto} (#${t.id})`).join(', ');
+      const origenImg = ctxObra.tieneImg ? 'sobre la huella de una fotografía incorporada' : 'desde el lino vacío de la memoria digital';
+      const origenAudio = ctxObra.tieneAudio ? 'al pulso de un sonido que altera cada trazo' : 'en el silencio calculado de la máquina';
+
+      let titulo = '';
+      let texto = '';
+
+      if (tipo === 'poema') {
+        titulo = elegir([
+          `Poema para "${ctxObra.palabra}"`,
+          `Constelación en ${c1}`,
+          `Variación #${ultimaSemilla}: ${ctxObra.palabra}`
+        ], rand);
+
+        const aperturas = [
+          `Al principio fue solo una palabra: "${ctxObra.palabra}",\npartida en sílabas numéricas (${tokStr})\ncomo quien rasga una carta antes de arrojarla al agua.`,
+          `No hubo pincel ni tela, sino un cálculo breve\nque tradujo "${ctxObra.palabra}" en ${c1} y ${c2},\n${origenImg}.`
+        ];
+        const estrofas = [
+          `En la temperatura ${ctxObra.clima} de esta hora (T=${ctxObra.temp.toFixed(2)}),\nla superficie respira como ${ctxObra.lenguaje};\nlo que parecía fijo tiembla entre ${c1} y ${c3},\ny un borde incierto borra el nombre de las cosas.`,
+          `Cada fragmento conserva una probabilidad mínima:\nla máquina duda entre repetir el archivo\no abrir una grieta de ${c2} en mitad del cuadro,\n${origenAudio}.`,
+          `Quien mira no descifra un código: reconoce un gesto.\nDebajo del grano, "${ctxObra.palabra}" insiste sin pronunciarse,\ncomo una imagen superviviente que cambia de piel\ncada vez que la semilla vuelve a empezar en #${ultimaSemilla}.`
+        ];
+        const cierres = [
+          `Nada queda quieto en este palimpsesto:\nlo que el ojo retiene es apenas la estela del color\nantes de la próxima iteración.`,
+          `Guardamos la lámina antes de que se disuelva:\nun instante de ${c1} sobre ${c2},\nfirmado por el azar y por la mano que preguntó.`
+        ];
+        texto = [elegir(aperturas, rand), ...estrofas.sort(() => rand() - 0.5), elegir(cierres, rand)].join('\n\n');
+      } else {
+        titulo = elegir([
+          `Relato de la semilla #${ultimaSemilla}`,
+          `Minificción en ${c1} y ${c2}`,
+          `Crónica breve de "${ctxObra.palabra}"`
+        ], rand);
+
+        const p1 = `Todo comenzó cuando alguien escribió "${ctxObra.palabra}" frente a una pantalla en blanco, sin saber si buscaba una respuesta o una ruptura. En menos de un parpadeo, el sistema descompuso aquella entrada en piezas mínimas —${tokStr}— y las arrojó sobre un plano ${ctxObra.clima}, ${origenImg}. Lo que emergió no era una ilustración literal ni un diagrama exacto, sino una superficie inquieta donde el ${c1} se superponía al ${c2} con la paciencia de un palimpsesto antiguo.`;
+
+        const p2 = elegir([
+          `Quien observaba el lienzo recordó haber visto algo parecido en un archivo olvidado: documentos doblados por la humedad, fotografías de prensa sin pie de foto, márgenes anotados con lápiz rojo. Aquí, sin embargo, la materia no era papel sino luz modulada como ${ctxObra.lenguaje}. Con la temperatura marcada en ${ctxObra.temp.toFixed(2)}, cada capa parecía negociar entre la obediencia estadística y el accidente.`,
+          `En el taller, nadie sabía con certeza si aquel gesto pertenecía a la máquina o a la memoria de quien miraba. A medida que el ${c3} ganaba terreno sobre el ${c1}, la composición adoptaba el ritmo de ${ctxObra.lenguaje}, dejando ver veladuras que recordaban tanto a las viejas placas de laboratorio como a una pintura inacabada.`
+        ], rand);
+
+        const p3 = `Durante años habían entrenado modelos pidiéndoles que reconocieran objetos cotidianos: semáforos, puentes, letras borrosas en pruebas CAPTCHA. Pero aquella noche el ejercicio era el inverso: no se trataba de clasificar el mundo, sino de dejar que una palabra como "${ctxObra.palabra}" desordenara la geometría previsible del algoritmo. ${ctxObra.tieneAudio ? 'Cada vibración del audio empujaba el color hacia bordes inesperados, haciendo que la escena respirara como un organismo vivo.' : 'Bastaba mover apenas el regulador térmico para que la atmósfera virara del recogimiento hacia una energía desbordada.'}`;
+
+        const p4 = elegir([
+          `En una segunda lectura, alguien notó que los rastros de ${c2} formaban una especie de mapa sin coordenadas. No señalaban un lugar geográfico, sino un estado afectivo: la distancia exacta entre lo que se nombra y lo que apenas se intuye. Como en las mesas de montaje donde las imágenes dialogan sin cronología, la pieza número #${ultimaSemilla} reunía fragmentos dispersos para componer una pregunta abierta.`,
+          `Al acercarse al borde del cuadro, la textura granular revelaba pequeñas zonas de indecisión: allí donde el ${c1} tocaba al ${c3}, la forma dejaba de ser contorno para convertirse en atmósfera. Era imposible decidir si aquel encuentro destruía la figura previa o daba nacimiento a otra completamente distinta.`
+        ], rand);
+
+        const p5 = `Antes de cerrar la sesión, el autor guardó aquella versión como quien sella un cuaderno de campo. Sabía que, si volvía a escribir "${ctxObra.palabra}" al día siguiente, la máquina entregaría otra constelación irrepetible, otro cruce de ${c1} y ${c2}, otra manera de recordarnos que incluso dentro del cálculo habita una forma frágil de invención.`;
+
+        texto = [p1, p2, p3, p4, p5].join('\n\n');
+      }
+
+      const palabras = texto.trim().split(/\s+/).filter(Boolean).length;
+      textoTitulo.textContent = titulo;
+      textoMeta.textContent = `${palabras} palabras`;
+      textoCuerpo.textContent = texto;
+      textoCaja.classList.add('visible');
+    }
+
+    btnPoema.addEventListener('click', () => generarTextoLiterario('poema'));
+    btnRelato.addEventListener('click', () => generarTextoLiterario('relato'));
+
+    btnCopiarTexto.addEventListener('click', async () => {
+      if (!textoCuerpo.textContent) return;
+      try {
+        await navigator.clipboard.writeText(textoTitulo.textContent + '\n\n' + textoCuerpo.textContent);
+        btnCopiarTexto.textContent = '¡Copiado!';
+        setTimeout(() => { btnCopiarTexto.textContent = 'Copiar texto'; }, 1800);
+      } catch (_) {}
+    });
+
+    btnBajarTxt.addEventListener('click', () => {
+      if (!textoCuerpo.textContent) return;
+      const contenido = textoTitulo.textContent + '\n\n' + textoCuerpo.textContent + '\n';
+      const blob = new Blob([contenido], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.download = 'atlas-iconoclash-texto-' + ultimaSemilla + '.txt';
+      a.href = url;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    });
+
+    // Geolocalización de Google Maps (lat, lng o URL con @lat,lng)
+    const geoInput = document.getElementById('geo-input');
+    const btnGeoGenerar = document.getElementById('btn-geo-generar');
+    const geoEstado = document.getElementById('geo-estado');
+    let ultimaGeo = '';
+
+    function parsearCoordenadas(raw) {
+      const m = raw.match(/(-?\d{1,2}(?:\.\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:\.\d+)?)/);
+      if (!m) return null;
+      const lat = parseFloat(m[1]);
+      const lng = parseFloat(m[2]);
+      if (Number.isNaN(lat) || Number.isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
+      return { lat, lng };
+    }
+
+    btnGeoGenerar.addEventListener('click', () => {
+      const coords = parsearCoordenadas(geoInput.value.trim());
+      if (!coords) {
+        geoEstado.innerHTML = 'Coordenadas no válidas · usa formato <code>5.5353, -73.3678</code>';
+        return;
+      }
+      // Latitud cercana al ecuador -> más cálida; latitudes altas -> más frías
+      const calidez = Math.max(0.12, Math.min(0.92, 0.90 - (Math.abs(coords.lat) / 90) * 0.78));
+      tempInput.value = calidez.toFixed(2);
+      satInput.value = String(Math.round(55 + (Math.abs(coords.lng) % 45)));
+      actualizarEtiquetasPanel();
+
+      const etiquetaGeo = `${coords.lat.toFixed(4)}, ${coords.lng.toFixed(4)}`;
+      ultimaGeo = etiquetaGeo;
+      geoEstado.innerHTML = 'Coordenadas activas: <strong>' + etiquetaGeo + '</strong> · temperatura modulada por latitud';
+      ejecutar('coordenadas ' + etiquetaGeo, true, false);
+    });
+
+    actualizarEtiquetasPanel();
       }
 
       const base = tokens.reduce((acc, t) => acc + t.id, 0);
@@ -1436,7 +2123,211 @@
       tempInput.value = tMod.toFixed(2);
       satInput.value = String(satMod);
       densInput.value = String(densMod);
+      // Generador literario (poema / relato corto o minificción de ~450-500 palabras) basado en la imagen actual
+    const btnPoema = document.getElementById('btn-poema');
+    const btnRelato = document.getElementById('btn-relato');
+    const textoCaja = document.getElementById('texto-gen-caja');
+    const textoTitulo = document.getElementById('texto-gen-titulo');
+    const textoMeta = document.getElementById('texto-gen-meta');
+    const textoCuerpo = document.getElementById('texto-gen-cuerpo');
+    const btnCopiarTexto = document.getElementById('btn-copiar-texto');
+    const btnBajarTxt = document.getElementById('btn-bajar-txt');
+
+    function rgbAHsl(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h = 0, s = 0, l = (max + min) / 2;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+        else if (max === g) h = ((b - r) / d + 2) / 6;
+        else h = ((r - g) / d + 4) / 6;
+      }
+      return { h: Math.round(h * 360), s: Math.round(s * 100), l: Math.round(l * 100) };
+    }
+
+    function nombrarColor(hsl) {
+      if (hsl.l < 16) return 'negro abisal';
+      if (hsl.l > 86 && hsl.s < 25) return 'blanco hueso';
+      if (hsl.s < 16) return hsl.l > 55 ? 'gris ceniza' : 'grafito húmedo';
+      const h = hsl.h;
+      if (h < 18 || h >= 342) return hsl.l < 42 ? 'carmín profundo' : 'rojo encendido';
+      if (h < 45) return hsl.l > 55 ? 'ámbar luminoso' : 'terracota';
+      if (h < 70) return 'ocre dorado';
+      if (h < 155) return hsl.l < 42 ? 'verde musgo' : 'verde savia';
+      if (h < 205) return 'cian de agua';
+      if (h < 255) return hsl.l < 38 ? 'azul nocturno' : 'azul cobalto';
+      if (h < 295) return 'índigo violeta';
+      return 'magenta velado';
+    }
+
+    function muestrearColoresLienzo() {
+      const W = canvas.width, H = canvas.height;
+      const pts = [[0.2, 0.2], [0.5, 0.25], [0.8, 0.2], [0.25, 0.5], [0.5, 0.5], [0.75, 0.5], [0.2, 0.8], [0.5, 0.78], [0.8, 0.8]];
+      const nombres = [];
+      for (const [px, py] of pts) {
+        const d = ctx.getImageData(Math.floor(W * px), Math.floor(H * py), 1, 1).data;
+        const nombre = nombrarColor(rgbAHsl(d[0], d[1], d[2]));
+        if (!nombres.includes(nombre)) nombres.push(nombre);
+      }
+      return nombres.length >= 2 ? nombres : ['tinta oscura', 'ceniza clara', 'carmín'];
+    }
+
+    function elegir(arr, r) {
+      return arr[Math.floor(r() * arr.length)];
+    }
+
+    function contextoObra() {
+      const tokens = tokenizar(ultimoPrompt || 'archivo');
+      const colores = muestrearColoresLienzo();
+      const temp = parseFloat(tempInput.value);
+      const clima = temp <= 0.35 ? 'frío' : (temp <= 0.65 ? 'templado' : 'cálido');
+      const lenguajes = {
+        hibrido: 'mezcla híbrida de veladuras, trazos y figuras',
+        rothko: 'campos cromáticos en veladura',
+        organica: 'manchas orgánicas húmedo sobre húmedo',
+        geometrica: 'planos geométricos traslúcidos',
+        gestual: 'trazos gestuales y salpicaduras',
+        figuras: 'siluetas y figuras suspendidas'
+      };
+      return {
+        palabra: ultimoPrompt || 'archivo',
+        tokens,
+        colores,
+        temp,
+        clima,
+        lenguaje: lenguajes[formaActiva] || formaActiva,
+        tieneImg: Boolean(imagenBase),
+        tieneAudio: Boolean(audioEl && !audioEl.paused)
+      };
+    }
+
+    function generarTextoLiterario(tipo) {
+      const ctxObra = contextoObra();
+      const rand = crearPRNG((ultimaSemilla + Math.floor(Math.random() * 99991)) >>> 0);
+      const c1 = ctxObra.colores[0];
+      const c2 = ctxObra.colores[1] || c1;
+      const c3 = ctxObra.colores[2] || c1;
+      const tokStr = ctxObra.tokens.map(t => `${t.texto} (#${t.id})`).join(', ');
+      const origenImg = ctxObra.tieneImg ? 'sobre la huella de una fotografía incorporada' : 'desde el lino vacío de la memoria digital';
+      const origenAudio = ctxObra.tieneAudio ? 'al pulso de un sonido que altera cada trazo' : 'en el silencio calculado de la máquina';
+
+      let titulo = '';
+      let texto = '';
+
+      if (tipo === 'poema') {
+        titulo = elegir([
+          `Poema para "${ctxObra.palabra}"`,
+          `Constelación en ${c1}`,
+          `Variación #${ultimaSemilla}: ${ctxObra.palabra}`
+        ], rand);
+
+        const aperturas = [
+          `Al principio fue solo una palabra: "${ctxObra.palabra}",\npartida en sílabas numéricas (${tokStr})\ncomo quien rasga una carta antes de arrojarla al agua.`,
+          `No hubo pincel ni tela, sino un cálculo breve\nque tradujo "${ctxObra.palabra}" en ${c1} y ${c2},\n${origenImg}.`
+        ];
+        const estrofas = [
+          `En la temperatura ${ctxObra.clima} de esta hora (T=${ctxObra.temp.toFixed(2)}),\nla superficie respira como ${ctxObra.lenguaje};\nlo que parecía fijo tiembla entre ${c1} y ${c3},\ny un borde incierto borra el nombre de las cosas.`,
+          `Cada fragmento conserva una probabilidad mínima:\nla máquina duda entre repetir el archivo\no abrir una grieta de ${c2} en mitad del cuadro,\n${origenAudio}.`,
+          `Quien mira no descifra un código: reconoce un gesto.\nDebajo del grano, "${ctxObra.palabra}" insiste sin pronunciarse,\ncomo una imagen superviviente que cambia de piel\ncada vez que la semilla vuelve a empezar en #${ultimaSemilla}.`
+        ];
+        const cierres = [
+          `Nada queda quieto en este palimpsesto:\nlo que el ojo retiene es apenas la estela del color\nantes de la próxima iteración.`,
+          `Guardamos la lámina antes de que se disuelva:\nun instante de ${c1} sobre ${c2},\nfirmado por el azar y por la mano que preguntó.`
+        ];
+        texto = [elegir(aperturas, rand), ...estrofas.sort(() => rand() - 0.5), elegir(cierres, rand)].join('\n\n');
+      } else {
+        titulo = elegir([
+          `Relato de la semilla #${ultimaSemilla}`,
+          `Minificción en ${c1} y ${c2}`,
+          `Crónica breve de "${ctxObra.palabra}"`
+        ], rand);
+
+        const p1 = `Todo comenzó cuando alguien escribió "${ctxObra.palabra}" frente a una pantalla en blanco, sin saber si buscaba una respuesta o una ruptura. En menos de un parpadeo, el sistema descompuso aquella entrada en piezas mínimas —${tokStr}— y las arrojó sobre un plano ${ctxObra.clima}, ${origenImg}. Lo que emergió no era una ilustración literal ni un diagrama exacto, sino una superficie inquieta donde el ${c1} se superponía al ${c2} con la paciencia de un palimpsesto antiguo.`;
+
+        const p2 = elegir([
+          `Quien observaba el lienzo recordó haber visto algo parecido en un archivo olvidado: documentos doblados por la humedad, fotografías de prensa sin pie de foto, márgenes anotados con lápiz rojo. Aquí, sin embargo, la materia no era papel sino luz modulada como ${ctxObra.lenguaje}. Con la temperatura marcada en ${ctxObra.temp.toFixed(2)}, cada capa parecía negociar entre la obediencia estadística y el accidente.`,
+          `En el taller, nadie sabía con certeza si aquel gesto pertenecía a la máquina o a la memoria de quien miraba. A medida que el ${c3} ganaba terreno sobre el ${c1}, la composición adoptaba el ritmo de ${ctxObra.lenguaje}, dejando ver veladuras que recordaban tanto a las viejas placas de laboratorio como a una pintura inacabada.`
+        ], rand);
+
+        const p3 = `Durante años habían entrenado modelos pidiéndoles que reconocieran objetos cotidianos: semáforos, puentes, letras borrosas en pruebas CAPTCHA. Pero aquella noche el ejercicio era el inverso: no se trataba de clasificar el mundo, sino de dejar que una palabra como "${ctxObra.palabra}" desordenara la geometría previsible del algoritmo. ${ctxObra.tieneAudio ? 'Cada vibración del audio empujaba el color hacia bordes inesperados, haciendo que la escena respirara como un organismo vivo.' : 'Bastaba mover apenas el regulador térmico para que la atmósfera virara del recogimiento hacia una energía desbordada.'}`;
+
+        const p4 = elegir([
+          `En una segunda lectura, alguien notó que los rastros de ${c2} formaban una especie de mapa sin coordenadas. No señalaban un lugar geográfico, sino un estado afectivo: la distancia exacta entre lo que se nombra y lo que apenas se intuye. Como en las mesas de montaje donde las imágenes dialogan sin cronología, la pieza número #${ultimaSemilla} reunía fragmentos dispersos para componer una pregunta abierta.`,
+          `Al acercarse al borde del cuadro, la textura granular revelaba pequeñas zonas de indecisión: allí donde el ${c1} tocaba al ${c3}, la forma dejaba de ser contorno para convertirse en atmósfera. Era imposible decidir si aquel encuentro destruía la figura previa o daba nacimiento a otra completamente distinta.`
+        ], rand);
+
+        const p5 = `Antes de cerrar la sesión, el autor guardó aquella versión como quien sella un cuaderno de campo. Sabía que, si volvía a escribir "${ctxObra.palabra}" al día siguiente, la máquina entregaría otra constelación irrepetible, otro cruce de ${c1} y ${c2}, otra manera de recordarnos que incluso dentro del cálculo habita una forma frágil de invención.`;
+
+        texto = [p1, p2, p3, p4, p5].join('\n\n');
+      }
+
+      const palabras = texto.trim().split(/\s+/).filter(Boolean).length;
+      textoTitulo.textContent = titulo;
+      textoMeta.textContent = `${palabras} palabras`;
+      textoCuerpo.textContent = texto;
+      textoCaja.classList.add('visible');
+    }
+
+    btnPoema.addEventListener('click', () => generarTextoLiterario('poema'));
+    btnRelato.addEventListener('click', () => generarTextoLiterario('relato'));
+
+    btnCopiarTexto.addEventListener('click', async () => {
+      if (!textoCuerpo.textContent) return;
+      try {
+        await navigator.clipboard.writeText(textoTitulo.textContent + '\n\n' + textoCuerpo.textContent);
+        btnCopiarTexto.textContent = '¡Copiado!';
+        setTimeout(() => { btnCopiarTexto.textContent = 'Copiar texto'; }, 1800);
+      } catch (_) {}
+    });
+
+    btnBajarTxt.addEventListener('click', () => {
+      if (!textoCuerpo.textContent) return;
+      const contenido = textoTitulo.textContent + '\n\n' + textoCuerpo.textContent + '\n';
+      const blob = new Blob([contenido], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.download = 'atlas-iconoclash-texto-' + ultimaSemilla + '.txt';
+      a.href = url;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    });
+
+    // Geolocalización de Google Maps (lat, lng o URL con @lat,lng)
+    const geoInput = document.getElementById('geo-input');
+    const btnGeoGenerar = document.getElementById('btn-geo-generar');
+    const geoEstado = document.getElementById('geo-estado');
+    let ultimaGeo = '';
+
+    function parsearCoordenadas(raw) {
+      const m = raw.match(/(-?\d{1,2}(?:\.\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:\.\d+)?)/);
+      if (!m) return null;
+      const lat = parseFloat(m[1]);
+      const lng = parseFloat(m[2]);
+      if (Number.isNaN(lat) || Number.isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
+      return { lat, lng };
+    }
+
+    btnGeoGenerar.addEventListener('click', () => {
+      const coords = parsearCoordenadas(geoInput.value.trim());
+      if (!coords) {
+        geoEstado.innerHTML = 'Coordenadas no válidas · usa formato <code>5.5353, -73.3678</code>';
+        return;
+      }
+      // Latitud cercana al ecuador -> más cálida; latitudes altas -> más frías
+      const calidez = Math.max(0.12, Math.min(0.92, 0.90 - (Math.abs(coords.lat) / 90) * 0.78));
+      tempInput.value = calidez.toFixed(2);
+      satInput.value = String(Math.round(55 + (Math.abs(coords.lng) % 45)));
       actualizarEtiquetasPanel();
+
+      const etiquetaGeo = `${coords.lat.toFixed(4)}, ${coords.lng.toFixed(4)}`;
+      ultimaGeo = etiquetaGeo;
+      geoEstado.innerHTML = 'Coordenadas activas: <strong>' + etiquetaGeo + '</strong> · temperatura modulada por latitud';
+      ejecutar('coordenadas ' + etiquetaGeo, true, false);
+    });
+
+    actualizarEtiquetasPanel();
 
       const semillaAudio = (ultimaSemilla + Math.floor(intensidad * 997 + promAgudos * 313)) >>> 0;
       dibujar(tokenizar(ultimoPrompt), semillaAudio, ultimoPrompt);
@@ -1502,6 +2393,210 @@
       btnAudioPlay.disabled = true;
       btnAudioQuitar.disabled = true;
       btnAudioPlay.textContent = 'Reproducir';
+    });
+
+    // Generador literario (poema / relato corto o minificción de ~450-500 palabras) basado en la imagen actual
+    const btnPoema = document.getElementById('btn-poema');
+    const btnRelato = document.getElementById('btn-relato');
+    const textoCaja = document.getElementById('texto-gen-caja');
+    const textoTitulo = document.getElementById('texto-gen-titulo');
+    const textoMeta = document.getElementById('texto-gen-meta');
+    const textoCuerpo = document.getElementById('texto-gen-cuerpo');
+    const btnCopiarTexto = document.getElementById('btn-copiar-texto');
+    const btnBajarTxt = document.getElementById('btn-bajar-txt');
+
+    function rgbAHsl(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h = 0, s = 0, l = (max + min) / 2;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+        else if (max === g) h = ((b - r) / d + 2) / 6;
+        else h = ((r - g) / d + 4) / 6;
+      }
+      return { h: Math.round(h * 360), s: Math.round(s * 100), l: Math.round(l * 100) };
+    }
+
+    function nombrarColor(hsl) {
+      if (hsl.l < 16) return 'negro abisal';
+      if (hsl.l > 86 && hsl.s < 25) return 'blanco hueso';
+      if (hsl.s < 16) return hsl.l > 55 ? 'gris ceniza' : 'grafito húmedo';
+      const h = hsl.h;
+      if (h < 18 || h >= 342) return hsl.l < 42 ? 'carmín profundo' : 'rojo encendido';
+      if (h < 45) return hsl.l > 55 ? 'ámbar luminoso' : 'terracota';
+      if (h < 70) return 'ocre dorado';
+      if (h < 155) return hsl.l < 42 ? 'verde musgo' : 'verde savia';
+      if (h < 205) return 'cian de agua';
+      if (h < 255) return hsl.l < 38 ? 'azul nocturno' : 'azul cobalto';
+      if (h < 295) return 'índigo violeta';
+      return 'magenta velado';
+    }
+
+    function muestrearColoresLienzo() {
+      const W = canvas.width, H = canvas.height;
+      const pts = [[0.2, 0.2], [0.5, 0.25], [0.8, 0.2], [0.25, 0.5], [0.5, 0.5], [0.75, 0.5], [0.2, 0.8], [0.5, 0.78], [0.8, 0.8]];
+      const nombres = [];
+      for (const [px, py] of pts) {
+        const d = ctx.getImageData(Math.floor(W * px), Math.floor(H * py), 1, 1).data;
+        const nombre = nombrarColor(rgbAHsl(d[0], d[1], d[2]));
+        if (!nombres.includes(nombre)) nombres.push(nombre);
+      }
+      return nombres.length >= 2 ? nombres : ['tinta oscura', 'ceniza clara', 'carmín'];
+    }
+
+    function elegir(arr, r) {
+      return arr[Math.floor(r() * arr.length)];
+    }
+
+    function contextoObra() {
+      const tokens = tokenizar(ultimoPrompt || 'archivo');
+      const colores = muestrearColoresLienzo();
+      const temp = parseFloat(tempInput.value);
+      const clima = temp <= 0.35 ? 'frío' : (temp <= 0.65 ? 'templado' : 'cálido');
+      const lenguajes = {
+        hibrido: 'mezcla híbrida de veladuras, trazos y figuras',
+        rothko: 'campos cromáticos en veladura',
+        organica: 'manchas orgánicas húmedo sobre húmedo',
+        geometrica: 'planos geométricos traslúcidos',
+        gestual: 'trazos gestuales y salpicaduras',
+        figuras: 'siluetas y figuras suspendidas'
+      };
+      return {
+        palabra: ultimoPrompt || 'archivo',
+        tokens,
+        colores,
+        temp,
+        clima,
+        lenguaje: lenguajes[formaActiva] || formaActiva,
+        tieneImg: Boolean(imagenBase),
+        tieneAudio: Boolean(audioEl && !audioEl.paused)
+      };
+    }
+
+    function generarTextoLiterario(tipo) {
+      const ctxObra = contextoObra();
+      const rand = crearPRNG((ultimaSemilla + Math.floor(Math.random() * 99991)) >>> 0);
+      const c1 = ctxObra.colores[0];
+      const c2 = ctxObra.colores[1] || c1;
+      const c3 = ctxObra.colores[2] || c1;
+      const tokStr = ctxObra.tokens.map(t => `${t.texto} (#${t.id})`).join(', ');
+      const origenImg = ctxObra.tieneImg ? 'sobre la huella de una fotografía incorporada' : 'desde el lino vacío de la memoria digital';
+      const origenAudio = ctxObra.tieneAudio ? 'al pulso de un sonido que altera cada trazo' : 'en el silencio calculado de la máquina';
+
+      let titulo = '';
+      let texto = '';
+
+      if (tipo === 'poema') {
+        titulo = elegir([
+          `Poema para "${ctxObra.palabra}"`,
+          `Constelación en ${c1}`,
+          `Variación #${ultimaSemilla}: ${ctxObra.palabra}`
+        ], rand);
+
+        const aperturas = [
+          `Al principio fue solo una palabra: "${ctxObra.palabra}",\npartida en sílabas numéricas (${tokStr})\ncomo quien rasga una carta antes de arrojarla al agua.`,
+          `No hubo pincel ni tela, sino un cálculo breve\nque tradujo "${ctxObra.palabra}" en ${c1} y ${c2},\n${origenImg}.`
+        ];
+        const estrofas = [
+          `En la temperatura ${ctxObra.clima} de esta hora (T=${ctxObra.temp.toFixed(2)}),\nla superficie respira como ${ctxObra.lenguaje};\nlo que parecía fijo tiembla entre ${c1} y ${c3},\ny un borde incierto borra el nombre de las cosas.`,
+          `Cada fragmento conserva una probabilidad mínima:\nla máquina duda entre repetir el archivo\no abrir una grieta de ${c2} en mitad del cuadro,\n${origenAudio}.`,
+          `Quien mira no descifra un código: reconoce un gesto.\nDebajo del grano, "${ctxObra.palabra}" insiste sin pronunciarse,\ncomo una imagen superviviente que cambia de piel\ncada vez que la semilla vuelve a empezar en #${ultimaSemilla}.`
+        ];
+        const cierres = [
+          `Nada queda quieto en este palimpsesto:\nlo que el ojo retiene es apenas la estela del color\nantes de la próxima iteración.`,
+          `Guardamos la lámina antes de que se disuelva:\nun instante de ${c1} sobre ${c2},\nfirmado por el azar y por la mano que preguntó.`
+        ];
+        texto = [elegir(aperturas, rand), ...estrofas.sort(() => rand() - 0.5), elegir(cierres, rand)].join('\n\n');
+      } else {
+        titulo = elegir([
+          `Relato de la semilla #${ultimaSemilla}`,
+          `Minificción en ${c1} y ${c2}`,
+          `Crónica breve de "${ctxObra.palabra}"`
+        ], rand);
+
+        const p1 = `Todo comenzó cuando alguien escribió "${ctxObra.palabra}" frente a una pantalla en blanco, sin saber si buscaba una respuesta o una ruptura. En menos de un parpadeo, el sistema descompuso aquella entrada en piezas mínimas —${tokStr}— y las arrojó sobre un plano ${ctxObra.clima}, ${origenImg}. Lo que emergió no era una ilustración literal ni un diagrama exacto, sino una superficie inquieta donde el ${c1} se superponía al ${c2} con la paciencia de un palimpsesto antiguo.`;
+
+        const p2 = elegir([
+          `Quien observaba el lienzo recordó haber visto algo parecido en un archivo olvidado: documentos doblados por la humedad, fotografías de prensa sin pie de foto, márgenes anotados con lápiz rojo. Aquí, sin embargo, la materia no era papel sino luz modulada como ${ctxObra.lenguaje}. Con la temperatura marcada en ${ctxObra.temp.toFixed(2)}, cada capa parecía negociar entre la obediencia estadística y el accidente.`,
+          `En el taller, nadie sabía con certeza si aquel gesto pertenecía a la máquina o a la memoria de quien miraba. A medida que el ${c3} ganaba terreno sobre el ${c1}, la composición adoptaba el ritmo de ${ctxObra.lenguaje}, dejando ver veladuras que recordaban tanto a las viejas placas de laboratorio como a una pintura inacabada.`
+        ], rand);
+
+        const p3 = `Durante años habían entrenado modelos pidiéndoles que reconocieran objetos cotidianos: semáforos, puentes, letras borrosas en pruebas CAPTCHA. Pero aquella noche el ejercicio era el inverso: no se trataba de clasificar el mundo, sino de dejar que una palabra como "${ctxObra.palabra}" desordenara la geometría previsible del algoritmo. ${ctxObra.tieneAudio ? 'Cada vibración del audio empujaba el color hacia bordes inesperados, haciendo que la escena respirara como un organismo vivo.' : 'Bastaba mover apenas el regulador térmico para que la atmósfera virara del recogimiento hacia una energía desbordada.'}`;
+
+        const p4 = elegir([
+          `En una segunda lectura, alguien notó que los rastros de ${c2} formaban una especie de mapa sin coordenadas. No señalaban un lugar geográfico, sino un estado afectivo: la distancia exacta entre lo que se nombra y lo que apenas se intuye. Como en las mesas de montaje donde las imágenes dialogan sin cronología, la pieza número #${ultimaSemilla} reunía fragmentos dispersos para componer una pregunta abierta.`,
+          `Al acercarse al borde del cuadro, la textura granular revelaba pequeñas zonas de indecisión: allí donde el ${c1} tocaba al ${c3}, la forma dejaba de ser contorno para convertirse en atmósfera. Era imposible decidir si aquel encuentro destruía la figura previa o daba nacimiento a otra completamente distinta.`
+        ], rand);
+
+        const p5 = `Antes de cerrar la sesión, el autor guardó aquella versión como quien sella un cuaderno de campo. Sabía que, si volvía a escribir "${ctxObra.palabra}" al día siguiente, la máquina entregaría otra constelación irrepetible, otro cruce de ${c1} y ${c2}, otra manera de recordarnos que incluso dentro del cálculo habita una forma frágil de invención.`;
+
+        texto = [p1, p2, p3, p4, p5].join('\n\n');
+      }
+
+      const palabras = texto.trim().split(/\s+/).filter(Boolean).length;
+      textoTitulo.textContent = titulo;
+      textoMeta.textContent = `${palabras} palabras`;
+      textoCuerpo.textContent = texto;
+      textoCaja.classList.add('visible');
+    }
+
+    btnPoema.addEventListener('click', () => generarTextoLiterario('poema'));
+    btnRelato.addEventListener('click', () => generarTextoLiterario('relato'));
+
+    btnCopiarTexto.addEventListener('click', async () => {
+      if (!textoCuerpo.textContent) return;
+      try {
+        await navigator.clipboard.writeText(textoTitulo.textContent + '\n\n' + textoCuerpo.textContent);
+        btnCopiarTexto.textContent = '¡Copiado!';
+        setTimeout(() => { btnCopiarTexto.textContent = 'Copiar texto'; }, 1800);
+      } catch (_) {}
+    });
+
+    btnBajarTxt.addEventListener('click', () => {
+      if (!textoCuerpo.textContent) return;
+      const contenido = textoTitulo.textContent + '\n\n' + textoCuerpo.textContent + '\n';
+      const blob = new Blob([contenido], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.download = 'atlas-iconoclash-texto-' + ultimaSemilla + '.txt';
+      a.href = url;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    });
+
+    // Geolocalización de Google Maps (lat, lng o URL con @lat,lng)
+    const geoInput = document.getElementById('geo-input');
+    const btnGeoGenerar = document.getElementById('btn-geo-generar');
+    const geoEstado = document.getElementById('geo-estado');
+    let ultimaGeo = '';
+
+    function parsearCoordenadas(raw) {
+      const m = raw.match(/(-?\d{1,2}(?:\.\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:\.\d+)?)/);
+      if (!m) return null;
+      const lat = parseFloat(m[1]);
+      const lng = parseFloat(m[2]);
+      if (Number.isNaN(lat) || Number.isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
+      return { lat, lng };
+    }
+
+    btnGeoGenerar.addEventListener('click', () => {
+      const coords = parsearCoordenadas(geoInput.value.trim());
+      if (!coords) {
+        geoEstado.innerHTML = 'Coordenadas no válidas · usa formato <code>5.5353, -73.3678</code>';
+        return;
+      }
+      // Latitud cercana al ecuador -> más cálida; latitudes altas -> más frías
+      const calidez = Math.max(0.12, Math.min(0.92, 0.90 - (Math.abs(coords.lat) / 90) * 0.78));
+      tempInput.value = calidez.toFixed(2);
+      satInput.value = String(Math.round(55 + (Math.abs(coords.lng) % 45)));
+      actualizarEtiquetasPanel();
+
+      const etiquetaGeo = `${coords.lat.toFixed(4)}, ${coords.lng.toFixed(4)}`;
+      ultimaGeo = etiquetaGeo;
+      geoEstado.innerHTML = 'Coordenadas activas: <strong>' + etiquetaGeo + '</strong> · temperatura modulada por latitud';
+      ejecutar('coordenadas ' + etiquetaGeo, true, false);
     });
 
     actualizarEtiquetasPanel();
