@@ -543,6 +543,7 @@
           <div class="texto-gen-acciones">
             <button type="button" class="btn btn-sec" id="btn-poema">Generar poema</button>
             <button type="button" class="btn btn-sec" id="btn-relato">Generar relato / minificción</button>
+            <button type="button" class="btn btn-sec" id="btn-cadaver">Generar cadáver exquisito</button>
           </div>
           <div class="texto-gen-caja" id="texto-gen-caja">
             <div class="texto-gen-head">
@@ -813,6 +814,7 @@
       // Generador literario (poema / relato corto o minificción de ~450-500 palabras) basado en la imagen actual
     const btnPoema = document.getElementById('btn-poema');
     const btnRelato = document.getElementById('btn-relato');
+    const btnCadaver = document.getElementById('btn-cadaver');
     const textoCaja = document.getElementById('texto-gen-caja');
     const textoTitulo = document.getElementById('texto-gen-titulo');
     const textoMeta = document.getElementById('texto-gen-meta');
@@ -903,7 +905,53 @@
       let titulo = '';
       let texto = '';
 
-      if (tipo === 'poema') {
+      if (tipo === 'cadaver') {
+        titulo = elegir([
+          `Cadáver exquisito · #${ultimaSemilla}`,
+          `Pliegue surrealista sobre "${ctxObra.palabra}"`,
+          `Mesa de montaje #${ultimaSemilla}`
+        ], rand);
+        const sujetos = [
+          `Un reloj de ${c1}`,
+          `La sombra líquida de "${ctxObra.palabra}"`,
+          `Un archivo sin párpados`,
+          `El triángulo dormido del ${c2}`,
+          `Una escalera de sal y ${c3}`,
+          `El espejo que recuerda otra temperatura`
+        ];
+        const verbos = [
+          `desdobla en silencio`,
+          `mastica con paciencia`,
+          `atraviesa sin permiso`,
+          `bautiza con ceniza`,
+          `intercambia de lugar con`,
+          `cose con hilo de cobre`
+        ];
+        const objetos = [
+          `la garganta de un mapa antiguo`,
+          `siete pájaros de grafito húmedo`,
+          `el eco de una fotografía sin fecha`,
+          `un mar doblado dentro de un sobre`,
+          `la espiral secreta del token #${ctxObra.tokens[0].id}`,
+          `una ventana abierta hacia la lluvia inversa`
+        ];
+        const cierresSur = [
+          `mientras ${c2} aprende a pronunciar su propio nombre al revés.`,
+          `bajo la mirada distraída de un faro que solo alumbra hacia adentro.`,
+          `y nadie recuerda qué mano dobló primero el papel.`,
+          `justo antes de que la semilla #${ultimaSemilla} vuelva a cambiar de rostro.`
+        ];
+        const pliegues = [];
+        const numPliegues = 6;
+        for (let p = 0; p < numPliegues; p++) {
+          const s = elegir(sujetos, rand);
+          const v = elegir(verbos, rand);
+          const o = elegir(objetos, rand);
+          const fin = p === numPliegues - 1 ? '\n' + elegir(cierresSur, rand) : '';
+          pliegues.push(`Pliegue ${p + 1} · ${s} ${v} ${o}${fin}`);
+        }
+        texto = pliegues.join('\n\n');
+      } else if (tipo === 'poema') {
         titulo = elegir([
           `Poema para "${ctxObra.palabra}"`,
           `Constelación en ${c1}`,
@@ -959,6 +1007,7 @@
 
     btnPoema.addEventListener('click', () => generarTextoLiterario('poema'));
     btnRelato.addEventListener('click', () => generarTextoLiterario('relato'));
+    btnCadaver.addEventListener('click', () => generarTextoLiterario('cadaver'));
 
     btnCopiarTexto.addEventListener('click', async () => {
       if (!textoCuerpo.textContent) return;
@@ -1085,6 +1134,7 @@
     // Generador literario (poema / relato corto o minificción de ~450-500 palabras) basado en la imagen actual
     const btnPoema = document.getElementById('btn-poema');
     const btnRelato = document.getElementById('btn-relato');
+    const btnCadaver = document.getElementById('btn-cadaver');
     const textoCaja = document.getElementById('texto-gen-caja');
     const textoTitulo = document.getElementById('texto-gen-titulo');
     const textoMeta = document.getElementById('texto-gen-meta');
@@ -1175,7 +1225,53 @@
       let titulo = '';
       let texto = '';
 
-      if (tipo === 'poema') {
+      if (tipo === 'cadaver') {
+        titulo = elegir([
+          `Cadáver exquisito · #${ultimaSemilla}`,
+          `Pliegue surrealista sobre "${ctxObra.palabra}"`,
+          `Mesa de montaje #${ultimaSemilla}`
+        ], rand);
+        const sujetos = [
+          `Un reloj de ${c1}`,
+          `La sombra líquida de "${ctxObra.palabra}"`,
+          `Un archivo sin párpados`,
+          `El triángulo dormido del ${c2}`,
+          `Una escalera de sal y ${c3}`,
+          `El espejo que recuerda otra temperatura`
+        ];
+        const verbos = [
+          `desdobla en silencio`,
+          `mastica con paciencia`,
+          `atraviesa sin permiso`,
+          `bautiza con ceniza`,
+          `intercambia de lugar con`,
+          `cose con hilo de cobre`
+        ];
+        const objetos = [
+          `la garganta de un mapa antiguo`,
+          `siete pájaros de grafito húmedo`,
+          `el eco de una fotografía sin fecha`,
+          `un mar doblado dentro de un sobre`,
+          `la espiral secreta del token #${ctxObra.tokens[0].id}`,
+          `una ventana abierta hacia la lluvia inversa`
+        ];
+        const cierresSur = [
+          `mientras ${c2} aprende a pronunciar su propio nombre al revés.`,
+          `bajo la mirada distraída de un faro que solo alumbra hacia adentro.`,
+          `y nadie recuerda qué mano dobló primero el papel.`,
+          `justo antes de que la semilla #${ultimaSemilla} vuelva a cambiar de rostro.`
+        ];
+        const pliegues = [];
+        const numPliegues = 6;
+        for (let p = 0; p < numPliegues; p++) {
+          const s = elegir(sujetos, rand);
+          const v = elegir(verbos, rand);
+          const o = elegir(objetos, rand);
+          const fin = p === numPliegues - 1 ? '\n' + elegir(cierresSur, rand) : '';
+          pliegues.push(`Pliegue ${p + 1} · ${s} ${v} ${o}${fin}`);
+        }
+        texto = pliegues.join('\n\n');
+      } else if (tipo === 'poema') {
         titulo = elegir([
           `Poema para "${ctxObra.palabra}"`,
           `Constelación en ${c1}`,
@@ -1231,6 +1327,7 @@
 
     btnPoema.addEventListener('click', () => generarTextoLiterario('poema'));
     btnRelato.addEventListener('click', () => generarTextoLiterario('relato'));
+    btnCadaver.addEventListener('click', () => generarTextoLiterario('cadaver'));
 
     btnCopiarTexto.addEventListener('click', async () => {
       if (!textoCuerpo.textContent) return;
@@ -1786,6 +1883,7 @@
         // Generador literario (poema / relato corto o minificción de ~450-500 palabras) basado en la imagen actual
     const btnPoema = document.getElementById('btn-poema');
     const btnRelato = document.getElementById('btn-relato');
+    const btnCadaver = document.getElementById('btn-cadaver');
     const textoCaja = document.getElementById('texto-gen-caja');
     const textoTitulo = document.getElementById('texto-gen-titulo');
     const textoMeta = document.getElementById('texto-gen-meta');
@@ -1876,7 +1974,53 @@
       let titulo = '';
       let texto = '';
 
-      if (tipo === 'poema') {
+      if (tipo === 'cadaver') {
+        titulo = elegir([
+          `Cadáver exquisito · #${ultimaSemilla}`,
+          `Pliegue surrealista sobre "${ctxObra.palabra}"`,
+          `Mesa de montaje #${ultimaSemilla}`
+        ], rand);
+        const sujetos = [
+          `Un reloj de ${c1}`,
+          `La sombra líquida de "${ctxObra.palabra}"`,
+          `Un archivo sin párpados`,
+          `El triángulo dormido del ${c2}`,
+          `Una escalera de sal y ${c3}`,
+          `El espejo que recuerda otra temperatura`
+        ];
+        const verbos = [
+          `desdobla en silencio`,
+          `mastica con paciencia`,
+          `atraviesa sin permiso`,
+          `bautiza con ceniza`,
+          `intercambia de lugar con`,
+          `cose con hilo de cobre`
+        ];
+        const objetos = [
+          `la garganta de un mapa antiguo`,
+          `siete pájaros de grafito húmedo`,
+          `el eco de una fotografía sin fecha`,
+          `un mar doblado dentro de un sobre`,
+          `la espiral secreta del token #${ctxObra.tokens[0].id}`,
+          `una ventana abierta hacia la lluvia inversa`
+        ];
+        const cierresSur = [
+          `mientras ${c2} aprende a pronunciar su propio nombre al revés.`,
+          `bajo la mirada distraída de un faro que solo alumbra hacia adentro.`,
+          `y nadie recuerda qué mano dobló primero el papel.`,
+          `justo antes de que la semilla #${ultimaSemilla} vuelva a cambiar de rostro.`
+        ];
+        const pliegues = [];
+        const numPliegues = 6;
+        for (let p = 0; p < numPliegues; p++) {
+          const s = elegir(sujetos, rand);
+          const v = elegir(verbos, rand);
+          const o = elegir(objetos, rand);
+          const fin = p === numPliegues - 1 ? '\n' + elegir(cierresSur, rand) : '';
+          pliegues.push(`Pliegue ${p + 1} · ${s} ${v} ${o}${fin}`);
+        }
+        texto = pliegues.join('\n\n');
+      } else if (tipo === 'poema') {
         titulo = elegir([
           `Poema para "${ctxObra.palabra}"`,
           `Constelación en ${c1}`,
@@ -1932,6 +2076,7 @@
 
     btnPoema.addEventListener('click', () => generarTextoLiterario('poema'));
     btnRelato.addEventListener('click', () => generarTextoLiterario('relato'));
+    btnCadaver.addEventListener('click', () => generarTextoLiterario('cadaver'));
 
     btnCopiarTexto.addEventListener('click', async () => {
       if (!textoCuerpo.textContent) return;
@@ -2216,6 +2361,7 @@
       // Generador literario (poema / relato corto o minificción de ~450-500 palabras) basado en la imagen actual
     const btnPoema = document.getElementById('btn-poema');
     const btnRelato = document.getElementById('btn-relato');
+    const btnCadaver = document.getElementById('btn-cadaver');
     const textoCaja = document.getElementById('texto-gen-caja');
     const textoTitulo = document.getElementById('texto-gen-titulo');
     const textoMeta = document.getElementById('texto-gen-meta');
@@ -2306,7 +2452,53 @@
       let titulo = '';
       let texto = '';
 
-      if (tipo === 'poema') {
+      if (tipo === 'cadaver') {
+        titulo = elegir([
+          `Cadáver exquisito · #${ultimaSemilla}`,
+          `Pliegue surrealista sobre "${ctxObra.palabra}"`,
+          `Mesa de montaje #${ultimaSemilla}`
+        ], rand);
+        const sujetos = [
+          `Un reloj de ${c1}`,
+          `La sombra líquida de "${ctxObra.palabra}"`,
+          `Un archivo sin párpados`,
+          `El triángulo dormido del ${c2}`,
+          `Una escalera de sal y ${c3}`,
+          `El espejo que recuerda otra temperatura`
+        ];
+        const verbos = [
+          `desdobla en silencio`,
+          `mastica con paciencia`,
+          `atraviesa sin permiso`,
+          `bautiza con ceniza`,
+          `intercambia de lugar con`,
+          `cose con hilo de cobre`
+        ];
+        const objetos = [
+          `la garganta de un mapa antiguo`,
+          `siete pájaros de grafito húmedo`,
+          `el eco de una fotografía sin fecha`,
+          `un mar doblado dentro de un sobre`,
+          `la espiral secreta del token #${ctxObra.tokens[0].id}`,
+          `una ventana abierta hacia la lluvia inversa`
+        ];
+        const cierresSur = [
+          `mientras ${c2} aprende a pronunciar su propio nombre al revés.`,
+          `bajo la mirada distraída de un faro que solo alumbra hacia adentro.`,
+          `y nadie recuerda qué mano dobló primero el papel.`,
+          `justo antes de que la semilla #${ultimaSemilla} vuelva a cambiar de rostro.`
+        ];
+        const pliegues = [];
+        const numPliegues = 6;
+        for (let p = 0; p < numPliegues; p++) {
+          const s = elegir(sujetos, rand);
+          const v = elegir(verbos, rand);
+          const o = elegir(objetos, rand);
+          const fin = p === numPliegues - 1 ? '\n' + elegir(cierresSur, rand) : '';
+          pliegues.push(`Pliegue ${p + 1} · ${s} ${v} ${o}${fin}`);
+        }
+        texto = pliegues.join('\n\n');
+      } else if (tipo === 'poema') {
         titulo = elegir([
           `Poema para "${ctxObra.palabra}"`,
           `Constelación en ${c1}`,
@@ -2362,6 +2554,7 @@
 
     btnPoema.addEventListener('click', () => generarTextoLiterario('poema'));
     btnRelato.addEventListener('click', () => generarTextoLiterario('relato'));
+    btnCadaver.addEventListener('click', () => generarTextoLiterario('cadaver'));
 
     btnCopiarTexto.addEventListener('click', async () => {
       if (!textoCuerpo.textContent) return;
@@ -2488,6 +2681,7 @@
     // Generador literario (poema / relato corto o minificción de ~450-500 palabras) basado en la imagen actual
     const btnPoema = document.getElementById('btn-poema');
     const btnRelato = document.getElementById('btn-relato');
+    const btnCadaver = document.getElementById('btn-cadaver');
     const textoCaja = document.getElementById('texto-gen-caja');
     const textoTitulo = document.getElementById('texto-gen-titulo');
     const textoMeta = document.getElementById('texto-gen-meta');
@@ -2578,7 +2772,53 @@
       let titulo = '';
       let texto = '';
 
-      if (tipo === 'poema') {
+      if (tipo === 'cadaver') {
+        titulo = elegir([
+          `Cadáver exquisito · #${ultimaSemilla}`,
+          `Pliegue surrealista sobre "${ctxObra.palabra}"`,
+          `Mesa de montaje #${ultimaSemilla}`
+        ], rand);
+        const sujetos = [
+          `Un reloj de ${c1}`,
+          `La sombra líquida de "${ctxObra.palabra}"`,
+          `Un archivo sin párpados`,
+          `El triángulo dormido del ${c2}`,
+          `Una escalera de sal y ${c3}`,
+          `El espejo que recuerda otra temperatura`
+        ];
+        const verbos = [
+          `desdobla en silencio`,
+          `mastica con paciencia`,
+          `atraviesa sin permiso`,
+          `bautiza con ceniza`,
+          `intercambia de lugar con`,
+          `cose con hilo de cobre`
+        ];
+        const objetos = [
+          `la garganta de un mapa antiguo`,
+          `siete pájaros de grafito húmedo`,
+          `el eco de una fotografía sin fecha`,
+          `un mar doblado dentro de un sobre`,
+          `la espiral secreta del token #${ctxObra.tokens[0].id}`,
+          `una ventana abierta hacia la lluvia inversa`
+        ];
+        const cierresSur = [
+          `mientras ${c2} aprende a pronunciar su propio nombre al revés.`,
+          `bajo la mirada distraída de un faro que solo alumbra hacia adentro.`,
+          `y nadie recuerda qué mano dobló primero el papel.`,
+          `justo antes de que la semilla #${ultimaSemilla} vuelva a cambiar de rostro.`
+        ];
+        const pliegues = [];
+        const numPliegues = 6;
+        for (let p = 0; p < numPliegues; p++) {
+          const s = elegir(sujetos, rand);
+          const v = elegir(verbos, rand);
+          const o = elegir(objetos, rand);
+          const fin = p === numPliegues - 1 ? '\n' + elegir(cierresSur, rand) : '';
+          pliegues.push(`Pliegue ${p + 1} · ${s} ${v} ${o}${fin}`);
+        }
+        texto = pliegues.join('\n\n');
+      } else if (tipo === 'poema') {
         titulo = elegir([
           `Poema para "${ctxObra.palabra}"`,
           `Constelación en ${c1}`,
@@ -2634,6 +2874,7 @@
 
     btnPoema.addEventListener('click', () => generarTextoLiterario('poema'));
     btnRelato.addEventListener('click', () => generarTextoLiterario('relato'));
+    btnCadaver.addEventListener('click', () => generarTextoLiterario('cadaver'));
 
     btnCopiarTexto.addEventListener('click', async () => {
       if (!textoCuerpo.textContent) return;
