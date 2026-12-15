@@ -329,6 +329,36 @@
       font-size: 9.5px;
     }
 
+    .hf-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      background: rgba(12, 10, 9, 0.7);
+      margin-bottom: 22px;
+    }
+    .hf-bar input[type="url"] {
+      flex: 1 1 260px;
+      min-width: 0;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 11px;
+    }
+    .hf-bar input[type="url"]::placeholder {
+      color: rgba(235, 228, 216, 0.36);
+    }
+    .hf-estado {
+      width: 100%;
+      font-size: 10.5px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
     /* Ficha editorial inferior (comportamiento como estructura) */
     .ficha-editorial {
       max-width: 760px;
@@ -480,8 +510,16 @@
       </div>
       <div class="hud-ctrl">
         <button type="button" class="btn-hud" id="btn-auto-captura" aria-pressed="false">Captura automática: off</button>
+        <button type="button" class="btn-hud" id="btn-exportar-json">Exportar serie (.json)</button>
         <button type="button" class="btn-hud" id="btn-limpiar-galeria">Limpiar galería</button>
       </div>
+    </div>
+    <div class="hf-bar" aria-label="Conector con Hugging Face Datasets">
+      <span class="lbl-mini" style="color:var(--gold);">Hugging Face Dataset / Audio remoto:</span>
+      <input type="url" id="hf-url" placeholder="https://huggingface.co/datasets/Elvervisual/.../resolve/main/audio.mp3" aria-label="URL directa de audio en Hugging Face Datasets">
+      <button type="button" class="btn-hud" id="btn-hf-cargar">Cargar audio remoto</button>
+      <a class="btn-hud" href="https://huggingface.co/Elvervisual" target="_blank" rel="noopener noreferrer">Cuenta Elvervisual ↗</a>
+      <span class="hf-estado" id="hf-estado">GitHub Pages ejecuta el campo WebGL2 (ligero); usa un Dataset público en Hugging Face para alojar bancos pesados de audio/imagen sin saturar Git.</span>
     </div>
     <div class="galeria-vacia" id="galeria-vacia">Aún no hay láminas archivadas en esta sesión. Pulsa <strong>Archivar instante (PNG)</strong> sobre el campo o activa <strong>Captura automática</strong> para construir la serie.</div>
     <div class="galeria-grid" id="galeria-grid"></div>
@@ -501,8 +539,8 @@
         <p>En la web opera por sesión (se reinicia al recargar o con doble clic / <em>Reiniciar</em>). En sala puede fijarse por jornada o por periodo de exposición.</p>
       </div>
       <div>
-        <h3>Autonomía técnica</h3>
-        <p>Corre íntegramente en la GPU del navegador sin librerías gráficas externas ni dependencia de servidores para el audio o la imagen.</p>
+        <h3>Arquitectura híbrida (GitHub + Hugging Face)</h3>
+        <p>El campo WebGL2 y los paisajes sonoros base corren en GitHub Pages sin dependencias pesadas; las colecciones de audio, video y las series exportadas en JSON pueden alojarse en Datasets de <a href="https://huggingface.co/Elvervisual" target="_blank" rel="noopener noreferrer" style="color:var(--gold);">Hugging Face (Elvervisual)</a>.</p>
       </div>
     </div>
     <p class="ficha-cita"><strong>Marco de referencia:</strong> Iglesias, A. (2026). <em>El comportamiento como estructura. Notas sobre sistemas generativos en contextos de exhibición</em>. Documento de trabajo, versión 1.0. PROJEKTA2. <a href="https://projekta2.com/es/el-comportamiento-como-estructura/" target="_blank" rel="noopener noreferrer">projekta2.com/es/el-comportamiento-como-estructura/</a></p>
@@ -1310,6 +1348,65 @@
       btnLimpiarGaleria.addEventListener('click', () => {
         try { localStorage.removeItem(CLAVE_GALERIA); } catch (_) {}
         renderGaleria();
+      });
+
+      const btnExportarJson = document.getElementById('btn-exportar-json');
+      const hfUrlInput = document.getElementById('hf-url');
+      const btnHfCargar = document.getElementById('btn-hf-cargar');
+      const hfEstado = document.getElementById('hf-estado');
+
+      btnExportarJson.addEventListener('click', () => {
+        const items = leerGaleria();
+        if (!items.length) {
+          hfEstado.textContent = 'Archiva al menos un instante antes de exportar la serie JSON para Hugging Face.';
+          return;
+        }
+        const payload = {
+          proyecto: 'Atlas Iconoclash · Palimpsesto WebGL2',
+          autor: 'Elver Chaparro Cardozo (Elvervisual)',
+          exportado: new Date().toISOString(),
+          total: items.length,
+          laminas: items
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.download = 'palimpsesto-serie-' + Date.now() + '.json';
+        a.href = url;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        hfEstado.textContent = 'Serie JSON exportada (' + items.length + ' láminas) lista para subir a tu Dataset en Hugging Face.';
+      });
+
+      btnHfCargar.addEventListener('click', () => {
+        const raw = hfUrlInput.value.trim();
+        if (!raw) {
+          hfEstado.textContent = 'Pega una URL directa de audio (por ejemplo de huggingface.co/datasets/.../resolve/main/...).';
+          return;
+        }
+        const urlFinal = raw.includes('huggingface.co/datasets/') ? raw.replace('/blob/', '/resolve/') : raw;
+        try {
+          if (!audioCtx) activarMapaSonoro();
+          limpiarPaisaje();
+          if (rotacionTimer) { clearInterval(rotacionTimer); rotacionTimer = null; }
+          if (audioEl) { audioEl.pause(); URL.revokeObjectURL(audioEl.src); }
+          audioEl = new Audio();
+          audioEl.crossOrigin = 'anonymous';
+          audioEl.loop = true;
+          audioEl.src = urlFinal;
+          const src = audioCtx.createMediaElementSource(audioEl);
+          src.connect(masterGain);
+          audioEl.play().then(() => {
+            sonidoActivo = true;
+            btnSonido.classList.add('activo');
+            btnSonido.textContent = 'Audio HF activo';
+            hfEstado.textContent = 'Audio remoto conectado al campo WebGL2: ' + urlFinal;
+          }).catch(() => {
+            hfEstado.textContent = 'No se pudo reproducir el audio remoto (verifica CORS o que sea enlace directo /resolve/main/).';
+          });
+        } catch (_) {
+          hfEstado.textContent = 'Error al inicializar el conector de audio remoto.';
+        }
       });
 
       renderGaleria();
