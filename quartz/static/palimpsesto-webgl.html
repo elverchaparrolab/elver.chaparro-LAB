@@ -429,8 +429,8 @@
           <form class="barra-palabra" id="form-palabra" autocomplete="off">
             <input type="text" id="input-palabra" placeholder="Escribe una palabra…" aria-label="Palabra para modular el campo">
             <button type="button" class="btn btn-sec" id="btn-microfono" aria-pressed="false" title="Hablar por micrófono para generar imagen">Hablar (micrófono)</button>
-            <span class="lbl-mini" title="Temperatura cromática">T</span>
-            <input type="range" id="input-temp" min="0" max="1" step="0.01" value="0.72" aria-label="Temperatura cromática">
+            <span class="lbl-mini" title="Temperatura cromática (0 = frío, 1 = cálido): tiñe el color de cada nueva huella">T (color)</span>
+            <input type="range" id="input-temp" min="0" max="1" step="0.01" value="0.72" aria-label="Temperatura cromática (0 frío a 1 cálido)" title="Temperatura cromática (0 = frío, 1 = cálido)">
             <button type="submit" class="btn btn-sec" style="padding:4px 12px;">Fijar</button>
           </form>
         </div>
@@ -471,6 +471,7 @@
             <button type="button" class="btn" id="btn-archivar">Archivar y descargar</button>
           </div>
           <div class="estado-voz" id="estado-voz" aria-live="polite">Escribe una palabra o pulsa “Hablar (micrófono)”: cada término elige un lugar distinto en el espacio, una intensidad, un color y un patrón de onda.</div>
+          <div class="estado-voz" style="border-top:0;padding-top:2px;"><strong>T (temperatura cromática):</strong> regula el color de cada nueva huella entre tonos fríos (0.00 = índigo/cian) y cálidos (1.00 = ámbar/carmín); al fijar una palabra se ajusta automáticamente.</div>
         </div>
       </section>
 
