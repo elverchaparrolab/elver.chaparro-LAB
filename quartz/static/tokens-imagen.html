@@ -320,19 +320,19 @@
           <div class="chat-log" id="log" aria-live="polite">
             <div class="msg">
               <span class="msg-rol">Sistema</span>
-              <div class="msg-txt">Introduce una palabra o frase. Cada entrada se fragmenta en tokens y genera una composición visual y literaria irrepetible.</div>
+              <div class="msg-txt">Introduce una palabra o frase. Cada entrada se fragmenta en tokens y genera una nueva variación visual y literaria en cada semilla.</div>
             </div>
           </div>
         </div>
 
         <div class="ps-panel" aria-label="Panel cromático y formal">
           <div class="ps-head">
-            <strong>Temperatura, color y lenguaje plástico</strong>
+            <strong>Temperatura cromática, color y lenguaje plástico</strong>
             <span id="clima-badge">Temperatura: cálida</span>
           </div>
           <div class="ps-grid">
             <label class="ps-ctrl">
-              <span class="ps-ctrl-top"><span>Temperatura (frío ↔ cálido)</span><b id="val-temp">0.85</b></span>
+              <span class="ps-ctrl-top"><span>Temperatura cromática (frío ↔ cálido)</span><b id="val-temp">0.85</b></span>
               <input id="temp" class="ps-range temp-bar" type="range" min="0.05" max="1.00" step="0.05" value="0.85">
             </label>
             <label class="ps-ctrl">
@@ -460,8 +460,8 @@
 
     <section class="critica" aria-label="Marco conceptual y modelos neuronales">
       <div>
-        <h3>1. Iteración, redes neuronales y creatividad</h3>
-        <p>Una red neuronal parte las palabras en tokens numéricos, los ubica en un espacio de vectores y calcula qué sigue según probabilidades. Cuando cambias la <em>temperatura</em> y repites el ejercicio varias veces, el resultado deja de ser fijo: esa variación sirve para probar desvíos y construir otras imágenes y relatos.</p>
+        <h3>1. Iteración, reglas y creatividad</h3>
+        <p>Un modelo de lenguaje divide el texto en tokens, los convierte en vectores que cambian según el contexto y calcula qué es más probable que siga; luego elige al azar entre esas opciones. Esta consola imita ese proceso sin red neuronal: cada palabra se corta en fragmentos que reciben un número, y ese número, junto con una semilla al azar, decide formas y colores. Por eso “Iterar variación” cambia la obra: cambia la semilla, como cuando un modelo vuelve a elegir. Aquí la temperatura es cromática (del frío al cálido); en un modelo de lenguaje, en cambio, regula cuánto se arriesga al elegir. Esa variación sirve para probar desvíos y construir otras imágenes y relatos, siempre dentro de reglas que alguien definió.</p>
       </div>
       <div>
         <h3>2. Morfología y montaje visual</h3>
@@ -469,8 +469,8 @@
       </div>
       <div>
         <h3>3. Modelos neuronales reales y creación artística</h3>
-        <p>En un modelo de difusión real, la imagen parte de ruido y se aclara paso a paso según las palabras que ingresas. Quien crea orienta ese proceso ajustando guías, semillas y sesgos del archivo hasta que aparece una forma inesperada.</p>
-        <p>Este lienzo funciona directo en tu navegador. Si quieres pasar a modelos abiertos de difusión (<em>Img2Img</em>, <em>FLUX</em>, <em>Stable Diffusion</em> o <em>ControlNet</em>), puedes descargarlos desde <a href="https://huggingface.co/models" target="_blank" rel="noopener noreferrer">Hugging Face</a> y correrlos en local con <code>Diffusers</code>, <code>ComfyUI</code> o <code>Transformers.js</code>.</p>
+        <p>En un modelo de difusión real, la imagen parte de ruido y se aclara paso a paso según las palabras que ingresas. Quien crea orienta ese proceso mediante prompts, guías, semillas o modelos afinados (<em>LoRA</em>), dentro de los sesgos propios de cada archivo de entrenamiento.</p>
+        <p>Este lienzo funciona directo en tu navegador. Si quieres pasar a modelos abiertos de difusión (como <em>FLUX</em> o <em>Stable Diffusion</em>, en flujos de texto a imagen o <em>Img2Img</em> y con complementos como <em>ControlNet</em>), puedes descargarlos desde <a href="https://huggingface.co/models" target="_blank" rel="noopener noreferrer">Hugging Face</a> y correrlos en local con <code>Diffusers</code>, <code>ComfyUI</code> o <code>Transformers.js</code>.</p>
         <p><strong>Ejemplo de prompt:</strong> <em>“expressive abstract composition, sinuous organic forms, warm amber and crimson palette, archival texture”</em>.</p>
       </div>
     </section>
@@ -536,8 +536,9 @@
 
     function detectarTermino(texto) {
       const norm = texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const palabras = norm.split(/[^a-z]+/).filter(Boolean);
       for (const item of LEXICO_EMOCIONAL) {
-        if (item.keys.some(k => norm.includes(k))) return item;
+        if (item.keys.some(k => palabras.some(p => p.startsWith(k)))) return item;
       }
       return null;
     }
@@ -1762,7 +1763,7 @@
         ];
         const estrofas = [
           `En la temperatura ${clima} de esta hora (T=${temp.toFixed(2)}),\nla superficie respira como ${lenguaje};\nlo que parecía fijo tiembla entre ${c1} y ${c3},\ny un borde incierto borra el nombre de las cosas.`,
-          `Cada fragmento conserva una probabilidad mínima:\nla máquina duda entre repetir el archivo\no abrir una grieta de ${c2} en mitad del cuadro,\n${origenAudio}.`,
+          `Cada pliegue sigue una regla combinatoria:\nel azar baraja los tonos del archivo\ny abre una grieta de ${c2} en mitad del cuadro,\n${origenAudio}.`,
           `Quien mira reconoce un gesto.\nDebajo del grano, "${ultimoPrompt}" insiste sin pronunciarse,\ncomo una imagen superviviente que cambia de piel\ncada vez que la semilla vuelve a empezar en #${ultimaSemilla}.`
         ];
         const cierres = [
