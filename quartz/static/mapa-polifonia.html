@@ -399,11 +399,16 @@
           </div>
 
           <div class="campo-ui">
-            <label for="pt-img-url">Imagen del punto (archivo local o URL Hugging Face)</label>
+            <label for="pt-img-url">Imagen del punto (archivo local, URL Hugging Face o archivo de derivas)</label>
             <div class="fila-adjunto">
-              <input type="url" id="pt-img-url" placeholder="https://huggingface.co/datasets/Elvervisual/.../foto.jpg">
+              <input type="text" id="pt-img-url" placeholder="https://huggingface.co/datasets/Elvervisual/.../foto.jpg">
               <button type="button" class="btn btn-sec" id="btn-pt-img-file">Subir foto</button>
               <input type="file" id="pt-img-file" accept="image/*" hidden>
+            </div>
+            <div class="ctrl-grupo" style="margin-top:6px;">
+              <button type="button" class="btn btn-sec btn-preset-foto" data-src="img-derivas/deriva-daniela.jpg">Archivo: fachada</button>
+              <button type="button" class="btn btn-sec btn-preset-foto" data-src="img-derivas/deriva-mariapaula.jpg">Archivo: muro y reja</button>
+              <button type="button" class="btn btn-sec btn-preset-foto" data-src="img-derivas/deriva-juan.jpg">Archivo: esquina vial</button>
             </div>
           </div>
 
@@ -632,31 +637,31 @@
         id: 'tunja-01',
         lat: 5.5353,
         lon: -73.3678,
-        nombre: 'Tunja: Plaza de Bolívar',
+        nombre: 'Deriva urbana: Fachada y cableado',
         categoria: 'Urbano',
-        imagen: 'https://elverchaparrolab.wordpress.com/wp-content/uploads/2026/12/exposicion-pedestal.jpg',
+        imagen: 'img-derivas/deriva-daniela.jpg',
         audio: '',
-        nota: 'Campanas, viento de páramo y paso peatonal en el centro histórico.'
+        nota: 'Registro de fachada, cableado aéreo y tránsito de aves en deriva urbana.'
       },
       {
         id: 'bogota-02',
         lat: 4.5981,
         lon: -74.0758,
-        nombre: 'Bogotá: La Candelaria',
+        nombre: 'Deriva urbana: Muro, reja y graffiti',
         categoria: 'Cultural / Archivo',
-        imagen: 'https://elverchaparrolab.wordpress.com/wp-content/uploads/2026/12/archivo-coleccion-tapies.jpg',
+        imagen: 'img-derivas/deriva-mariapaula.jpg',
         audio: '',
-        nota: 'Voces de calle, tráfico cercano y lectura en sala de archivo.'
+        nota: 'Reja metálica, follaje y trazo gráfico sobre ladrillo en recorrido de ciudad.'
       },
       {
         id: 'medellin-03',
         lat: 6.2442,
         lon: -75.5812,
-        nombre: 'Medellín: Valle de Aburrá',
-        categoria: 'Natural',
-        imagen: '',
+        nombre: 'Deriva urbana: Señal vial y esquina',
+        categoria: 'Experimental',
+        imagen: 'img-derivas/deriva-juan.jpg',
         audio: '',
-        nota: 'Quebrada urbana y follaje tras lluvia de tarde.'
+        nota: 'Señal de tránsito, volumen comercial y cruce de avenida en jornada de campo.'
       }
     ];
 
@@ -763,6 +768,20 @@
       }
       previewPunto.innerHTML = html;
     }
+
+    document.querySelectorAll('.btn-preset-foto').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const src = btn.dataset.src || '';
+        ptImgUrl.value = src;
+        if (estaciones[puntoActivoIdx]) {
+          guardarHistorial();
+          estaciones[puntoActivoIdx].imagen = src;
+          cargarEditorPunto();
+          dibujarMapa();
+          estadoPunto.textContent = 'Fotografía de deriva asignada al punto.';
+        }
+      });
+    });
 
     function reproducirPunto(idx) {
       const p = estaciones[idx];
