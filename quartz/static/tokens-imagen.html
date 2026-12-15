@@ -907,11 +907,20 @@
           if (rand() > 0.4) ctx.fill(); else ctx.stroke();
           ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, rad * 0.72, 0, Math.PI * 0.5 * (1 + (tok.id % 3))); ctx.closePath(); ctx.fill();
         } else if (fam === 3) {
-          // Brutalismo: bloques masivos asimétricos y vigas en ángulo
-          ctx.translate(cx, cy); ctx.rotate((rand() - 0.5) * 0.35);
-          const bw = 90 + rand() * 260, bh = 35 + rand() * 190;
+          // Brutalismo: bloques masivos, escaleras escalonadas, rampas diagonales, juntas de encofrado y bóvedas de hormigón
+          ctx.translate(cx, cy); ctx.rotate((rand() - 0.5) * 0.25);
+          const bw = 110 + rand() * 260, bh = 50 + rand() * 190;
           ctx.fillRect(-bw / 2, -bh / 2, bw, bh);
-          ctx.fillRect(-bw * 0.3, bh * 0.2, bw * 0.7, 22);
+          // Escalonamiento brutalista (peldaños / terrazas)
+          const escalones = 3 + Math.floor(rand() * 4);
+          for (let e = 0; e < escalones; e++) {
+            const ew = bw * (1 - e * 0.16);
+            ctx.fillRect(-ew / 2, bh * 0.15 + e * 14, ew, 12);
+          }
+          // Juntas finas de encofrado de hormigón
+          ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(-bw / 2, -bh / 2, bw, bh);
         } else if (fam === 4) {
           // Biología / bioingeniería: doble hélice y celdas hexagonales
           const pasosH = 18;
@@ -1270,13 +1279,34 @@
           ctx.restore();
         }
       } else if (formaActiva === 'organica') {
-        for (let i = 0; i < intensidadCapas * 2; i++) {
+        // Aguadas orgánicas + manchas explosivas rasgadas con salpicaduras direccionales
+        for (let i = 0; i < intensidadCapas + 4; i++) {
           const tok = tokens[i % tokens.length];
-          ctx.filter = `blur(${Math.round(8 + rand() * 28)}px)`;
+          ctx.filter = `blur(${Math.round(8 + rand() * 22)}px)`;
           ctx.globalCompositeOperation = rand() > 0.45 ? 'screen' : 'multiply';
-          ctx.fillStyle = colorCromatico(rand, temp, sat, 0.22 + rand() * 0.42, tok.id + i * 17);
-          trazarManchaOrganica(rand() * W, rand() * H, 60 + rand() * (160 + temp * 120), 60 + rand() * (160 + temp * 120), 8 + Math.floor(rand() * 5), rand);
+          ctx.fillStyle = colorCromatico(rand, temp, sat, 0.22 + rand() * 0.4, tok.id + i * 17);
+          trazarManchaOrganica(rand() * W, rand() * H, 60 + rand() * (150 + temp * 100), 60 + rand() * (150 + temp * 100), 9 + Math.floor(rand() * 5), rand);
           ctx.fill();
+        }
+        // Manchas orgánicas rasgadas con gotas satélite (sin desenfoque)
+        for (let m = 0; m < Math.round(4 + (dens / 100) * 8); m++) {
+          const tok = tokens[m % tokens.length];
+          const mx = rand() * W, my = rand() * H, mr = 24 + rand() * 85;
+          ctx.save();
+          ctx.filter = 'none';
+          ctx.globalCompositeOperation = rand() > 0.4 ? 'source-over' : 'multiply';
+          ctx.fillStyle = colorCromatico(rand, temp, sat, 0.45 + rand() * 0.45, tok.id + m * 23);
+          trazarManchaOrganica(mx, my, mr, mr * (0.6 + rand() * 0.8), 14, rand);
+          ctx.fill();
+          const angSpray = rand() * Math.PI * 2;
+          for (let g = 0; g < 18; g++) {
+            const dist = mr * (0.8 + rand() * 1.6);
+            const a = angSpray + (rand() - 0.5) * 1.1;
+            ctx.beginPath();
+            ctx.ellipse(mx + Math.cos(a) * dist, my + Math.sin(a) * dist, 1.5 + rand() * 6.5, 1 + rand() * 3.5, a, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
         }
       } else if (formaActiva === 'geometrica') {
         dibujarGeometriaMultidisciplinar(W, H, tokens, rand, temp, sat, dens);
@@ -1355,21 +1385,47 @@
           ctx.stroke();
         }
       } else if (tex === 'tinta') {
-        // Tinta nerviosa en contorno sobre aguada
+        // Tinta nerviosa, barrido seco punteado, rama con gotas acumuladas y salpicadura direccional
         ctx.globalCompositeOperation = 'source-over';
-        const trazos = Math.round(10 + (dens / 100) * 14);
+        const trazos = Math.round(8 + (dens / 100) * 12);
         for (let t = 0; t < trazos; t++) {
-          ctx.strokeStyle = rand() > 0.25 ? 'rgba(20, 20, 22, 0.58)' : 'rgba(255, 255, 255, 0.5)';
-          ctx.lineWidth = 0.8 + rand() * 1.4;
+          const modoT = t % 4;
+          const colT = rand() > 0.22 ? 'rgba(18, 18, 20, 0.64)' : 'rgba(255, 255, 255, 0.55)';
+          ctx.strokeStyle = colT;
+          ctx.fillStyle = colT;
           let tx = rand() * W, ty = rand() * H;
-          ctx.beginPath(); ctx.moveTo(tx, ty);
-          const pasosT = 4 + Math.floor(rand() * 6);
-          for (let p = 0; p < pasosT; p++) {
-            tx += (rand() - 0.5) * 140;
-            ty += (rand() - 0.5) * 140;
-            ctx.lineTo(tx, ty);
+          if (modoT === 0) {
+            // Contorno nervioso angular
+            ctx.lineWidth = 0.8 + rand() * 1.4;
+            ctx.beginPath(); ctx.moveTo(tx, ty);
+            for (let p = 0; p < 5; p++) { tx += (rand() - 0.5) * 150; ty += (rand() - 0.5) * 150; ctx.lineTo(tx, ty); }
+            ctx.stroke();
+          } else if (modoT === 1) {
+            // Cinta caligráfica ondulante con nodos de tinta acumulada
+            ctx.lineWidth = 1.6 + rand() * 2.5;
+            ctx.beginPath(); ctx.moveTo(tx, ty);
+            for (let p = 0; p < 4; p++) {
+              const nx = tx + (rand() - 0.5) * 180, ny = ty + (rand() - 0.5) * 120;
+              ctx.quadraticCurveTo(tx + (rand() - 0.5) * 60, ty + (rand() - 0.5) * 60, nx, ny);
+              if (rand() > 0.4) { ctx.stroke(); ctx.beginPath(); ctx.arc(nx, ny, 2.5 + rand() * 7, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.moveTo(nx, ny); }
+              tx = nx; ty = ny;
+            }
+            ctx.stroke();
+          } else if (modoT === 2) {
+            // Barrido seco punteado (stipple spray)
+            const ang = (rand() - 0.5) * 0.8;
+            for (let s = 0; s < 35; s++) {
+              const d = (rand() - 0.5) * 220;
+              const off = (rand() - 0.5) * 24;
+              ctx.fillRect(tx + Math.cos(ang) * d + off, ty + Math.sin(ang) * d + off, 1.2 + rand() * 3.2, 1.2 + rand() * 2.4);
+            }
+          } else {
+            // Agujas cruzadas y micro-gotas
+            ctx.lineWidth = 0.9;
+            for (let k = 0; k < 4; k++) {
+              ctx.beginPath(); ctx.moveTo(tx + (rand() - 0.5) * 120, ty + (rand() - 0.5) * 120); ctx.lineTo(tx + (rand() - 0.5) * 120, ty + (rand() - 0.5) * 120); ctx.stroke();
+            }
           }
-          ctx.stroke();
         }
       } else {
         // Bruma atmosférica y chispas luminosas (nocturno)
