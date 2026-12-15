@@ -25,7 +25,7 @@
     line-height: 1.55;
     overflow-x: clip;
   }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
 
   /* Cabecera */
   header.top {
@@ -56,38 +56,39 @@
   .marca strong { color: var(--tinta); font-weight: 500; }
 
   /* Intro */
-  .hero { padding: 40px 0 28px; border-bottom: 1px solid var(--filete); }
+  .hero { padding: 36px 0 24px; border-bottom: 1px solid var(--filete); }
   .eyebrow { font-size: 14px; color: var(--rojo); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 8px; }
   h1 {
     font-family: "Alegreya", Georgia, serif;
     font-weight: 500;
-    font-size: clamp(36px, 4.6vw, 60px);
+    font-size: clamp(36px, 4.4vw, 56px);
     line-height: 1.02;
     letter-spacing: -0.015em;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
   h1 em { color: var(--rojo); font-style: italic; font-weight: 700; }
-  .lede { font-size: 19px; color: var(--gris); max-width: 66ch; }
+  .lede { font-size: 18.5px; color: var(--gris); max-width: 68ch; }
 
-  /* Layout principal: chat a la izquierda, lienzo y salida a la derecha */
+  /* Layout principal */
   .lab {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: 36px;
-    padding: 36px 0 48px;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 32px;
+    padding: 32px 0 48px;
     align-items: start;
   }
 
-  /* Chat */
+  /* Columna izquierda: chat + controles */
+  .panel-izq { display: flex; flex-direction: column; gap: 18px; }
+
   .chat-box {
     border: 1px solid var(--filete);
     display: flex;
     flex-direction: column;
-    min-height: 540px;
     background: var(--papel);
   }
   .chat-head {
-    padding: 14px 18px;
+    padding: 12px 16px;
     border-bottom: 1px solid var(--filete);
     display: flex;
     justify-content: space-between;
@@ -96,36 +97,31 @@
     background: var(--suave);
   }
   .chat-head strong { font-size: 15px; }
-  .chat-head span { font-size: 13.5px; color: var(--gris); }
+  .chat-head span { font-size: 13px; color: var(--gris); }
   .chat-log {
-    flex: 1;
-    padding: 20px 18px;
+    padding: 16px;
     display: flex;
     flex-direction: column;
-    gap: 18px;
-    max-height: 460px;
+    gap: 14px;
+    min-height: 210px;
+    max-height: 290px;
     overflow-y: auto;
   }
-  .msg { display: flex; flex-direction: column; gap: 6px; }
-  .msg-rol { font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gris); }
+  .msg { display: flex; flex-direction: column; gap: 5px; }
+  .msg-rol { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gris); }
   .msg.user .msg-rol { color: var(--rojo); }
   .msg-txt {
-    padding: 12px 14px;
+    padding: 10px 12px;
     background: var(--suave);
     border-left: 2px solid var(--tinta);
-    font-size: 15.5px;
+    font-size: 15px;
   }
   .msg.user .msg-txt {
     background: #FFFFFF;
     border: 1px solid var(--filete);
     border-left: 3px solid var(--rojo);
   }
-  .tokens {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 8px;
-  }
+  .tokens { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .tok {
     display: inline-flex;
     align-items: baseline;
@@ -133,13 +129,13 @@
     padding: 3px 8px;
     border: 1px solid var(--filete);
     background: #FFFFFF;
-    font-size: 13.5px;
+    font-size: 13px;
   }
   .tok b { color: var(--tinta); font-weight: 700; }
-  .tok small { color: var(--rojo); font-size: 11.5px; font-family: ui-monospace, monospace; }
+  .tok small { color: var(--rojo); font-size: 11px; font-family: ui-monospace, monospace; }
 
   .sugerencias {
-    padding: 10px 18px;
+    padding: 10px 16px;
     border-top: 1px solid var(--filete);
     display: flex;
     flex-wrap: wrap;
@@ -152,30 +148,15 @@
     background: #FFFFFF;
     border: 1px solid var(--filete);
     color: var(--tinta);
-    padding: 6px 10px;
-    min-height: 36px;
+    padding: 5px 10px;
+    min-height: 34px;
     font-family: inherit;
     font-size: 13.5px;
     cursor: pointer;
   }
   .chip:hover { border-color: var(--rojo); color: var(--rojo); }
 
-  .chat-form {
-    padding: 14px 18px;
-    border-top: 1px solid var(--filete);
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .controles-fila {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    align-items: center;
-    font-size: 14px;
-    color: var(--gris);
-  }
-  .controles-fila input[type="range"] { accent-color: var(--rojo); cursor: pointer; }
+  .chat-form { padding: 14px 16px; border-top: 1px solid var(--filete); }
   .input-fila { display: flex; gap: 8px; }
   .input-fila input[type="text"] {
     flex: 1;
@@ -188,26 +169,119 @@
     color: var(--tinta);
   }
   .btn {
-    min-height: 46px;
-    padding: 0 20px;
+    min-height: 44px;
+    padding: 0 18px;
     background: var(--tinta);
     color: #FFFFFF;
     border: 0;
     font-family: inherit;
-    font-size: 15.5px;
+    font-size: 15px;
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
   }
   .btn:hover { background: var(--rojo); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
   .btn-sec {
     background: #FFFFFF;
     color: var(--tinta);
     border: 1px solid var(--tinta);
   }
-  .btn-sec:hover { background: var(--tinta); color: #FFFFFF; }
+  .btn-sec:hover:not(:disabled) { background: var(--tinta); color: #FFFFFF; }
 
-  /* Panel de imagen generada */
+  /* Panel de control tipo Photoshop (temperatura, color y forma) */
+  .ps-panel {
+    border: 1px solid var(--filete);
+    background: #1C1D20;
+    color: #F4F2ED;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .ps-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #32343A;
+    padding-bottom: 8px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #C9C5BB;
+  }
+  .ps-head strong { color: #FFFFFF; }
+  .ps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+  .ps-ctrl { display: flex; flex-direction: column; gap: 5px; font-size: 13.5px; }
+  .ps-ctrl-top { display: flex; justify-content: space-between; color: #D8D6D0; }
+  .ps-ctrl-top b { font-family: ui-monospace, monospace; color: #FFFFFF; font-weight: 500; }
+
+  /* Barra degradada estilo Photoshop para temperatura */
+  input[type="range"].ps-range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    border-radius: 4px;
+    background: #383A42;
+    outline: none;
+    cursor: pointer;
+  }
+  input[type="range"].ps-range.temp-bar {
+    background: linear-gradient(90deg, #2B6CB0 0%, #718096 50%, #DD6B20 82%, #B0121B 100%);
+  }
+  input[type="range"].ps-range.sat-bar {
+    background: linear-gradient(90deg, #4A4D54 0%, #D97706 45%, #E11D48 75%, #2563EB 100%);
+  }
+  input[type="range"].ps-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 2px solid #17181A;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.45);
+  }
+
+  .formas-wrap { display: flex; flex-direction: column; gap: 7px; }
+  .formas-lbl { font-size: 13px; color: #D8D6D0; }
+  .formas-grupo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .forma-btn {
+    padding: 8px 6px;
+    background: #27292E;
+    color: #E2E0DA;
+    border: 1px solid #3C3F47;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    text-align: center;
+  }
+  .forma-btn:hover { border-color: #FFFFFF; }
+  .forma-btn.activo {
+    background: var(--rojo);
+    border-color: var(--rojo);
+    color: #FFFFFF;
+    font-weight: 700;
+  }
+
+  /* Carga o pegado de imagen */
+  .img-entrada {
+    border: 1px dashed var(--filete);
+    padding: 12px 14px;
+    background: var(--suave);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 14px;
+  }
+  .img-entrada-acciones { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .img-estado { font-size: 13px; color: var(--gris); }
+  .img-estado strong { color: var(--tinta); }
+
+  /* Panel derecho: visor */
   .visor {
     border: 1px solid var(--filete);
     padding: 18px;
@@ -218,6 +292,7 @@
     justify-content: space-between;
     align-items: baseline;
     margin-bottom: 12px;
+    gap: 10px;
   }
   .visor-head h2 {
     font-family: "Alegreya", Georgia, serif;
@@ -235,9 +310,9 @@
   }
   .ficha-img {
     margin-top: 12px;
-    font-size: 13.5px;
+    font-size: 14px;
     color: var(--gris);
-    min-height: 40px;
+    min-height: 42px;
   }
   .visor-acciones {
     margin-top: 14px;
@@ -249,7 +324,7 @@
   /* Bloque crítico y guía Hugging Face */
   .critica {
     border-top: 1px solid var(--filete);
-    padding: 40px 0 64px;
+    padding: 36px 0 64px;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 32px;
@@ -257,23 +332,25 @@
   .critica h3 {
     font-family: "Alegreya", Georgia, serif;
     font-weight: 500;
-    font-size: 24px;
+    font-size: 23px;
     line-height: 1.15;
     margin-bottom: 10px;
   }
   .critica p { font-size: 15.5px; color: var(--gris); margin-bottom: 10px; }
   .critica code {
     font-family: ui-monospace, monospace;
-    font-size: 13.5px;
+    font-size: 13px;
     background: var(--suave);
     padding: 2px 5px;
     color: var(--tinta);
   }
   .critica a { color: var(--rojo); text-underline-offset: 4px; }
 
-  @media (max-width: 900px) {
+  @media (max-width: 960px) {
     .lab { grid-template-columns: 1fr; }
     .critica { grid-template-columns: 1fr; }
+    .ps-grid { grid-template-columns: 1fr; }
+    .formas-grupo { grid-template-columns: repeat(2, 1fr); }
   }
 </style>
 </head>
@@ -287,40 +364,110 @@
 
   <main class="wrap">
     <section class="hero">
-      <p class="eyebrow">Ejercicio interactivo · Tokens, máquina y predictibilidad</p>
+      <p class="eyebrow">Ejercicio interactivo · Emoción, temperatura, forma y tokens</p>
       <h1>De los tokens a la <em>imagen</em></h1>
-      <p class="lede">Escribe una palabra o frase para observar cómo un sistema algorítmico la fragmenta en tokens numéricos, calcula probabilidades y compone una imagen única que puedes iterar y descargar como creación propia.</p>
+      <p class="lede">Escribe una palabra o emoción (como <em>dolor</em>, <em>alegría</em> o <em>palimpsesto</em>), ajusta el panel de temperatura y elige la morfología gráfica. También puedes subir o pegar (<code>⌘V</code>) una imagen para remezclarla e iterarla.</p>
     </section>
 
-    <section class="lab" aria-label="Chat y generador de imágenes">
-      <div class="chat-box">
-        <div class="chat-head">
-          <strong>Consola de tokenización e imagen</strong>
-          <span>Ejecución 100 % local en tu navegador</span>
+    <section class="lab" aria-label="Consola de tokens, panel de temperatura y lienzo">
+      <div class="panel-izq">
+        <div class="chat-box">
+          <div class="chat-head">
+            <strong>Consola de tokenización</strong>
+            <span>100 % local en tu navegador</span>
+          </div>
+          <div class="chat-log" id="log" aria-live="polite">
+            <div class="msg">
+              <span class="msg-rol">Sistema</span>
+              <div class="msg-txt">Introduce una palabra o emoción. El sistema traduce cada término en tokens numéricos, asigna una temperatura cromática (fría o cálida) y compone formas en el lienzo.</div>
+            </div>
+          </div>
+          <div class="sugerencias">
+            <span class="sug-lbl">Probar:</span>
+            <button type="button" class="chip" data-w="dolor">dolor</button>
+            <button type="button" class="chip" data-w="alegría">alegría</button>
+            <button type="button" class="chip" data-w="melancolía">melancolía</button>
+            <button type="button" class="chip" data-w="palimpsesto">palimpsesto</button>
+            <button type="button" class="chip" data-w="rabia y archivo">rabia y archivo</button>
+          </div>
+          <form class="chat-form" id="form">
+            <div class="input-fila">
+              <input id="prompt" type="text" placeholder="Escribe una emoción, palabra o frase..." autocomplete="off" required>
+              <button type="submit" class="btn">Generar</button>
+            </div>
+          </form>
         </div>
-        <div class="chat-log" id="log" aria-live="polite">
-          <div class="msg">
-            <span class="msg-rol">Sistema</span>
-            <div class="msg-txt">Introduce una palabra o concepto (por ejemplo: <em>archivo</em>, <em>palimpsesto</em>, <em>ruina</em>). Descompondré tu entrada en tokens y generaré una composición algorítmica única.</div>
+
+        <div class="ps-panel" aria-label="Panel de control cromático y formal">
+          <div class="ps-head">
+            <strong>Panel cromático y formal</strong>
+            <span id="clima-badge">Temperatura: neutra</span>
+          </div>
+          <div class="ps-grid">
+            <label class="ps-ctrl">
+              <span class="ps-ctrl-top"><span>Temperatura (frío ↔ cálido)</span><b id="val-temp">0.65</b></span>
+              <input id="temp" class="ps-range temp-bar" type="range" min="0.05" max="1.00" step="0.05" value="0.65">
+            </label>
+            <label class="ps-ctrl">
+              <span class="ps-ctrl-top"><span>Saturación cromática</span><b id="val-sat">85 %</b></span>
+              <input id="sat" class="ps-range sat-bar" type="range" min="0" max="100" step="5" value="85">
+            </label>
+            <label class="ps-ctrl">
+              <span class="ps-ctrl-top"><span>Energía / densidad de capas</span><b id="val-dens">60 %</b></span>
+              <input id="dens" class="ps-range" type="range" min="20" max="100" step="5" value="60">
+            </label>
+            <label class="ps-ctrl">
+              <span class="ps-ctrl-top"><span>Presencia de imagen base</span><b id="val-mix">55 %</b></span>
+              <input id="mix" class="ps-range" type="range" min="0" max="100" step="5" value="55">
+            </label>
+          </div>
+          <div class="formas-wrap">
+            <span class="formas-lbl">Lenguaje pictórico (iteración):</span>
+            <div class="formas-grupo" role="group" aria-label="Selector de lenguaje pictórico">
+              <button type="button" class="forma-btn activo" data-forma="rothko">Campos Rothko</button>
+              <button type="button" class="forma-btn" data-forma="organica">Abstracta orgánica</button>
+              <button type="button" class="forma-btn" data-forma="geometrica">Abstracta geométrica</button>
+              <button type="button" class="forma-btn" data-forma="gestual">Expresionismo gestual</button>
+            </div>
           </div>
         </div>
-        <div class="sugerencias">
-          <span class="sug-lbl">Probar:</span>
-          <button type="button" class="chip" data-w="palimpsesto">palimpsesto</button>
-          <button type="button" class="chip" data-w="archivo y memoria">archivo y memoria</button>
-          <button type="button" class="chip" data-w="ruina algorítmica">ruina algorítmica</button>
-          <button type="button" class="chip" data-w="captcha humano">captcha humano</button>
+
+        <div class="img-entrada">
+          <div>
+            <div class="img-estado" id="img-estado">Sin imagen base · <strong>sube o pega (⌘V / Ctrl+V)</strong> una imagen</div>
+          </div>
+          <div class="img-entrada-acciones">
+            <input type="file" id="archivo-img" accept="image/*" hidden>
+            <button type="button" class="btn btn-sec" id="btn-subir">Subir imagen</button>
+            <button type="button" class="btn btn-sec" id="btn-quitar" disabled>Quitar</button>
+          </div>
         </div>
-        <form class="chat-form" id="form">
-          <div class="controles-fila">
-            <label for="temp">Aleatoriedad (temperatura): <strong id="temp-val">0.65</strong></label>
-            <input id="temp" type="range" min="0.10" max="1.00" step="0.05" value="0.65">
+
+        <div class="img-entrada" aria-label="Editor de sonido y audio reactivo" style="flex-direction:column;align-items:stretch;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+            <div class="img-estado" id="audio-estado">Sin audio · <strong>sube un audio</strong> para modular tonalidad, gesto y movimiento</div>
+            <div class="img-entrada-acciones">
+              <input type="file" id="archivo-audio" accept="audio/*" hidden>
+              <button type="button" class="btn btn-sec" id="btn-audio-subir">Subir audio</button>
+              <button type="button" class="btn" id="btn-audio-play" disabled>Reproducir</button>
+              <button type="button" class="btn btn-sec" id="btn-audio-quitar" disabled>Quitar</button>
+            </div>
           </div>
-          <div class="input-fila">
-            <input id="prompt" type="text" placeholder="Escribe una palabra o frase..." autocomplete="off" required>
-            <button type="submit" class="btn">Generar</button>
+          <div class="ps-grid" style="border-top:1px solid var(--filete);padding-top:10px;margin-top:4px;">
+            <label class="ps-ctrl" style="color:var(--gris);">
+              <span class="ps-ctrl-top" style="color:var(--gris);"><span>Velocidad / tono</span><b id="val-vel" style="color:var(--tinta);">1.0×</b></span>
+              <input id="audio-vel" class="ps-range" type="range" min="0.50" max="1.80" step="0.05" value="1.00">
+            </label>
+            <label class="ps-ctrl" style="color:var(--gris);">
+              <span class="ps-ctrl-top" style="color:var(--gris);"><span>Filtro (graves ↔ agudos)</span><b id="val-filtro" style="color:var(--tinta);">Neutro</b></span>
+              <input id="audio-filtro" class="ps-range" type="range" min="-100" max="100" step="10" value="0">
+            </label>
+            <label class="ps-ctrl" style="color:var(--gris);">
+              <span class="ps-ctrl-top" style="color:var(--gris);"><span>Sensibilidad visual</span><b id="val-sens" style="color:var(--tinta);">1.2×</b></span>
+              <input id="audio-sens" class="ps-range" type="range" min="0.4" max="2.2" step="0.1" value="1.2">
+            </label>
           </div>
-        </form>
+        </div>
       </div>
 
       <div class="visor">
@@ -329,27 +476,29 @@
           <span class="semilla" id="semilla-txt">semilla: —</span>
         </div>
         <canvas id="lienzo" width="800" height="800"></canvas>
-        <p class="ficha-img" id="ficha">Escribe una palabra en el chat para generar tu primera composición.</p>
+        <p class="ficha-img" id="ficha">Escribe una emoción o palabra (por ejemplo: <em>dolor</em> o <em>alegría</em>) para iniciar.</p>
         <div class="visor-acciones">
-          <button type="button" class="btn btn-sec" id="iterar" disabled>Iterar de nuevo</button>
+          <button type="button" class="btn btn-sec" id="iterar" disabled>Iterar nueva variación</button>
+          <button type="button" class="btn btn-sec" id="btn-animar">Animar movimiento</button>
           <button type="button" class="btn" id="descargar" disabled>Descargar PNG</button>
+          <button type="button" class="btn btn-sec" id="btn-grabar">Grabar video (.webm)</button>
         </div>
       </div>
     </section>
 
-    <section class="critica" aria-label="Marco conceptual y opciones avanzadas">
+    <section class="critica" aria-label="Marco conceptual y modelos neuronales">
       <div>
-        <h3>1. Del CAPTCHA a la visión artificial</h3>
-        <p>El primer contacto masivo entre escritura humana y entrenamiento de máquinas fue el CAPTCHA (y luego reCAPTCHA): millones de personas transcribieron palabras borrosas de libros digitalizados y etiquetaron semáforos o fachadas para validar que no eran robots, alimentando bases de datos de visión por computador.</p>
+        <h3>1. Emoción, temperatura y color</h3>
+        <p>En diseño gráfico y teoría del color, la temperatura cromática condensa afectos: los tonos fríos (azules, cianes, violetas) tienden a estados de recogimiento o <em>dolor</em>; los cálidos (ámbar, naranja, carmín) activan energía o <em>alegría</em>. En los modelos generativos, la <em>temperatura</em> también regula cuánta variación y ruptura permite el algoritmo frente a su ruta predecible.</p>
       </div>
       <div>
-        <h3>2. Qué hace un token y qué es la predictibilidad</h3>
-        <p>Un modelo de lenguaje o de difusión no “entiende” la palabra <em>memoria</em>: la parte en subunidades (<strong>tokens</strong>) con un número entero, proyecta esos números en un espacio vectorial y predice qué fragmento o píxel es estadísticamente más probable. Al subir la <em>temperatura</em>, la máquina rompe su ruta predecible e introduce variación.</p>
+        <h3>2. Morfología y montaje visual</h3>
+        <p>Cambiar entre formas <strong>circulares</strong>, <strong>sinuosas</strong>, <strong>irregulares</strong> u <strong>ortogonales</strong> altera la lectura de la misma palabra o fotografía: la geometría del trazo organiza la tensión entre archivo, gesto y máquina.</p>
       </div>
       <div>
-        <h3>3. Opciones avanzadas en tu computador (Hugging Face)</h3>
-        <p>Para experimentar con modelos neuronales reales sin depender de servidores comerciales, puedes descargar modelos abiertos desde <a href="https://huggingface.co/models" target="_blank" rel="noopener noreferrer">Hugging Face</a> y correrlos en local (por ejemplo con <code>Diffusers</code> en Python o <code>Transformers.js</code> en navegador).</p>
-        <p><strong>Ejemplo de prompt para probar:</strong> <em>“archival photograph fragments, black and white, high contrast, red geometric cut, Benjaminian montage”</em>.</p>
+        <h3>3. Modelos neuronales reales (Hugging Face)</h3>
+        <p>Este lienzo funciona de inmediato en tu navegador. Si quieres pasar a redes neuronales de difusión reales (<em>Img2Img</em>, <em>FLUX</em> o <em>Stable Diffusion</em>), puedes descargar modelos abiertos desde <a href="https://huggingface.co/models" target="_blank" rel="noopener noreferrer">Hugging Face</a> y correrlos en local con <code>Diffusers</code>.</p>
+        <p><strong>Ejemplo de prompt:</strong> <em>“expressive abstract composition, sinuous organic forms, warm amber and crimson palette, archival texture”</em>.</p>
       </div>
     </section>
   </main>
@@ -359,22 +508,360 @@
     const form = document.getElementById('form');
     const input = document.getElementById('prompt');
     const tempInput = document.getElementById('temp');
-    const tempVal = document.getElementById('temp-val');
+    const satInput = document.getElementById('sat');
+    const densInput = document.getElementById('dens');
+    const mixInput = document.getElementById('mix');
+    const valTemp = document.getElementById('val-temp');
+    const valSat = document.getElementById('val-sat');
+    const valDens = document.getElementById('val-dens');
+    const valMix = document.getElementById('val-mix');
+    const climaBadge = document.getElementById('clima-badge');
     const canvas = document.getElementById('lienzo');
     const ctx = canvas.getContext('2d');
     const ficha = document.getElementById('ficha');
     const semillaTxt = document.getElementById('semilla-txt');
     const btnIterar = document.getElementById('iterar');
     const btnDescargar = document.getElementById('descargar');
+    const archivoInput = document.getElementById('archivo-img');
+    const btnSubir = document.getElementById('btn-subir');
+    const btnQuitar = document.getElementById('btn-quitar');
+    const imgEstado = document.getElementById('img-estado');
 
-    let ultimoPrompt = '';
-    let ultimaSemilla = 0;
+    let ultimoPrompt = 'alegría';
+    let ultimaSemilla = 41029;
+    let formaActiva = 'rothko';
+    let imagenBase = null;
+    let nombreImagenBase = '';
 
-    tempInput.addEventListener('input', () => {
-      tempVal.textContent = Number(tempInput.value).toFixed(2);
+    // Mapa afectivo-cromático: relaciona palabras con temperatura, saturación y lenguaje pictórico
+    const LEXICO_EMOCIONAL = [
+      { keys: ['dolor', 'duelo', 'herida', 'tristeza', 'pena', 'ausencia'], temp: 0.20, sat: 58, forma: 'rothko', etiqueta: 'fría · campo contenido' },
+      { keys: ['melancol', 'nostalgia', 'silencio', 'noche', 'olvido', 'ruina'], temp: 0.28, sat: 48, forma: 'rothko', etiqueta: 'fría · veladura lenta' },
+      { keys: ['calma', 'agua', 'mar', 'reposo', 'aire', 'contempla'], temp: 0.36, sat: 65, forma: 'organica', etiqueta: 'templada-fría · flujo orgánico' },
+      { keys: ['alegr', 'fiesta', 'luz', 'risa', 'juego', 'vida', 'celebr'], temp: 0.85, sat: 92, forma: 'organica', etiqueta: 'cálida · expansión luminosa' },
+      { keys: ['rabia', 'furia', 'fuego', 'grito', 'corte', 'iconoclash'], temp: 0.95, sat: 95, forma: 'gestual', etiqueta: 'muy cálida · trazo expresionista' },
+      { keys: ['archivo', 'memoria', 'palimpsesto', 'mapa', 'atlas'], temp: 0.55, sat: 75, forma: 'geometrica', etiqueta: 'neutra · abstracción geométrica' }
+    ];
+
+    function detectarEmocion(texto) {
+      const norm = texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      for (const item of LEXICO_EMOCIONAL) {
+        if (item.keys.some(k => norm.includes(k))) return item;
+      }
+      return null;
+    }
+
+    function actualizarEtiquetasPanel() {
+      const t = parseFloat(tempInput.value);
+      valTemp.textContent = t.toFixed(2);
+      valSat.textContent = satInput.value + ' %';
+      valDens.textContent = densInput.value + ' %';
+      valMix.textContent = mixInput.value + ' %';
+      if (t <= 0.35) climaBadge.textContent = 'Temperatura: fría';
+      else if (t <= 0.65) climaBadge.textContent = 'Temperatura: templada';
+      else climaBadge.textContent = 'Temperatura: cálida';
+    }
+
+    [tempInput, satInput, densInput, mixInput].forEach(el => {
+      el.addEventListener('input', () => {
+        // Audio reactivo + mini editor de sonido (Web Audio API) + movimiento y grabación .webm
+    const audioInput = document.getElementById('archivo-audio');
+    const btnAudioSubir = document.getElementById('btn-audio-subir');
+    const btnAudioPlay = document.getElementById('btn-audio-play');
+    const btnAudioQuitar = document.getElementById('btn-audio-quitar');
+    const audioEstado = document.getElementById('audio-estado');
+    const audioVelInput = document.getElementById('audio-vel');
+    const audioFiltroInput = document.getElementById('audio-filtro');
+    const audioSensInput = document.getElementById('audio-sens');
+    const valVel = document.getElementById('val-vel');
+    const valFiltro = document.getElementById('val-filtro');
+    const valSens = document.getElementById('val-sens');
+    const btnAnimar = document.getElementById('btn-animar');
+    const btnGrabar = document.getElementById('btn-grabar');
+
+    let audioEl = null;
+    let audioCtx = null;
+    let analyser = null;
+    let filtroNode = null;
+    let gainNode = null;
+    let audioData = null;
+    let audioRaf = null;
+    let animRaf = null;
+    let animando = false;
+    let ultimoFrameMs = 0;
+    let recorder = null;
+    let chunksVideo = [];
+
+    function aplicarEditorAudio() {
+      const vel = parseFloat(audioVelInput.value);
+      const fil = parseInt(audioFiltroInput.value, 10);
+      const sens = parseFloat(audioSensInput.value);
+      valVel.textContent = vel.toFixed(2).replace(/\.00$/, '.0') + '×';
+      valSens.textContent = sens.toFixed(1) + '×';
+      if (fil < -15) valFiltro.textContent = 'Graves';
+      else if (fil > 15) valFiltro.textContent = 'Agudos';
+      else valFiltro.textContent = 'Neutro';
+
+      if (audioEl) audioEl.playbackRate = vel;
+      if (filtroNode && audioCtx) {
+        if (fil < -15) {
+          filtroNode.type = 'lowpass';
+          filtroNode.frequency.setValueAtTime(Math.max(220, 2600 + fil * 22), audioCtx.currentTime);
+        } else if (fil > 15) {
+          filtroNode.type = 'highpass';
+          filtroNode.frequency.setValueAtTime(120 + fil * 14, audioCtx.currentTime);
+        } else {
+          filtroNode.type = 'allpass';
+        }
+      }
+      if (gainNode && audioCtx) {
+        gainNode.gain.setValueAtTime(Math.min(1.6, 0.7 + sens * 0.35), audioCtx.currentTime);
+      }
+    }
+
+    [audioVelInput, audioFiltroInput, audioSensInput].forEach(el => {
+      el.addEventListener('input', aplicarEditorAudio);
     });
 
-    // Tokenización pedagógica en sub-palabras con IDs deterministas
+    function detenerBucleAudio() {
+      if (audioRaf) {
+        cancelAnimationFrame(audioRaf);
+        audioRaf = null;
+      }
+    }
+
+    function detenerAnimacionLibre() {
+      animando = false;
+      btnAnimar.textContent = 'Animar movimiento';
+      if (animRaf) {
+        cancelAnimationFrame(animRaf);
+        animRaf = null;
+      }
+    }
+
+    function bucleAnimacionLibre(ahora) {
+      if (!animando) return;
+      animRaf = requestAnimationFrame(bucleAnimacionLibre);
+      const intervalo = Math.round(120 / parseFloat(audioVelInput.value));
+      if (ahora - ultimoFrameMs < intervalo) return;
+      ultimoFrameMs = ahora;
+      ultimaSemilla = (ultimaSemilla + 137) % 99999;
+      semillaTxt.textContent = 'semilla: ' + ultimaSemilla;
+      dibujar(tokenizar(ultimoPrompt), ultimaSemilla, ultimoPrompt);
+    }
+
+    btnAnimar.addEventListener('click', () => {
+      if (animando) {
+        detenerAnimacionLibre();
+      } else {
+        if (audioEl && !audioEl.paused) {
+          audioEl.pause();
+          detenerBucleAudio();
+          btnAudioPlay.textContent = 'Reproducir';
+        }
+        animando = true;
+        btnAnimar.textContent = 'Pausar movimiento';
+        ultimoFrameMs = 0;
+        animRaf = requestAnimationFrame(bucleAnimacionLibre);
+      }
+    });
+
+    btnGrabar.addEventListener('click', () => {
+      if (recorder && recorder.state === 'recording') {
+        recorder.stop();
+        return;
+      }
+      if (!canvas.captureStream || typeof MediaRecorder === 'undefined') {
+        ficha.textContent = 'Tu navegador no soporta grabación directa de video desde canvas.';
+        return;
+      }
+      if (!animando && (!audioEl || audioEl.paused)) {
+        animando = true;
+        btnAnimar.textContent = 'Pausar movimiento';
+        ultimoFrameMs = 0;
+        animRaf = requestAnimationFrame(bucleAnimacionLibre);
+      }
+      chunksVideo = [];
+      const stream = canvas.captureStream(12);
+      const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+      recorder = new MediaRecorder(stream, { mimeType: mime });
+      recorder.ondataavailable = ev => { if (ev.data.size > 0) chunksVideo.push(ev.data); };
+      recorder.onstop = () => {
+        const blob = new Blob(chunksVideo, { type: 'video/webm' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.download = 'atlas-iconoclash-' + formaActiva + '-' + ultimaSemilla + '.webm';
+        a.href = url;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+        btnGrabar.textContent = 'Grabar video (.webm)';
+        ficha.textContent = 'Video .webm descargado.';
+      };
+      recorder.start();
+      btnGrabar.textContent = 'Detener grabación';
+      ficha.textContent = 'Grabando movimiento en curso… pulsa "Detener grabación" para descargar el .webm.';
+    });
+
+    function bucleAudio(ahora) {
+      if (!audioEl || audioEl.paused || audioEl.ended) {
+        detenerBucleAudio();
+        btnAudioPlay.textContent = 'Reproducir';
+        return;
+      }
+      audioRaf = requestAnimationFrame(bucleAudio);
+      if (ahora - ultimoFrameMs < 95) return;
+      ultimoFrameMs = ahora;
+
+      analyser.getByteFrequencyData(audioData);
+      const len = audioData.length;
+      let suma = 0, graves = 0, agudos = 0;
+      const corte = Math.floor(len * 0.28);
+      for (let i = 0; i < len; i++) {
+        const v = audioData[i] / 255;
+        suma += v;
+        if (i < corte) graves += v;
+        else agudos += v;
+      }
+      const sens = parseFloat(audioSensInput.value);
+      const intensidad = Math.min(1, (suma / len) * sens);
+      const promGraves = graves / corte;
+      const promAgudos = agudos / Math.max(1, len - corte);
+      const brillo = Math.max(-0.35, Math.min(0.45, (promAgudos - promGraves) * 1.4 * sens));
+
+      const tMod = Math.max(0.05, Math.min(1.0, 0.45 + brillo + intensidad * 0.35));
+      const satMod = Math.max(20, Math.min(100, Math.round(45 + intensidad * 65)));
+      const densMod = Math.max(25, Math.min(100, Math.round(35 + intensidad * 75)));
+
+      tempInput.value = tMod.toFixed(2);
+      satInput.value = String(satMod);
+      densInput.value = String(densMod);
+      actualizarEtiquetasPanel();
+
+      const semillaAudio = (ultimaSemilla + Math.floor(intensidad * 997 + promAgudos * 313)) >>> 0;
+      dibujar(tokenizar(ultimoPrompt), semillaAudio, ultimoPrompt);
+    }
+
+    btnAudioSubir.addEventListener('click', () => audioInput.click());
+    audioInput.addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      detenerBucleAudio();
+      detenerAnimacionLibre();
+      if (audioEl) { audioEl.pause(); URL.revokeObjectURL(audioEl.src); }
+      audioEl = new Audio(URL.createObjectURL(file));
+      audioEl.crossOrigin = 'anonymous';
+      audioEl.addEventListener('ended', () => {
+        detenerBucleAudio();
+        btnAudioPlay.textContent = 'Reproducir';
+      });
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new Ctx();
+      }
+      const src = audioCtx.createMediaElementSource(audioEl);
+      filtroNode = audioCtx.createBiquadFilter();
+      gainNode = audioCtx.createGain();
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 256;
+      audioData = new Uint8Array(analyser.frequencyBinCount);
+      src.connect(filtroNode);
+      filtroNode.connect(gainNode);
+      gainNode.connect(analyser);
+      analyser.connect(audioCtx.destination);
+      aplicarEditorAudio();
+
+      audioEstado.innerHTML = 'Audio listo: <strong>' + file.name.slice(0, 26) + '</strong>';
+      btnAudioPlay.disabled = false;
+      btnAudioQuitar.disabled = false;
+      btnAudioPlay.textContent = 'Reproducir';
+    });
+
+    btnAudioPlay.addEventListener('click', async () => {
+      if (!audioEl) return;
+      detenerAnimacionLibre();
+      if (audioCtx && audioCtx.state === 'suspended') await audioCtx.resume();
+      if (audioEl.paused) {
+        aplicarEditorAudio();
+        await audioEl.play();
+        btnAudioPlay.textContent = 'Pausar';
+        ultimoFrameMs = 0;
+        audioRaf = requestAnimationFrame(bucleAudio);
+      } else {
+        audioEl.pause();
+        detenerBucleAudio();
+        btnAudioPlay.textContent = 'Reproducir';
+      }
+    });
+
+    btnAudioQuitar.addEventListener('click', () => {
+      detenerBucleAudio();
+      if (audioEl) { audioEl.pause(); URL.revokeObjectURL(audioEl.src); audioEl = null; }
+      audioInput.value = '';
+      audioEstado.innerHTML = 'Sin audio · <strong>sube un audio</strong> para modular tonalidad, gesto y saturación';
+      btnAudioPlay.disabled = true;
+      btnAudioQuitar.disabled = true;
+      btnAudioPlay.textContent = 'Reproducir';
+    });
+
+    actualizarEtiquetasPanel();
+        if (ultimoPrompt) {
+          dibujar(tokenizar(ultimoPrompt), ultimaSemilla, ultimoPrompt);
+        }
+      });
+    });
+
+    document.querySelectorAll('.forma-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.forma-btn').forEach(b => b.classList.remove('activo'));
+        btn.classList.add('activo');
+        formaActiva = btn.dataset.forma;
+        if (ultimoPrompt) {
+          dibujar(tokenizar(ultimoPrompt), ultimaSemilla, ultimoPrompt);
+        }
+      });
+    });
+
+    // Carga de imagen por archivo o portapapeles
+    function cargarArchivoImagen(file) {
+      if (!file || !file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          imagenBase = img;
+          nombreImagenBase = file.name || 'imagen pegada';
+          imgEstado.innerHTML = 'Imagen activa: <strong>' + nombreImagenBase.slice(0, 28) + '</strong>';
+          btnQuitar.disabled = false;
+          if (ultimoPrompt) dibujar(tokenizar(ultimoPrompt), ultimaSemilla, ultimoPrompt);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    btnSubir.addEventListener('click', () => archivoInput.click());
+    archivoInput.addEventListener('change', e => {
+      if (e.target.files && e.target.files[0]) cargarArchivoImagen(e.target.files[0]);
+    });
+    btnQuitar.addEventListener('click', () => {
+      imagenBase = null;
+      nombreImagenBase = '';
+      archivoInput.value = '';
+      imgEstado.innerHTML = 'Sin imagen base · <strong>sube o pega (⌘V / Ctrl+V)</strong> una imagen';
+      btnQuitar.disabled = true;
+      if (ultimoPrompt) dibujar(tokenizar(ultimoPrompt), ultimaSemilla, ultimoPrompt);
+    });
+    window.addEventListener('paste', e => {
+      const items = e.clipboardData && e.clipboardData.items;
+      if (!items) return;
+      for (const it of items) {
+        if (it.type.startsWith('image/')) {
+          cargarArchivoImagen(it.getAsFile());
+          break;
+        }
+      }
+    });
+
     function tokenizar(texto) {
       const palabras = texto.trim().split(/\s+/).filter(Boolean);
       const lista = [];
@@ -396,7 +883,6 @@
       });
     }
 
-    // Generador pseudoaleatorio Mulberry32
     function crearPRNG(seed) {
       let a = seed >>> 0;
       return function() {
@@ -407,99 +893,512 @@
       };
     }
 
-    function dibujar(tokens, seed, temp, promptTexto) {
-      const rand = crearPRNG(seed);
-      const W = canvas.width, H = canvas.height;
-
-      // Fondo base
-      const fondoOscuro = rand() > 0.35;
-      ctx.fillStyle = fondoOscuro ? '#17181A' : '#F4F2ED';
-      ctx.fillRect(0, 0, W, H);
-
-      // Retícula algorítmica derivada del primer token
-      const cols = 4 + (tokens[0].id % 6);
-      const cellW = W / cols;
-      const cellH = H / cols;
-
-      // Capas de fragmentos por cada token
-      const pasos = Math.max(18, Math.round(28 * (0.4 + temp)));
-      for (let i = 0; i < pasos; i++) {
-        const tok = tokens[i % tokens.length];
-        const x = Math.floor(rand() * cols) * cellW + (rand() - 0.5) * temp * 60;
-        const y = Math.floor(rand() * cols) * cellH + (rand() - 0.5) * temp * 60;
-        const w = cellW * (0.5 + rand() * (1.2 + temp));
-        const h = cellH * (0.5 + rand() * (1.2 + temp));
-
-        const r = rand();
-        if (r < 0.16) {
-          ctx.fillStyle = 'rgba(176, 18, 27, ' + (0.35 + rand() * 0.55).toFixed(2) + ')';
-        } else if (r < 0.58) {
-          ctx.fillStyle = fondoOscuro
-            ? 'rgba(255, 255, 255, ' + (0.06 + rand() * 0.22).toFixed(2) + ')'
-            : 'rgba(23, 24, 26, ' + (0.08 + rand() * 0.25).toFixed(2) + ')';
-        } else {
-          ctx.fillStyle = 'rgba(10, 10, 12, ' + (0.35 + rand() * 0.5).toFixed(2) + ')';
-        }
-        ctx.fillRect(x, y, w, h);
-
-        // Micro-trama tipo imagen técnica / halftoning
-        if (tok.id % 2 === 0 && rand() > 0.4) {
-          ctx.strokeStyle = rand() > 0.7 ? '#B0121B' : (fondoOscuro ? 'rgba(255,255,255,0.22)' : 'rgba(23,24,26,0.25)');
-          ctx.lineWidth = 1;
-          ctx.strokeRect(x + 4, y + 4, Math.max(12, w - 8), Math.max(12, h - 8));
-        }
+    // Genera un color HSL multicolor guiado por temperatura (0..1) y saturación (0..100)
+    function colorCromatico(rand, temp, sat, alpha, tokenHue) {
+      // Frío (0.0 -> 190..265°), Templado (0.5 -> mezcla todo el espectro), Cálido (1.0 -> 340..55°)
+      let hue;
+      if (temp < 0.38) {
+        hue = (185 + rand() * 95 + (tokenHue % 30)) % 360;
+      } else if (temp > 0.68) {
+        hue = (335 + rand() * 85 + (tokenHue % 25)) % 360;
+      } else {
+        hue = (tokenHue + rand() * 360) % 360;
       }
-
-      // Líneas de escaneo y coordenadas
-      ctx.strokeStyle = fondoOscuro ? 'rgba(255,255,255,0.14)' : 'rgba(23,24,26,0.14)';
-      ctx.lineWidth = 1;
-      for (let g = 1; g < cols; g++) {
-        ctx.beginPath(); ctx.moveTo(g * cellW, 0); ctx.lineTo(g * cellW, H); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(0, g * cellH); ctx.lineTo(W, g * cellH); ctx.stroke();
-      }
-
-      // Huella tipográfica de los tokens en el lienzo
-      ctx.font = '600 13px monospace';
-      tokens.slice(0, 6).forEach((t, idx) => {
-        ctx.fillStyle = idx % 2 === 0 ? '#B0121B' : (fondoOscuro ? '#FFFFFF' : '#17181A');
-        ctx.fillText('[' + t.id + '] ' + t.texto, 24 + (idx % 2) * 260, H - 64 + Math.floor(idx / 2) * 18);
-      });
-
-      // Sello discreto inferior
-      ctx.fillStyle = fondoOscuro ? 'rgba(255,255,255,0.65)' : 'rgba(23,24,26,0.65)';
-      ctx.font = '500 12px sans-serif';
-      ctx.fillText('Atlas Iconoclash · "' + promptTexto.slice(0, 36) + '" · semilla ' + seed, 24, 30);
+      const light = Math.round(28 + rand() * 48);
+      return `hsla(${Math.round(hue)}, ${sat}%, ${light}%, ${alpha.toFixed(2)})`;
     }
 
-    function ejecutar(texto, forzarNuevaSemilla = true) {
-      const tokens = tokenizar(texto);
-      const temp = parseFloat(tempInput.value);
-      const base = tokens.reduce((acc, t) => acc + t.id, 0);
-      const seed = forzarNuevaSemilla
-        ? (base + Math.floor(Math.random() * 99999))
-        : base;
+    // Textura táctil de lino y grano pictórico (cacheada una vez)
+    let granoCanvas = null;
+    function obtenerGrano(W, H) {
+      if (granoCanvas) return granoCanvas;
+      const g = document.createElement('canvas');
+      g.width = 256; g.height = 256;
+      const gctx = g.getContext('2d');
+      const imgData = gctx.createImageData(256, 256);
+      const d = imgData.data;
+      let s = 1337;
+      for (let i = 0; i < d.length; i += 4) {
+        s = (s * 1664525 + 1013904223) >>> 0;
+        const v = (s >>> 24) & 255;
+        d[i] = d[i + 1] = d[i + 2] = v;
+        d[i + 3] = 28;
+      }
+      gctx.putImageData(imgData, 0, 0);
+      granoCanvas = g;
+      return granoCanvas;
+    }
 
+    // Mancha orgánica suave con borde irregular (sin aspecto vectorial)
+    function trazarManchaOrganica(cx, cy, rx, ry, puntas, rand) {
+      const pts = [];
+      for (let i = 0; i < puntas; i++) {
+        const a = (Math.PI * 2 / puntas) * i;
+        const f = 0.65 + rand() * 0.7;
+        pts.push({
+          x: cx + Math.cos(a) * rx * f,
+          y: cy + Math.sin(a) * ry * f
+        });
+      }
+      ctx.beginPath();
+      const firstMidX = (pts[pts.length - 1].x + pts[0].x) / 2;
+      const firstMidY = (pts[pts.length - 1].y + pts[0].y) / 2;
+      ctx.moveTo(firstMidX, firstMidY);
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        const next = pts[(i + 1) % pts.length];
+        ctx.quadraticCurveTo(p.x, p.y, (p.x + next.x) / 2, (p.y + next.y) / 2);
+      }
+      ctx.closePath();
+    }
+
+    function dibujar(tokens, seed, promptTexto) {
+      const rand = crearPRNG(seed);
+      const W = canvas.width, H = canvas.height;
+      const temp = parseFloat(tempInput.value);
+      const sat = parseInt(satInput.value, 10);
+      const dens = parseInt(densInput.value, 10);
+      const mix = parseInt(mixInput.value, 10) / 100;
+
+      // Fondo base pictórico con veladura atmosférica
+      const bgHue = temp < 0.4 ? 222 : (temp > 0.7 ? 14 : (tokens[0].id % 360));
+      const bgLight = temp > 0.75 && rand() > 0.5 ? 24 : 14;
+      ctx.save();
+      ctx.filter = 'none';
+      ctx.globalCompositeOperation = 'source-over';
+      const gradBg = ctx.createLinearGradient(0, 0, 0, H);
+      gradBg.addColorStop(0, `hsl(${bgHue}, ${Math.round(sat * 0.4)}%, ${bgLight + 6}%)`);
+      gradBg.addColorStop(1, `hsl(${(bgHue + 18) % 360}, ${Math.round(sat * 0.45)}%, ${Math.max(8, bgLight - 4)}%)`);
+      ctx.fillStyle = gradBg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Si hay imagen subida/pegada, se integra pictóricamente como capa base
+      if (imagenBase && mix > 0) {
+        ctx.save();
+        ctx.globalAlpha = mix * 0.85;
+        ctx.filter = `blur(${Math.round(2 + (1 - mix) * 6)}px) saturate(${Math.max(40, sat)}%)`;
+        const scale = Math.max(W / imagenBase.width, H / imagenBase.height);
+        const dw = imagenBase.width * scale;
+        const dh = imagenBase.height * scale;
+        ctx.drawImage(imagenBase, (W - dw) / 2, (H - dh) / 2, dw, dh);
+
+        // Veladuras fragmentadas de la propia imagen
+        const cortes = Math.round(3 + temp * 6);
+        for (let c = 0; c < cortes; c++) {
+          const sx = rand() * imagenBase.width * 0.6;
+          const sy = rand() * imagenBase.height * 0.6;
+          const sw = imagenBase.width * (0.2 + rand() * 0.35);
+          const sh = imagenBase.height * (0.2 + rand() * 0.35);
+          ctx.globalAlpha = mix * (0.22 + rand() * 0.3);
+          ctx.drawImage(imagenBase, sx, sy, sw, sh, rand() * W * 0.6, rand() * H * 0.6, W * (0.3 + rand() * 0.35), H * (0.3 + rand() * 0.35));
+        }
+        ctx.restore();
+      }
+
+      const intensidadCapas = Math.round(6 + (dens / 100) * 14);
+
+      if (formaActiva === 'rothko') {
+        // Campos flotantes luminosos estilo Mark Rothko con bordes difusos y veladuras superpuestas
+        const bandas = 2 + (tokens[0].id % 2); // 2 o 3 grandes campos
+        const margenX = W * (0.07 + rand() * 0.04);
+        const anchoCampo = W - margenX * 2;
+        let yCursor = H * 0.07;
+        const altoDisp = H * 0.86 / bandas;
+
+        for (let b = 0; b < bandas; b++) {
+          const tok = tokens[b % tokens.length];
+          const hCampo = altoDisp * (0.76 + rand() * 0.22);
+          const x = margenX + (rand() - 0.5) * 18;
+          const y = yCursor + b * (altoDisp * 0.04);
+          const capas = Math.round(4 + (dens / 100) * 6);
+
+          for (let k = 0; k < capas; k++) {
+            const blurPx = 18 + rand() * 26;
+            ctx.filter = `blur(${blurPx}px)`;
+            ctx.globalCompositeOperation = k === 0 ? 'source-over' : (rand() > 0.5 ? 'screen' : 'soft-light');
+            ctx.fillStyle = colorCromatico(rand, temp, sat, 0.26 + rand() * 0.32, tok.id + b * 47 + k * 11);
+            trazarManchaOrganica(
+              x + anchoCampo / 2 + (rand() - 0.5) * 20,
+              y + hCampo / 2 + (rand() - 0.5) * 16,
+              anchoCampo * (0.46 + rand() * 0.08),
+              hCampo * (0.45 + rand() * 0.1),
+              10,
+              rand
+            );
+            ctx.fill();
+          }
+          yCursor += altoDisp;
+        }
+      } else if (formaActiva === 'organica') {
+        // Abstracción orgánica: manchas fluidas húmedo sobre húmedo y veladuras suaves
+        for (let i = 0; i < intensidadCapas * 2; i++) {
+          const tok = tokens[i % tokens.length];
+          ctx.filter = `blur(${Math.round(8 + rand() * 28)}px)`;
+          ctx.globalCompositeOperation = rand() > 0.45 ? 'screen' : 'multiply';
+          ctx.fillStyle = colorCromatico(rand, temp, sat, 0.22 + rand() * 0.42, tok.id + i * 17);
+          trazarManchaOrganica(
+            rand() * W,
+            rand() * H,
+            60 + rand() * (160 + temp * 120),
+            60 + rand() * (160 + temp * 120),
+            8 + Math.floor(rand() * 5),
+            rand
+          );
+          ctx.fill();
+        }
+      } else if (formaActiva === 'geometrica') {
+        // Abstracción geométrica pictórica: planos superpuestos con bordes ligeramente suaves y traslúcidos
+        for (let i = 0; i < intensidadCapas + 4; i++) {
+          const tok = tokens[i % tokens.length];
+          ctx.save();
+          ctx.filter = `blur(${Math.round(3 + rand() * 9)}px)`;
+          ctx.globalCompositeOperation = rand() > 0.5 ? 'overlay' : 'source-over';
+          ctx.fillStyle = colorCromatico(rand, temp, sat, 0.32 + rand() * 0.46, tok.id + i * 29);
+          const cx = rand() * W;
+          const cy = rand() * H;
+          const pw = 90 + rand() * 280;
+          const ph = 90 + rand() * 280;
+          ctx.translate(cx, cy);
+          ctx.rotate((rand() - 0.5) * (0.18 + temp * 0.4));
+          // Polígono de 4 lados ligeramente irregular como pincelada plana
+          ctx.beginPath();
+          ctx.moveTo(-pw / 2 + (rand() - 0.5) * 14, -ph / 2 + (rand() - 0.5) * 14);
+          ctx.lineTo(pw / 2 + (rand() - 0.5) * 14, -ph / 2 + (rand() - 0.5) * 14);
+          ctx.lineTo(pw / 2 + (rand() - 0.5) * 14, ph / 2 + (rand() - 0.5) * 14);
+          ctx.lineTo(-pw / 2 + (rand() - 0.5) * 14, ph / 2 + (rand() - 0.5) * 14);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+      } else {
+        // Expresionismo gestual: veladuras de fondo + trazos amplios de brocha y salpicaduras de pigmento
+        for (let i = 0; i < intensidadCapas; i++) {
+          const tok = tokens[i % tokens.length];
+          ctx.filter = `blur(${Math.round(14 + rand() * 24)}px)`;
+          ctx.globalCompositeOperation = rand() > 0.5 ? 'screen' : 'source-over';
+          ctx.fillStyle = colorCromatico(rand, temp, sat, 0.25 + rand() * 0.35, tok.id);
+          trazarManchaOrganica(rand() * W, rand() * H, 100 + rand() * 190, 70 + rand() * 160, 7, rand);
+          ctx.fill();
+        }
+        // Trazos de brocha orgánicos con múltiples cerdas
+        for (let t = 0; t < Math.round(8 + temp * 14); t++) {
+          const tok = tokens[t % tokens.length];
+          ctx.filter = `blur(${(0.8 + rand() * 2.5).toFixed(1)}px)`;
+          ctx.globalCompositeOperation = rand() > 0.4 ? 'source-over' : 'overlay';
+          const x0 = rand() * W, y0 = rand() * H;
+          const x1 = rand() * W, y1 = rand() * H;
+          const x2 = rand() * W, y2 = rand() * H;
+          const cerdas = 4 + Math.floor(rand() * 5);
+          for (let c = 0; c < cerdas; c++) {
+            const off = (c - cerdas / 2) * (3 + rand() * 5);
+            ctx.strokeStyle = colorCromatico(rand, temp, sat, 0.35 + rand() * 0.5, tok.id + c * 7);
+            ctx.lineWidth = 2 + rand() * 10;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(x0 + off, y0 + off);
+            ctx.quadraticCurveTo(x1 + off * 1.3, y1 - off, x2 + off, y2 + off);
+            ctx.stroke();
+          }
+          // Salpicaduras sutiles de pigmento
+          if (rand() > 0.45) {
+            ctx.fillStyle = colorCromatico(rand, temp, sat, 0.5 + rand() * 0.4, tok.id + 50);
+            for (let p = 0; p < 6; p++) {
+              ctx.beginPath();
+              ctx.arc(x1 + (rand() - 0.5) * 90, y1 + (rand() - 0.5) * 90, 1.2 + rand() * 4.5, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+      }
+
+      // Textura de grano y lino sobre toda la pintura
+      ctx.filter = 'none';
+      ctx.globalCompositeOperation = 'overlay';
+      ctx.globalAlpha = 0.38;
+      const pat = ctx.createPattern(obtenerGrano(W, H), 'repeat');
+      if (pat) {
+        ctx.fillStyle = pat;
+        ctx.fillRect(0, 0, W, H);
+      }
+      ctx.restore();
+
+      ficha.textContent = 'Lenguaje: ' + formaActiva + ' · T=' + temp.toFixed(2) + ' · saturación ' + sat + '% · semilla #' + seed;
+    }
+
+    function ejecutar(texto, forzarNuevaSemilla = true, aplicarEmocion = true) {
+      const tokens = tokenizar(texto);
+      const emo = aplicarEmocion ? detectarEmocion(texto) : null;
+      if (emo) {
+        tempInput.value = emo.temp.toFixed(2);
+        satInput.value = String(emo.sat);
+        formaActiva = emo.forma;
+        document.querySelectorAll('.forma-btn').forEach(b => {
+          b.classList.toggle('activo', b.dataset.forma === formaActiva);
+        });
+        // Audio reactivo + mini editor de sonido (Web Audio API) + movimiento y grabación .webm
+    const audioInput = document.getElementById('archivo-audio');
+    const btnAudioSubir = document.getElementById('btn-audio-subir');
+    const btnAudioPlay = document.getElementById('btn-audio-play');
+    const btnAudioQuitar = document.getElementById('btn-audio-quitar');
+    const audioEstado = document.getElementById('audio-estado');
+    const audioVelInput = document.getElementById('audio-vel');
+    const audioFiltroInput = document.getElementById('audio-filtro');
+    const audioSensInput = document.getElementById('audio-sens');
+    const valVel = document.getElementById('val-vel');
+    const valFiltro = document.getElementById('val-filtro');
+    const valSens = document.getElementById('val-sens');
+    const btnAnimar = document.getElementById('btn-animar');
+    const btnGrabar = document.getElementById('btn-grabar');
+
+    let audioEl = null;
+    let audioCtx = null;
+    let analyser = null;
+    let filtroNode = null;
+    let gainNode = null;
+    let audioData = null;
+    let audioRaf = null;
+    let animRaf = null;
+    let animando = false;
+    let ultimoFrameMs = 0;
+    let recorder = null;
+    let chunksVideo = [];
+
+    function aplicarEditorAudio() {
+      const vel = parseFloat(audioVelInput.value);
+      const fil = parseInt(audioFiltroInput.value, 10);
+      const sens = parseFloat(audioSensInput.value);
+      valVel.textContent = vel.toFixed(2).replace(/\.00$/, '.0') + '×';
+      valSens.textContent = sens.toFixed(1) + '×';
+      if (fil < -15) valFiltro.textContent = 'Graves';
+      else if (fil > 15) valFiltro.textContent = 'Agudos';
+      else valFiltro.textContent = 'Neutro';
+
+      if (audioEl) audioEl.playbackRate = vel;
+      if (filtroNode && audioCtx) {
+        if (fil < -15) {
+          filtroNode.type = 'lowpass';
+          filtroNode.frequency.setValueAtTime(Math.max(220, 2600 + fil * 22), audioCtx.currentTime);
+        } else if (fil > 15) {
+          filtroNode.type = 'highpass';
+          filtroNode.frequency.setValueAtTime(120 + fil * 14, audioCtx.currentTime);
+        } else {
+          filtroNode.type = 'allpass';
+        }
+      }
+      if (gainNode && audioCtx) {
+        gainNode.gain.setValueAtTime(Math.min(1.6, 0.7 + sens * 0.35), audioCtx.currentTime);
+      }
+    }
+
+    [audioVelInput, audioFiltroInput, audioSensInput].forEach(el => {
+      el.addEventListener('input', aplicarEditorAudio);
+    });
+
+    function detenerBucleAudio() {
+      if (audioRaf) {
+        cancelAnimationFrame(audioRaf);
+        audioRaf = null;
+      }
+    }
+
+    function detenerAnimacionLibre() {
+      animando = false;
+      btnAnimar.textContent = 'Animar movimiento';
+      if (animRaf) {
+        cancelAnimationFrame(animRaf);
+        animRaf = null;
+      }
+    }
+
+    function bucleAnimacionLibre(ahora) {
+      if (!animando) return;
+      animRaf = requestAnimationFrame(bucleAnimacionLibre);
+      const intervalo = Math.round(120 / parseFloat(audioVelInput.value));
+      if (ahora - ultimoFrameMs < intervalo) return;
+      ultimoFrameMs = ahora;
+      ultimaSemilla = (ultimaSemilla + 137) % 99999;
+      semillaTxt.textContent = 'semilla: ' + ultimaSemilla;
+      dibujar(tokenizar(ultimoPrompt), ultimaSemilla, ultimoPrompt);
+    }
+
+    btnAnimar.addEventListener('click', () => {
+      if (animando) {
+        detenerAnimacionLibre();
+      } else {
+        if (audioEl && !audioEl.paused) {
+          audioEl.pause();
+          detenerBucleAudio();
+          btnAudioPlay.textContent = 'Reproducir';
+        }
+        animando = true;
+        btnAnimar.textContent = 'Pausar movimiento';
+        ultimoFrameMs = 0;
+        animRaf = requestAnimationFrame(bucleAnimacionLibre);
+      }
+    });
+
+    btnGrabar.addEventListener('click', () => {
+      if (recorder && recorder.state === 'recording') {
+        recorder.stop();
+        return;
+      }
+      if (!canvas.captureStream || typeof MediaRecorder === 'undefined') {
+        ficha.textContent = 'Tu navegador no soporta grabación directa de video desde canvas.';
+        return;
+      }
+      if (!animando && (!audioEl || audioEl.paused)) {
+        animando = true;
+        btnAnimar.textContent = 'Pausar movimiento';
+        ultimoFrameMs = 0;
+        animRaf = requestAnimationFrame(bucleAnimacionLibre);
+      }
+      chunksVideo = [];
+      const stream = canvas.captureStream(12);
+      const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+      recorder = new MediaRecorder(stream, { mimeType: mime });
+      recorder.ondataavailable = ev => { if (ev.data.size > 0) chunksVideo.push(ev.data); };
+      recorder.onstop = () => {
+        const blob = new Blob(chunksVideo, { type: 'video/webm' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.download = 'atlas-iconoclash-' + formaActiva + '-' + ultimaSemilla + '.webm';
+        a.href = url;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+        btnGrabar.textContent = 'Grabar video (.webm)';
+        ficha.textContent = 'Video .webm descargado.';
+      };
+      recorder.start();
+      btnGrabar.textContent = 'Detener grabación';
+      ficha.textContent = 'Grabando movimiento en curso… pulsa "Detener grabación" para descargar el .webm.';
+    });
+
+    function bucleAudio(ahora) {
+      if (!audioEl || audioEl.paused || audioEl.ended) {
+        detenerBucleAudio();
+        btnAudioPlay.textContent = 'Reproducir';
+        return;
+      }
+      audioRaf = requestAnimationFrame(bucleAudio);
+      if (ahora - ultimoFrameMs < 95) return;
+      ultimoFrameMs = ahora;
+
+      analyser.getByteFrequencyData(audioData);
+      const len = audioData.length;
+      let suma = 0, graves = 0, agudos = 0;
+      const corte = Math.floor(len * 0.28);
+      for (let i = 0; i < len; i++) {
+        const v = audioData[i] / 255;
+        suma += v;
+        if (i < corte) graves += v;
+        else agudos += v;
+      }
+      const sens = parseFloat(audioSensInput.value);
+      const intensidad = Math.min(1, (suma / len) * sens);
+      const promGraves = graves / corte;
+      const promAgudos = agudos / Math.max(1, len - corte);
+      const brillo = Math.max(-0.35, Math.min(0.45, (promAgudos - promGraves) * 1.4 * sens));
+
+      const tMod = Math.max(0.05, Math.min(1.0, 0.45 + brillo + intensidad * 0.35));
+      const satMod = Math.max(20, Math.min(100, Math.round(45 + intensidad * 65)));
+      const densMod = Math.max(25, Math.min(100, Math.round(35 + intensidad * 75)));
+
+      tempInput.value = tMod.toFixed(2);
+      satInput.value = String(satMod);
+      densInput.value = String(densMod);
+      actualizarEtiquetasPanel();
+
+      const semillaAudio = (ultimaSemilla + Math.floor(intensidad * 997 + promAgudos * 313)) >>> 0;
+      dibujar(tokenizar(ultimoPrompt), semillaAudio, ultimoPrompt);
+    }
+
+    btnAudioSubir.addEventListener('click', () => audioInput.click());
+    audioInput.addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      detenerBucleAudio();
+      detenerAnimacionLibre();
+      if (audioEl) { audioEl.pause(); URL.revokeObjectURL(audioEl.src); }
+      audioEl = new Audio(URL.createObjectURL(file));
+      audioEl.crossOrigin = 'anonymous';
+      audioEl.addEventListener('ended', () => {
+        detenerBucleAudio();
+        btnAudioPlay.textContent = 'Reproducir';
+      });
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new Ctx();
+      }
+      const src = audioCtx.createMediaElementSource(audioEl);
+      filtroNode = audioCtx.createBiquadFilter();
+      gainNode = audioCtx.createGain();
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 256;
+      audioData = new Uint8Array(analyser.frequencyBinCount);
+      src.connect(filtroNode);
+      filtroNode.connect(gainNode);
+      gainNode.connect(analyser);
+      analyser.connect(audioCtx.destination);
+      aplicarEditorAudio();
+
+      audioEstado.innerHTML = 'Audio listo: <strong>' + file.name.slice(0, 26) + '</strong>';
+      btnAudioPlay.disabled = false;
+      btnAudioQuitar.disabled = false;
+      btnAudioPlay.textContent = 'Reproducir';
+    });
+
+    btnAudioPlay.addEventListener('click', async () => {
+      if (!audioEl) return;
+      detenerAnimacionLibre();
+      if (audioCtx && audioCtx.state === 'suspended') await audioCtx.resume();
+      if (audioEl.paused) {
+        aplicarEditorAudio();
+        await audioEl.play();
+        btnAudioPlay.textContent = 'Pausar';
+        ultimoFrameMs = 0;
+        audioRaf = requestAnimationFrame(bucleAudio);
+      } else {
+        audioEl.pause();
+        detenerBucleAudio();
+        btnAudioPlay.textContent = 'Reproducir';
+      }
+    });
+
+    btnAudioQuitar.addEventListener('click', () => {
+      detenerBucleAudio();
+      if (audioEl) { audioEl.pause(); URL.revokeObjectURL(audioEl.src); audioEl = null; }
+      audioInput.value = '';
+      audioEstado.innerHTML = 'Sin audio · <strong>sube un audio</strong> para modular tonalidad, gesto y saturación';
+      btnAudioPlay.disabled = true;
+      btnAudioQuitar.disabled = true;
+      btnAudioPlay.textContent = 'Reproducir';
+    });
+
+    actualizarEtiquetasPanel();
+      }
+
+      const base = tokens.reduce((acc, t) => acc + t.id, 0);
+      const seed = forzarNuevaSemilla ? (base + Math.floor(Math.random() * 99999)) : base;
       ultimoPrompt = texto;
       ultimaSemilla = seed;
 
-      // Mensaje usuario
       const mUser = document.createElement('div');
       mUser.className = 'msg user';
       mUser.innerHTML = '<span class="msg-rol">Tú</span><div class="msg-txt"></div>';
       mUser.querySelector('.msg-txt').textContent = texto;
       log.appendChild(mUser);
 
-      // Mensaje sistema con tokens
       const mBot = document.createElement('div');
       mBot.className = 'msg';
       const tokHtml = tokens.map(t => `<span class="tok"><b>${t.texto}</b><small>#${t.id}</small></span>`).join('');
-      mBot.innerHTML = `<span class="msg-rol">Máquina (tokens → composición)</span><div class="msg-txt">Entrada fragmentada en <strong>${tokens.length}</strong> token(s) con temperatura <strong>${temp.toFixed(2)}</strong> y semilla <code>${seed}</code>:<div class="tokens">${tokHtml}</div></div>`;
+      const notaEmo = emo ? ` · relación afectiva detectada: <em>${emo.etiqueta}</em> (${emo.forma})` : '';
+      mBot.innerHTML = `<span class="msg-rol">Máquina (tokens → composición)</span><div class="msg-txt"><strong>${tokens.length}</strong> token(s) · T=${parseFloat(tempInput.value).toFixed(2)} · semilla <code>${seed}</code>${notaEmo}<div class="tokens">${tokHtml}</div></div>`;
       log.appendChild(mBot);
       log.scrollTop = log.scrollHeight;
 
-      dibujar(tokens, seed, temp, texto);
+      dibujar(tokens, seed, texto);
       semillaTxt.textContent = 'semilla: ' + seed;
-      ficha.textContent = 'Pieza generada a partir de ' + tokens.length + ' token(s) · temperatura ' + temp.toFixed(2) + '. Puedes iterar otra variación o descargar el PNG.';
+      ficha.textContent = 'Composición ' + formaActiva + ' · T=' + parseFloat(tempInput.value).toFixed(2) + ' · saturación ' + satInput.value + '% · puedes ajustar el panel o iterar otra variación.';
       btnIterar.disabled = false;
       btnDescargar.disabled = false;
     }
@@ -507,27 +1406,268 @@
     form.addEventListener('submit', e => {
       e.preventDefault();
       if (!input.value.trim()) return;
-      ejecutar(input.value.trim(), true);
+      ejecutar(input.value.trim(), true, true);
       input.value = '';
     });
 
     document.querySelectorAll('.chip').forEach(c => {
-      c.addEventListener('click', () => ejecutar(c.dataset.w, true));
+      c.addEventListener('click', () => ejecutar(c.dataset.w, true, true));
     });
 
     btnIterar.addEventListener('click', () => {
-      if (ultimoPrompt) ejecutar(ultimoPrompt, true);
+      if (ultimoPrompt) ejecutar(ultimoPrompt, true, false);
     });
 
     btnDescargar.addEventListener('click', () => {
       const a = document.createElement('a');
-      a.download = 'atlas-iconoclash-' + ultimaSemilla + '.png';
+      a.download = 'atlas-iconoclash-' + formaActiva + '-' + ultimaSemilla + '.png';
       a.href = canvas.toDataURL('image/png');
       a.click();
     });
 
-    // Estado inicial con ejemplo visible
-    dibujar(tokenizar('archivo'), 41029, 0.65, 'archivo');
+    // Audio reactivo + mini editor de sonido (Web Audio API) + movimiento y grabación .webm
+    const audioInput = document.getElementById('archivo-audio');
+    const btnAudioSubir = document.getElementById('btn-audio-subir');
+    const btnAudioPlay = document.getElementById('btn-audio-play');
+    const btnAudioQuitar = document.getElementById('btn-audio-quitar');
+    const audioEstado = document.getElementById('audio-estado');
+    const audioVelInput = document.getElementById('audio-vel');
+    const audioFiltroInput = document.getElementById('audio-filtro');
+    const audioSensInput = document.getElementById('audio-sens');
+    const valVel = document.getElementById('val-vel');
+    const valFiltro = document.getElementById('val-filtro');
+    const valSens = document.getElementById('val-sens');
+    const btnAnimar = document.getElementById('btn-animar');
+    const btnGrabar = document.getElementById('btn-grabar');
+
+    let audioEl = null;
+    let audioCtx = null;
+    let analyser = null;
+    let filtroNode = null;
+    let gainNode = null;
+    let audioData = null;
+    let audioRaf = null;
+    let animRaf = null;
+    let animando = false;
+    let ultimoFrameMs = 0;
+    let recorder = null;
+    let chunksVideo = [];
+
+    function aplicarEditorAudio() {
+      const vel = parseFloat(audioVelInput.value);
+      const fil = parseInt(audioFiltroInput.value, 10);
+      const sens = parseFloat(audioSensInput.value);
+      valVel.textContent = vel.toFixed(2).replace(/\.00$/, '.0') + '×';
+      valSens.textContent = sens.toFixed(1) + '×';
+      if (fil < -15) valFiltro.textContent = 'Graves';
+      else if (fil > 15) valFiltro.textContent = 'Agudos';
+      else valFiltro.textContent = 'Neutro';
+
+      if (audioEl) audioEl.playbackRate = vel;
+      if (filtroNode && audioCtx) {
+        if (fil < -15) {
+          filtroNode.type = 'lowpass';
+          filtroNode.frequency.setValueAtTime(Math.max(220, 2600 + fil * 22), audioCtx.currentTime);
+        } else if (fil > 15) {
+          filtroNode.type = 'highpass';
+          filtroNode.frequency.setValueAtTime(120 + fil * 14, audioCtx.currentTime);
+        } else {
+          filtroNode.type = 'allpass';
+        }
+      }
+      if (gainNode && audioCtx) {
+        gainNode.gain.setValueAtTime(Math.min(1.6, 0.7 + sens * 0.35), audioCtx.currentTime);
+      }
+    }
+
+    [audioVelInput, audioFiltroInput, audioSensInput].forEach(el => {
+      el.addEventListener('input', aplicarEditorAudio);
+    });
+
+    function detenerBucleAudio() {
+      if (audioRaf) {
+        cancelAnimationFrame(audioRaf);
+        audioRaf = null;
+      }
+    }
+
+    function detenerAnimacionLibre() {
+      animando = false;
+      btnAnimar.textContent = 'Animar movimiento';
+      if (animRaf) {
+        cancelAnimationFrame(animRaf);
+        animRaf = null;
+      }
+    }
+
+    function bucleAnimacionLibre(ahora) {
+      if (!animando) return;
+      animRaf = requestAnimationFrame(bucleAnimacionLibre);
+      const intervalo = Math.round(120 / parseFloat(audioVelInput.value));
+      if (ahora - ultimoFrameMs < intervalo) return;
+      ultimoFrameMs = ahora;
+      ultimaSemilla = (ultimaSemilla + 137) % 99999;
+      semillaTxt.textContent = 'semilla: ' + ultimaSemilla;
+      dibujar(tokenizar(ultimoPrompt), ultimaSemilla, ultimoPrompt);
+    }
+
+    btnAnimar.addEventListener('click', () => {
+      if (animando) {
+        detenerAnimacionLibre();
+      } else {
+        if (audioEl && !audioEl.paused) {
+          audioEl.pause();
+          detenerBucleAudio();
+          btnAudioPlay.textContent = 'Reproducir';
+        }
+        animando = true;
+        btnAnimar.textContent = 'Pausar movimiento';
+        ultimoFrameMs = 0;
+        animRaf = requestAnimationFrame(bucleAnimacionLibre);
+      }
+    });
+
+    btnGrabar.addEventListener('click', () => {
+      if (recorder && recorder.state === 'recording') {
+        recorder.stop();
+        return;
+      }
+      if (!canvas.captureStream || typeof MediaRecorder === 'undefined') {
+        ficha.textContent = 'Tu navegador no soporta grabación directa de video desde canvas.';
+        return;
+      }
+      if (!animando && (!audioEl || audioEl.paused)) {
+        animando = true;
+        btnAnimar.textContent = 'Pausar movimiento';
+        ultimoFrameMs = 0;
+        animRaf = requestAnimationFrame(bucleAnimacionLibre);
+      }
+      chunksVideo = [];
+      const stream = canvas.captureStream(12);
+      const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+      recorder = new MediaRecorder(stream, { mimeType: mime });
+      recorder.ondataavailable = ev => { if (ev.data.size > 0) chunksVideo.push(ev.data); };
+      recorder.onstop = () => {
+        const blob = new Blob(chunksVideo, { type: 'video/webm' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.download = 'atlas-iconoclash-' + formaActiva + '-' + ultimaSemilla + '.webm';
+        a.href = url;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+        btnGrabar.textContent = 'Grabar video (.webm)';
+        ficha.textContent = 'Video .webm descargado.';
+      };
+      recorder.start();
+      btnGrabar.textContent = 'Detener grabación';
+      ficha.textContent = 'Grabando movimiento en curso… pulsa "Detener grabación" para descargar el .webm.';
+    });
+
+    function bucleAudio(ahora) {
+      if (!audioEl || audioEl.paused || audioEl.ended) {
+        detenerBucleAudio();
+        btnAudioPlay.textContent = 'Reproducir';
+        return;
+      }
+      audioRaf = requestAnimationFrame(bucleAudio);
+      if (ahora - ultimoFrameMs < 95) return;
+      ultimoFrameMs = ahora;
+
+      analyser.getByteFrequencyData(audioData);
+      const len = audioData.length;
+      let suma = 0, graves = 0, agudos = 0;
+      const corte = Math.floor(len * 0.28);
+      for (let i = 0; i < len; i++) {
+        const v = audioData[i] / 255;
+        suma += v;
+        if (i < corte) graves += v;
+        else agudos += v;
+      }
+      const sens = parseFloat(audioSensInput.value);
+      const intensidad = Math.min(1, (suma / len) * sens);
+      const promGraves = graves / corte;
+      const promAgudos = agudos / Math.max(1, len - corte);
+      const brillo = Math.max(-0.35, Math.min(0.45, (promAgudos - promGraves) * 1.4 * sens));
+
+      const tMod = Math.max(0.05, Math.min(1.0, 0.45 + brillo + intensidad * 0.35));
+      const satMod = Math.max(20, Math.min(100, Math.round(45 + intensidad * 65)));
+      const densMod = Math.max(25, Math.min(100, Math.round(35 + intensidad * 75)));
+
+      tempInput.value = tMod.toFixed(2);
+      satInput.value = String(satMod);
+      densInput.value = String(densMod);
+      actualizarEtiquetasPanel();
+
+      const semillaAudio = (ultimaSemilla + Math.floor(intensidad * 997 + promAgudos * 313)) >>> 0;
+      dibujar(tokenizar(ultimoPrompt), semillaAudio, ultimoPrompt);
+    }
+
+    btnAudioSubir.addEventListener('click', () => audioInput.click());
+    audioInput.addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      detenerBucleAudio();
+      detenerAnimacionLibre();
+      if (audioEl) { audioEl.pause(); URL.revokeObjectURL(audioEl.src); }
+      audioEl = new Audio(URL.createObjectURL(file));
+      audioEl.crossOrigin = 'anonymous';
+      audioEl.addEventListener('ended', () => {
+        detenerBucleAudio();
+        btnAudioPlay.textContent = 'Reproducir';
+      });
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new Ctx();
+      }
+      const src = audioCtx.createMediaElementSource(audioEl);
+      filtroNode = audioCtx.createBiquadFilter();
+      gainNode = audioCtx.createGain();
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 256;
+      audioData = new Uint8Array(analyser.frequencyBinCount);
+      src.connect(filtroNode);
+      filtroNode.connect(gainNode);
+      gainNode.connect(analyser);
+      analyser.connect(audioCtx.destination);
+      aplicarEditorAudio();
+
+      audioEstado.innerHTML = 'Audio listo: <strong>' + file.name.slice(0, 26) + '</strong>';
+      btnAudioPlay.disabled = false;
+      btnAudioQuitar.disabled = false;
+      btnAudioPlay.textContent = 'Reproducir';
+    });
+
+    btnAudioPlay.addEventListener('click', async () => {
+      if (!audioEl) return;
+      detenerAnimacionLibre();
+      if (audioCtx && audioCtx.state === 'suspended') await audioCtx.resume();
+      if (audioEl.paused) {
+        aplicarEditorAudio();
+        await audioEl.play();
+        btnAudioPlay.textContent = 'Pausar';
+        ultimoFrameMs = 0;
+        audioRaf = requestAnimationFrame(bucleAudio);
+      } else {
+        audioEl.pause();
+        detenerBucleAudio();
+        btnAudioPlay.textContent = 'Reproducir';
+      }
+    });
+
+    btnAudioQuitar.addEventListener('click', () => {
+      detenerBucleAudio();
+      if (audioEl) { audioEl.pause(); URL.revokeObjectURL(audioEl.src); audioEl = null; }
+      audioInput.value = '';
+      audioEstado.innerHTML = 'Sin audio · <strong>sube un audio</strong> para modular tonalidad, gesto y saturación';
+      btnAudioPlay.disabled = true;
+      btnAudioQuitar.disabled = true;
+      btnAudioPlay.textContent = 'Reproducir';
+    });
+
+    actualizarEtiquetasPanel();
+    dibujar(tokenizar('alegría'), 41029, 'alegría');
+    btnIterar.disabled = false;
+    btnDescargar.disabled = false;
   </script>
 </body>
 </html>
