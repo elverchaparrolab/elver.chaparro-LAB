@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iteración, imagen y escritura · Art-Lab Algorítmico · Elver Chaparro Cardozo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blanco: #FFFFFF;
+      --tinta: #17181A;
+      --gris: #55585E;
+      --filete: #17181A;
+      --filete-suave: #D6D3CB;
+      --rojo: #992B25;
+      --rojo-osc: #781F1A;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--blanco);
+      color: var(--tinta);
+      font-family: "Alegreya Sans", system-ui, -apple-system, sans-serif;
+      font-size: 17px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+    /* Cabecera brutalista-editorial */
+    .cab {
+      padding: 28px 0 20px;
+      border-bottom: 2px solid var(--tinta);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rojo);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-family: "Alegreya", Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(32px, 4.4vw, 54px);
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      color: var(--tinta);
+    }
+    h1 em { color: var(--rojo); font-style: italic; }
+    .cab-lado { max-width: 52ch; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+    .lede { font-size: 16.5px; color: var(--gris); line-height: 1.5; }
+    .ctrl-grupo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Botonera sin bordes redondeados genéricos */
+    .btn {
+      background: var(--rojo);
+      color: #FFFFFF;
+      border: 1.5px solid var(--rojo);
+      padding: 8px 16px;
+      min-height: 40px;
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn:hover { background: var(--rojo-osc); border-color: var(--rojo-osc); }
+    .btn-sec {
+      background: var(--blanco);
+      color: var(--tinta);
+      border: 1.5px solid var(--tinta);
+      font-weight: 600;
+    }
+    .btn-sec:hover { background: var(--tinta); color: #FFFFFF; }
+    .btn-sec.activo { background: var(--rojo); color: #FFFFFF; border-color: var(--rojo); font-weight: 700; }
+
+    /* Panel de entradas multimodales (sin temperatura cromática) */
+    .panel-entradas {
+      margin-top: 22px;
+      border: 2px solid var(--tinta);
+      padding: 16px 18px;
+      background: var(--blanco);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+    .campo-ui { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .campo-ui label {
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gris);
+      font-weight: 700;
+    }
+    .campo-ui input[type="text"],
+    .campo-ui select {
+      min-height: 40px;
+      padding: 7px 11px;
+      border: 1.5px solid var(--tinta);
+      background: var(--blanco);
+      color: var(--tinta);
+      font-family: inherit;
+      font-size: 15px;
+      width: 100%;
+    }
+    .campo-ui input[type="text"]:focus,
+    .campo-ui select:focus { outline: 2px solid var(--rojo); outline-offset: 1px; }
+    .campo-fila { display: flex; gap: 6px; align-items: center; }
+
+    /* Espacio principal: visor compacto de imagen + mesa protagonista de texto */
+    .mesa-principal {
+      margin-top: 20px;
+      margin-bottom: 44px;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Columna izquierda: visor compacto de imagen iterativa */
+    .visor-compacto {
+      border: 2px solid var(--tinta);
+      background: var(--blanco);
+      padding: 14px;
+      position: sticky;
+      top: 16px;
+    }
+    .visor-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--filete-suave);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+    .visor-head h2 {
+      font-family: "Alegreya", Georgia, serif;
+      font-weight: 500;
+      font-size: 20px;
+    }
+    .meta-mono {
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gris);
+    }
+    .lienzo-caja {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border: 1.5px solid var(--tinta);
+      background: #FFFFFF;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    #lienzo-iter { width: 100%; height: 100%; display: block; }
+    .visor-ficha {
+      margin-top: 10px;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      color: var(--gris);
+      line-height: 1.45;
+    }
+    .visor-acciones {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .visor-acciones-fila { display: flex; gap: 6px; flex-wrap: wrap; }
+    .visor-acciones-fila select {
+      flex: 1 1 110px;
+      min-height: 38px;
+      padding: 6px 8px;
+      border: 1.5px solid var(--tinta);
+      background: var(--blanco);
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    /* Columna derecha: mesa protagonista de escritura */
+    .mesa-texto {
+      border: 2px solid var(--tinta);
+      background: var(--blanco);
+      display: flex;
+      flex-direction: column;
+      min-height: 620px;
+    }
+    .texto-barra {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 12px 18px;
+      border-bottom: 2px solid var(--tinta);
+      background: var(--blanco);
+    }
+    .texto-generos { display: flex; gap: 8px; flex-wrap: wrap; }
+    .texto-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--filete-suave);
+      font-family: ui-monospace, monospace;
+      font-size: 11.5px;
+      color: var(--gris);
+    }
+    .texto-meta-bar strong { color: var(--tinta); }
+    .texto-cuerpo {
+      padding: 28px 34px 36px;
+      flex: 1 1 auto;
+      font-family: "Alegreya", Georgia, serif;
+      font-size: 20px;
+      line-height: 1.65;
+      color: var(--tinta);
+    }
+    .texto-cuerpo h3.titulo-obra {
+      font-family: "Alegreya", Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(26px, 3vw, 34px);
+      line-height: 1.12;
+      margin-bottom: 6px;
+      color: var(--tinta);
+    }
+    .subtitulo-norma {
+      font-family: ui-monospace, monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--rojo);
+      margin-bottom: 22px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--filete-suave);
+    }
+    .poema-estrofa { margin-bottom: 18px; }
+    .poema-verso { display: block; }
+    .poema-verso.sangria { padding-left: 2.2em; }
+    .relato-parrafo { margin-bottom: 18px; text-align: left; max-width: 68ch; }
+    .cadaver-turno {
+      margin-bottom: 12px;
+      padding-left: 14px;
+      border-left: 2px solid var(--rojo);
+      max-width: 68ch;
+    }
+    .cadaver-voz {
+      font-family: ui-monospace, monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gris);
+      margin-right: 8px;
+    }
+
+    .texto-pie {
+      padding: 12px 18px;
+      border-top: 2px solid var(--tinta);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Pie institucional / legal */
+    .pie-sitio {
+      background: var(--blanco);
+      border-top: 2px solid var(--tinta);
+      padding: 28px 0 40px;
+      text-align: center;
+      font-size: 14.5px;
+      color: var(--gris);
+    }
+    .pie-sitio p { margin-bottom: 10px; max-width: 78ch; margin-left: auto; margin-right: auto; }
+    .pie-sitio a { color: var(--tinta); }
+    .pie-visitas { margin-top: 12px; }
+
+    @media (max-width: 1020px) {
+      .panel-entradas { grid-template-columns: 1fr 1fr; }
+      .mesa-principal { grid-template-columns: 1fr; }
+      .visor-compacto { position: static; max-width: 420px; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 14px; }
+      .panel-entradas { grid-template-columns: 1fr; }
+      .texto-cuerpo { padding: 20px 18px 26px; font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="cab">
+      <div>
+        <p class="eyebrow">03 / Atlas Iconoclash · Art-Lab Algorítmico</p>
+        <h1>Iteración, imagen y <em>escritura</em></h1>
+      </div>
+      <div class="cab-lado">
+        <p class="lede">Laboratorio de escritura literaria desde la imagen algorítmica. Introduce una palabra, sube una imagen, activa el sonido o fija una coordenada para iterar composiciones visuales y generar poemas de extensión variable, relatos de hasta mil palabras o cadáveres exquisitos.</p>
+        <div class="ctrl-grupo">
+          <a class="btn btn-sec" href="https://elverchaparro.com/">← Página principal</a>
+          <a class="btn btn-sec" href="https://elverchaparro.com/laboratorio-creacion-artistica-algoritmica/">Sobre los laboratorios</a>
+          <a class="btn btn-sec" href="palimpsesto-webgl.html">Palimpsesto WebGL</a>
+          <a class="btn btn-sec" href="tokens-imagen.html">Consola 2D →</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel-entradas" aria-label="Entradas para iterar imagen y escritura">
+        <div class="campo-ui">
+          <label for="input-palabra">Palabra o frase disparadora</label>
+          <input type="text" id="input-palabra" value="memoria del archivo" placeholder="Escribe una palabra o verso…">
+        </div>
+        <div class="campo-ui">
+          <label for="input-imagen">Subir imagen (semilla visual)</label>
+          <div class="campo-fila">
+            <button type="button" class="btn btn-sec" id="btn-subir-img" style="width:100%;">Elegir imagen</button>
+            <input type="file" id="input-imagen" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="campo-ui">
+          <label for="select-sonido">Sonido (paisaje o micrófono)</label>
+          <div class="campo-fila">
+            <select id="select-sonido" aria-label="Paisaje sonoro">
+              <option value="silencio">Sin sonido</option>
+              <option value="urbano">Sonido urbano</option>
+              <option value="natural">Sonido natural</option>
+              <option value="interestelar">Sonido interestelar</option>
+            </select>
+            <button type="button" class="btn btn-sec" id="btn-microfono" aria-pressed="false" title="Capturar voz o sonido del micrófono">Mic</button>
+          </div>
+        </div>
+        <div class="campo-ui">
+          <label for="input-coord">Coordenada (lat, lon)</label>
+          <div class="campo-fila">
+            <input type="text" id="input-coord" value="5.5353, -73.3678" placeholder="5.53, -73.36">
+            <button type="button" class="btn btn-sec" id="btn-geo" title="Usar ubicación actual">GPS</button>
+          </div>
+        </div>
+        <div class="campo-ui">
+          <button type="button" class="btn" id="btn-iterar">Iterar imagen y texto</button>
+        </div>
+      </section>
+
+      <section class="mesa-principal" aria-label="Visor de imagen e interfaz de escritura">
+        <aside class="visor-compacto" aria-label="Imagen algorítmica iterada">
+          <div class="visor-head">
+            <h2>Imagen iterada</h2>
+            <span class="meta-mono" id="lbl-semilla">#001 · S-4102</span>
+          </div>
+          <div class="lienzo-caja" id="lienzo-caja" title="Haz clic para iterar otra imagen y reescribir">
+            <canvas id="lienzo-iter" width="600" height="600" aria-label="Imagen algorítmica generada para disparar la escritura"></canvas>
+          </div>
+          <p class="visor-ficha" id="visor-ficha">Trazo: retícula y arco · Contraste alto · Sin imagen cargada</p>
+          <div class="visor-acciones">
+            <button type="button" class="btn btn-sec" id="btn-solo-imagen">Iterar solo imagen</button>
+            <div class="visor-acciones-fila">
+              <select id="formato-descarga" aria-label="Formato de descarga de imagen">
+                <option value="png">PNG</option>
+                <option value="jpg">JPG</option>
+                <option value="tiff">TIFF (.tif)</option>
+                <option value="print">Impresión (2400px)</option>
+              </select>
+              <button type="button" class="btn btn-sec" id="btn-descargar-img">Descargar imagen</button>
+            </div>
+          </div>
+        </aside>
+
+        <section class="mesa-texto" aria-label="Mesa de escritura literaria">
+          <div class="texto-barra">
+            <div class="texto-generos" role="tablist" aria-label="Género literario">
+              <button type="button" class="btn btn-sec activo" id="btn-poema" data-genero="poema">Generar poema</button>
+              <button type="button" class="btn btn-sec" id="btn-relato" data-genero="relato">Generar relato / minificción</button>
+              <button type="button" class="btn btn-sec" id="btn-cadaver" data-genero="cadaver">Generar cadáver exquisito</button>
+            </div>
+            <button type="button" class="btn btn-sec" id="btn-otra-escritura">Nueva iteración de texto</button>
+          </div>
+
+          <div class="texto-meta-bar">
+            <span>Género: <strong id="meta-genero">Poema (extensión variable)</strong> · Regla: <strong id="meta-norma">Verso libre</strong></span>
+            <span>Extensión: <strong id="meta-conteo">0 palabras · 0 versos</strong></span>
+          </div>
+
+          <article class="texto-cuerpo" id="texto-salida" aria-live="polite"></article>
+
+          <div class="texto-pie">
+            <span class="meta-mono" id="estado-iter">Listo para iterar desde palabra, imagen, sonido y coordenada.</span>
+            <div class="ctrl-grupo">
+              <button type="button" class="btn btn-sec" id="btn-copiar">Copiar texto</button>
+              <button type="button" class="btn btn-sec" id="btn-txt">Descargar .txt</button>
+              <button type="button" class="btn btn-sec" id="btn-doc">Descargar .doc</button>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <footer class="pie-sitio" aria-label="Información legal y licencias">
+    <div class="wrap">
+      <p><a href="https://elverchaparro.com/">Inicio</a> · <a href="https://elverchaparrolab.github.io/elver.chaparro-LAB/" target="_blank" rel="noreferrer noopener">Mi Jardín digital ↗</a> · <a href="https://elverchaparro.com/mapa-del-sitio/">Mapa del sitio y ayuda</a> · <a href="https://elverchaparro.com/politica-de-privacidad/">Política de privacidad y cookies</a></p>
+      <p>Tratamiento de datos y cookies: este laboratorio se ejecuta localmente en tu navegador (Canvas, Audio y micrófono opcional) sin enviar tus palabras, imágenes ni textos a servidores externos ni instalar cookies publicitarias.</p>
+      <p>© 2026 Elver Chaparro Cardozo · Investigación cualitativa · Estudios visuales · Contenidos bajo licencia <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noreferrer noopener">CC BY-NC-SA 4.0</a></p>
+      <p class="pie-visitas"><img src="https://hits.sh/elverchaparro.com.svg?style=flat-square&amp;label=Visitas&amp;color=2E6B47&amp;labelColor=1E1F22" alt="Contador de visitas de elverchaparro.com" height="20" style="vertical-align:middle"></p>
+    </div>
+  </footer>
+
+  <script>
+  (() => {
+    const canvas = document.getElementById('lienzo-iter');
+    const ctx = canvas.getContext('2d');
+    const inputPalabra = document.getElementById('input-palabra');
+    const inputImagen = document.getElementById('input-imagen');
+    const btnSubirImg = document.getElementById('btn-subir-img');
+    const selectSonido = document.getElementById('select-sonido');
+    const btnMic = document.getElementById('btn-microfono');
+    const inputCoord = document.getElementById('input-coord');
+    const btnGeo = document.getElementById('btn-geo');
+    const btnIterar = document.getElementById('btn-iterar');
+    const btnSoloImg = document.getElementById('btn-solo-imagen');
+    const lienzoCaja = document.getElementById('lienzo-caja');
+    const lblSemilla = document.getElementById('lbl-semilla');
+    const visorFicha = document.getElementById('visor-ficha');
+    const formatoDesc = document.getElementById('formato-descarga');
+    const btnDescImg = document.getElementById('btn-descargar-img');
+
+    const btnPoema = document.getElementById('btn-poema');
+    const btnRelato = document.getElementById('btn-relato');
+    const btnCadaver = document.getElementById('btn-cadaver');
+    const btnOtraEscritura = document.getElementById('btn-otra-escritura');
+    const metaGenero = document.getElementById('meta-genero');
+    const metaNorma = document.getElementById('meta-norma');
+    const metaConteo = document.getElementById('meta-conteo');
+    const textoSalida = document.getElementById('texto-salida');
+    const estadoIter = document.getElementById('estado-iter');
+    const btnCopiar = document.getElementById('btn-copiar');
+    const btnTxt = document.getElementById('btn-txt');
+    const btnDoc = document.getElementById('btn-doc');
+
+    let iteracion = 1;
+    let generoActual = 'poema';
+    let imagenCargada = null;
+    let rasgosImagen = { brillo: 0.5, contraste: 0.6, colorDominante: '#992B25', nombre: 'Ninguna' };
+    let energiaSonido = 0.35;
+    let micStream = null;
+    let audioCtx = null;
+    let analyser = null;
+    let rafMic = 0;
+    let textoPlanoActual = '';
+    let tituloActual = '';
+
+    function hashStr(str) {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function crearRNG(seed) {
+      let s = (seed >>> 0) || 1;
+      return () => {
+        s = (s + 0x6D2B79F5) >>> 0;
+        let t = Math.imul(s ^ (s >>> 15), 1 | s);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function pick(arr, rng) {
+      return arr[Math.floor(rng() * arr.length)];
+    }
+
+    function limpiarPalabra(txt) {
+      const t = (txt || '').trim();
+      return t || 'archivo';
+    }
+
+    function parseCoord() {
+      const m = (inputCoord.value || '').match(/-?\d+(?:\.\d+)?/g);
+      if (!m || m.length < 2) return { lat: 5.5353, lon: -73.3678 };
+      return { lat: parseFloat(m[0]), lon: parseFloat(m[1]) };
+    }
+
+    function nivelSonidoActual() {
+      const modo = selectSonido.value;
+      if (modo === 'urbano') return 0.78;
+      if (modo === 'natural') return 0.44;
+      if (modo === 'interestelar') return 0.62;
+      return energiaSonido;
+    }
+
+    // Dibuja imagen algorítmica compacta (sin temperatura cromática, centrada en estructura visual)
+    function renderizarImagen(seed) {
+      const rng = crearRNG(seed);
+      const W = canvas.width;
+      const H = canvas.height;
+      const coord = parseCoord();
+      const son = nivelSonidoActual();
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, W, H);
+
+      if (imagenCargada) {
+        const esc = Math.max(W / imagenCargada.width, H / imagenCargada.height);
+        const dw = imagenCargada.width * esc;
+        const dh = imagenCargada.height * esc;
+        ctx.save();
+        ctx.globalAlpha = 0.88;
+        ctx.drawImage(imagenCargada, (W - dw) / 2, (H - dh) / 2, dw, dh);
+        ctx.restore();
+      }
+
+      const paletas = [
+        ['#17181A', '#992B25', '#55585E', '#D6D3CB'],
+        ['#17181A', '#1E3A5F', '#992B25', '#E8E5DD'],
+        ['#111214', '#781F1A', '#2F4858', '#F2F0EB']
+      ];
+      const pal = paletas[seed % paletas.length];
+
+      // Retícula y cortes geométricos modulados por coordenada y sonido
+      const pasos = 5 + Math.floor(rng() * 9);
+      ctx.strokeStyle = pal[3];
+      ctx.lineWidth = 1;
+      for (let i = 1; i < pasos; i++) {
+        const pos = (W / pasos) * i;
+        ctx.beginPath();
+        ctx.moveTo(pos, 0);
+        ctx.lineTo(pos, H);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, pos);
+        ctx.lineTo(W, pos);
+        ctx.stroke();
+      }
+
+      // Figuras e iteraciones de montaje
+      const figuras = 14 + Math.floor((son * 22) + rng() * 18);
+      const modos = ['Retícula y arco', 'Montaje diagonal', 'Trazos de archivo', 'Constelación geométrica'];
+      const modoIdx = Math.floor(rng() * modos.length);
+
+      for (let i = 0; i < figuras; i++) {
+        const x = rng() * W;
+        const y = rng() * H;
+        const r = 18 + rng() * (W * 0.24);
+        const color = pal[Math.floor(rng() * 3)];
+        ctx.save();
+        ctx.globalAlpha = imagenCargada ? (0.28 + rng() * 0.45) : (0.18 + rng() * 0.72);
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = 1 + rng() * 3.5;
+
+        const tipo = (i + modoIdx) % 4;
+        if (tipo === 0) {
+          ctx.beginPath();
+          ctx.arc(x, y, r * 0.65, rng() * Math.PI, rng() * Math.PI * 2);
+          ctx.stroke();
+        } else if (tipo === 1) {
+          ctx.translate(x, y);
+          ctx.rotate((coord.lat * 0.05) + rng() * Math.PI);
+          ctx.strokeRect(-r / 2, -r * 0.25, r, r * 0.5);
+        } else if (tipo === 2) {
+          ctx.beginPath();
+          ctx.moveTo(x - r, y + (rng() - 0.5) * r);
+          ctx.lineTo(x + r, y - (rng() - 0.5) * r);
+          ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.arc(x, y, 4 + rng() * 18, 0, Math.PI * 2);
+          if (rng() > 0.45) ctx.fill(); else ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Ruido fino de papel/archivo
+      const granos = 180;
+      ctx.fillStyle = 'rgba(23,24,26,0.16)';
+      for (let g = 0; g < granos; g++) {
+        ctx.fillRect(rng() * W, rng() * H, 1.5, 1.5);
+      }
+
+      lblSemilla.textContent = '#' + String(iteracion).padStart(3, '0') + ' · S-' + (seed % 10000);
+      visorFicha.textContent = 'Montaje: ' + modos[modoIdx] + ' · Figuras: ' + figuras + ' · Imagen base: ' + rasgosImagen.nombre;
+      return { modo: modos[modoIdx], figuras, pal };
+    }
+
+    // Léxico y matrices literarias ampliadas
+    const LEX = {
+      sustantivos: [
+        'archivo', 'margen', 'tinta', 'sombra', 'cicatriz', 'mesa', 'huella', 'vidrio', 'polvo',
+        'retícula', 'voz', 'relámpago', 'pliego', 'memoria', 'fractura', 'lente', 'eco', 'paso',
+        'cuerpo', 'ciudad', 'bosque', 'código', 'piedra', 'ventana', 'mapa', 'gesto', 'página',
+        'espejo', 'hilo', 'cartografía', 'silencio', 'bruma', 'estación', 'pulso', 'umbral', 'signo'
+      ],
+      adjetivos: [
+        'precario', 'lento', 'áspero', 'abierto', 'mudo', 'férreo', 'nocturno', 'mínimo', 'tenso',
+        'legible', 'roto', 'antiguo', 'vivo', 'turbio', 'nítido', 'seco', 'errante', 'profundo',
+        'exacto', 'húmedo', 'anónimo', 'invisible', 'obstinado', 'lateral', 'breve', 'desnudo'
+      ],
+      verbos: [
+        'inscribe', 'corta', 'guarda', 'tiembla', 'revela', 'desarma', 'sostiene', 'cruza', 'borra',
+        'recuerda', 'nombra', 'desplaza', 'observa', 'dobla', 'abre', 'interrumpe', 'repite', 'fija',
+        'atraviesa', 'archiva', 'ordena', 'desmiente', 'escucha', 'calcina', 'ilumina', 'remienda'
+      ],
+      lugares: [
+        'en la mesa de montaje', 'detrás del vidrio esmerilado', 'bajo la lámpara fría',
+        'entre dos pliegos sin numerar', 'en el borde de la fotografía', 'sobre el muro húmedo',
+        'al final de la calle vacía', 'en la memoria del disco', 'frente al archivo abierto'
+      ],
+      sonidos: {
+        silencio: ['un silencio de papel', 'la quietud del cuarto', 'el peso mudo de la tinta'],
+        urbano: ['un motor lejano en la avenida', 'el roce metálico del tráfico', 'voces sueltas bajo la lluvia'],
+        natural: ['el viento entre las ramas altas', 'un curso de agua sobre piedra', 'la respiración lenta del pasto'],
+        interestelar: ['un zumbido de estática solar', 'el pulso grave de una órbita', 'un eco suspendido en el vacío']
+      }
+    };
+
+    function construirVerso(rng, palabra, modoSon, coord, ancho) {
+      const s1 = pick(LEX.sustantivos, rng);
+      const s2 = pick(LEX.sustantivos, rng);
+      const a1 = pick(LEX.adjetivos, rng);
+      const v1 = pick(LEX.verbos, rng);
+      const lug = pick(LEX.lugares, rng);
+      const sonTxt = pick(LEX.sonidos[modoSon] || LEX.sonidos.silencio, rng);
+      const latTxt = coord.lat.toFixed(2) + '°';
+
+      const plantillas = [
+        () => `Sobre la ${s1} ${a1}, ${palabra} ${v1} ${lug}`,
+        () => `No es ${s1} sino ${s2}: lo que ${v1} ${sonTxt}`,
+        () => `Cada línea en ${latTxt} ${v1} un ${s1} ${a1}`,
+        () => `Donde ${palabra} calla, la ${s2} ${v1} su propio ${s1}`,
+        () => `${s1[0].toUpperCase() + s1.slice(1)} y ${s2} se cruzan sin pedir permiso`,
+        () => `Alguien dejó ${sonTxt} pegado a la ${s1}`,
+        () => `Volver a ${palabra} es leer otra vez el ${s2} ${a1}`,
+        () => `Un trazo ${a1} ${v1} la distancia entre ${s1} y ${s2}`
+      ];
+      let v = pick(plantillas, rng)();
+      if (ancho === 'corto') {
+        const partes = v.split(',');
+        v = partes[0];
+      }
+      return v;
+    }
+
+    // Normas poéticas con extensión variable (10, 20, 50 o hasta 100 versos; máximo 700 palabras)
+    const NORMAS_POEMA = [
+      { nombre: 'Verso libre (10 versos)', versos: 10, estrofa: 0, anafora: false },
+      { nombre: 'Cuartetos encadenados (20 versos)', versos: 20, estrofa: 4, anafora: false },
+      { nombre: 'Tercetos y anáfora (24 versos)', versos: 24, estrofa: 3, anafora: true },
+      { nombre: 'Serie extensa de archivo (50 versos)', versos: 50, estrofa: 5, anafora: true },
+      { nombre: 'Canto largo algorítmico (80 versos)', versos: 80, estrofa: 4, anafora: false },
+      { nombre: 'Poema mayor (100 versos)', versos: 100, estrofa: 5, anafora: true }
+    ];
+
+    function generarPoema(seed, metaImg) {
+      const rng = crearRNG(seed);
+      const palabra = limpiarPalabra(inputPalabra.value);
+      const coord = parseCoord();
+      const modoSon = selectSonido.value;
+
+      // La extensión varía según la palabra + el número de iteración
+      const idxNorma = (hashStr(palabra) + iteracion) % NORMAS_POEMA.length;
+      const norma = NORMAS_POEMA[idxNorma];
+
+      const versos = [];
+      let totalPalabras = 0;
+      const anaforaBase = pick(['Aquí donde', 'Mientras', 'Bajo', 'Contra'], rng) + ' ' + palabra;
+
+      for (let i = 0; i < norma.versos; i++) {
+        let linea = construirVerso(rng, palabra, modoSon, coord, i % 5 === 4 ? 'corto' : 'normal');
+        if (norma.anafora && (i === 0 || (norma.estrofa > 0 && i % norma.estrofa === 0))) {
+          linea = anaforaBase + ', ' + linea[0].toLowerCase() + linea.slice(1);
+        }
+        const palabrasLinea = linea.trim().split(/\s+/).length;
+        if (totalPalabras + palabrasLinea > 690) break;
+        totalPalabras += palabrasLinea;
+        versos.push(linea);
+      }
+
+      tituloActual = `Poema de ${palabra} (${versos.length} versos)`;
+      metaGenero.textContent = 'Poema (extensión variable)';
+      metaNorma.textContent = norma.nombre;
+      metaConteo.textContent = `${totalPalabras} palabras · ${versos.length} versos`;
+
+      let html = `<h3 class="titulo-obra">${tituloActual}</h3>`;
+      html += `<p class="subtitulo-norma">Norma aplicada: ${norma.nombre} · Montaje: ${metaImg.modo} · Coordenada ${coord.lat.toFixed(2)}, ${coord.lon.toFixed(2)}</p>`;
+
+      const tamEstrofa = norma.estrofa || versos.length;
+      let txtPlano = `${tituloActual}\n${norma.nombre}\n\n`;
+      for (let i = 0; i < versos.length; i += tamEstrofa) {
+        const bloque = versos.slice(i, i + tamEstrofa);
+        html += `<div class="poema-estrofa">`;
+        bloque.forEach((v, j) => {
+          const sangria = (norma.estrofa === 4 && j % 2 === 1) ? ' sangria' : '';
+          html += `<span class="poema-verso${sangria}">${v}</span>`;
+          txtPlano += (sangria ? '    ' : '') + v + '\n';
+        });
+        html += `</div>`;
+        txtPlano += '\n';
+      }
+      textoSalida.innerHTML = html;
+      textoPlanoActual = txtPlano.trim();
+    }
+
+    // Relato / minificción ampliado hasta ~1000 palabras
+    function generarRelato(seed, metaImg) {
+      const rng = crearRNG(seed);
+      const palabra = limpiarPalabra(inputPalabra.value);
+      const coord = parseCoord();
+      const modoSon = selectSonido.value;
+      const sonDesc = pick(LEX.sonidos[modoSon] || LEX.sonidos.silencio, rng);
+
+      const parrafos = [];
+      let palabrasTotales = 0;
+      const objetivoMin = 840;
+      const limiteMax = 995;
+
+      const aperturas = [
+        `La primera vez que apareció la palabra «${palabra}» en el registro, la mesa estaba cubierta de pruebas descartadas y recortes sin fecha.`,
+        `Nadie recordaba quién había traído esa imagen al taller, pero bastó fijar la coordenada ${coord.lat.toFixed(3)}, ${coord.lon.toFixed(3)} para que el archivo empezara a reordenarse.`,
+        `Sobre la lámina de ${metaImg.modo.toLowerCase()}, ${sonDesc} marcaba el ritmo de una lectura que nadie había previsto.`
+      ];
+
+      let primero = pick(aperturas, rng);
+      parrafos.push(primero);
+      palabrasTotales += primero.split(/\s+/).length;
+
+      let idx = 0;
+      while (palabrasTotales < objetivoMin && idx < 18) {
+        idx++;
+        const oraciones = [];
+        const numOraciones = 5 + Math.floor(rng() * 3);
+        for (let k = 0; k < numOraciones; k++) {
+          const s1 = pick(LEX.sustantivos, rng);
+          const s2 = pick(LEX.sustantivos, rng);
+          const a1 = pick(LEX.adjetivos, rng);
+          const a2 = pick(LEX.adjetivos, rng);
+          const v1 = pick(LEX.verbos, rng);
+          const lug = pick(LEX.lugares, rng);
+          const moldes = [
+            `Cada vez que el sistema recalculaba la posición de ${s1}, un detalle ${a1} emergía ${lug} y contradecía la versión anterior.`,
+            `Quien miraba la escena desde el borde notaba cómo ${palabra} ${v1} la superficie del ${s2}, dejando apenas un rastro ${a2}.`,
+            `No se trataba de ilustrar un recuerdo previo, sino de comprobar qué ocurre cuando una máquina ${v1} ${sonDesc} junto a un ${s1} ${a1}.`,
+            `En la carpeta siguiente aparecían anotaciones al margen: fechas tachadas, medidas de ${s2} y preguntas sobre si la ${s1} pertenecía al mismo cuerpo o a otro montaje.`,
+            `A medida que avanzaba la iteración número ${iteracion}, las líneas del fondo parecían desplazarse hacia ${lug}, como si el archivo buscara otra forma de decir «${palabra}».`,
+            `El investigador anotó en su cuaderno que ninguna imagen permanece quieta cuando se la somete a una lectura ${a2}: siempre queda una hendidura por donde entra otra historia.`
+          ];
+          const fr = pick(moldes, rng);
+          const nPal = fr.split(/\s+/).length;
+          if (palabrasTotales + nPal > limiteMax) break;
+          oraciones.push(fr);
+          palabrasTotales += nPal;
+        }
+        if (oraciones.length) parrafos.push(oraciones.join(' '));
+        if (palabrasTotales >= limiteMax - 30) break;
+      }
+
+      const cierre = `Al final de la jornada, la imagen ya no coincidía con su primer estado ni el texto repetía la consigna inicial; entre ${palabra} y el ruido del mundo quedaba abierto un relato nuevo, listo para otra vuelta.`;
+      if (palabrasTotales + cierre.split(/\s+/).length <= 1000) {
+        parrafos.push(cierre);
+        palabrasTotales += cierre.split(/\s+/).length;
+      }
+
+      tituloActual = `Relato desde «${palabra}»`;
+      metaGenero.textContent = 'Relato / minificción (hasta 1000 palabras)';
+      metaNorma.textContent = 'Prosa narrativa de montaje';
+      metaConteo.textContent = `${palabrasTotales} palabras · ${parrafos.length} párrafos`;
+
+      let html = `<h3 class="titulo-obra">${tituloActual}</h3>`;
+      html += `<p class="subtitulo-norma">Iteración #${iteracion} · Base: ${metaImg.modo} · ${palabrasTotales} palabras</p>`;
+      let txtPlano = `${tituloActual}\n\n`;
+      parrafos.forEach(p => {
+        html += `<p class="relato-parrafo">${p}</p>`;
+        txtPlano += p + '\n\n';
+      });
+      textoSalida.innerHTML = html;
+      textoPlanoActual = txtPlano.trim();
+    }
+
+    // Cadáver exquisito surrealista más largo (20 a 26 turnos encadenados)
+    function generarCadaver(seed, metaImg) {
+      const rng = crearRNG(seed);
+      const palabra = limpiarPalabra(inputPalabra.value);
+      const coord = parseCoord();
+      const modoSon = selectSonido.value;
+
+      const turnos = 20 + Math.floor(rng() * 7);
+      const voces = ['Voz I (Imagen)', 'Voz II (Palabra)', 'Voz III (Sonido)', 'Voz IV (Coordenada)'];
+      const fragmentos = [];
+      let totalPalabras = 0;
+
+      for (let i = 0; i < turnos; i++) {
+        const s1 = pick(LEX.sustantivos, rng);
+        const s2 = pick(LEX.sustantivos, rng);
+        const a1 = pick(LEX.adjetivos, rng);
+        const a2 = pick(LEX.adjetivos, rng);
+        const v1 = pick(LEX.verbos, rng);
+        const son = pick(LEX.sonidos[modoSon] || LEX.sonidos.silencio, rng);
+        const voz = voces[i % voces.length];
+
+        const giros = [
+          `El ${s1} ${a1} bebe tinta de un reloj sin agujas mientras ${palabra} ${v1} la cerradura.`,
+          `Una escalera de ${s2} sube hacia ${son} y deja caer llaves ${a2}s sobre el mantel.`,
+          `En la latitud ${coord.lat.toFixed(1)}, los pájaros de vidrio ${v1}n cartas que nadie escribió.`,
+          `Quien abre la caja encuentra ${s1} vestido de invierno y una frase cortada a la mitad: «${palabra}».`,
+          `El espejo ${a1} prefiere recordar ${s2} antes que repetir el rostro del visitante.`,
+          `Bajo la lluvia de ${s1}, un telegrama ${a2} anuncia que ${son} ha cambiado de dueño.`
+        ];
+        const texto = pick(giros, rng);
+        totalPalabras += texto.split(/\s+/).length;
+        fragmentos.push({ voz, texto });
+      }
+
+      tituloActual = `Cadáver exquisito · «${palabra}»`;
+      metaGenero.textContent = 'Cadáver exquisito extenso';
+      metaNorma.textContent = 'Yuxtaposición surrealista a cuatro voces';
+      metaConteo.textContent = `${totalPalabras} palabras · ${fragmentos.length} fragmentos`;
+
+      let html = `<h3 class="titulo-obra">${tituloActual}</h3>`;
+      html += `<p class="subtitulo-norma">Cadáver exquisito · ${fragmentos.length} turnos encadenados · Montaje ${metaImg.modo}</p>`;
+      let txtPlano = `${tituloActual}\n\n`;
+      fragmentos.forEach(f => {
+        html += `<div class="cadaver-turno"><span class="cadaver-voz">${f.voz}</span>${f.texto}</div>`;
+        txtPlano += `[${f.voz}] ${f.texto}\n`;
+      });
+      textoSalida.innerHTML = html;
+      textoPlanoActual = txtPlano.trim();
+    }
+
+    function ejecutarIteracion(recalcularImagen = true) {
+      const palabra = limpiarPalabra(inputPalabra.value);
+      const coord = parseCoord();
+      const base = `${palabra}|${coord.lat}|${coord.lon}|${selectSonido.value}|${rasgosImagen.nombre}|${iteracion}`;
+      const seed = hashStr(base);
+      const metaImg = recalcularImagen
+        ? renderizarImagen(seed)
+        : { modo: visorFicha.textContent.split('·')[0].replace('Montaje:', '').trim(), figuras: 20 };
+
+      const seedTexto = hashStr(base + '|' + generoActual + '|' + iteracion);
+      if (generoActual === 'poema') generarPoema(seedTexto, metaImg);
+      else if (generoActual === 'relato') generarRelato(seedTexto, metaImg);
+      else generarCadaver(seedTexto, metaImg);
+
+      estadoIter.textContent = `Iteración #${iteracion} completada (${generoActual}).`;
+    }
+
+    function seleccionarGenero(nuevo) {
+      generoActual = nuevo;
+      [btnPoema, btnRelato, btnCadaver].forEach(b => b.classList.toggle('activo', b.dataset.genero === nuevo));
+      iteracion++;
+      ejecutarIteracion(false);
+    }
+
+    btnPoema.addEventListener('click', () => seleccionarGenero('poema'));
+    btnRelato.addEventListener('click', () => seleccionarGenero('relato'));
+    btnCadaver.addEventListener('click', () => seleccionarGenero('cadaver'));
+
+    btnIterar.addEventListener('click', () => { iteracion++; ejecutarIteracion(true); });
+    btnSoloImg.addEventListener('click', () => {
+      iteracion++;
+      const seed = hashStr(`${limpiarPalabra(inputPalabra.value)}|${iteracion}|img`);
+      renderizarImagen(seed);
+      estadoIter.textContent = `Imagen #${iteracion} actualizada.`;
+    });
+    btnOtraEscritura.addEventListener('click', () => { iteracion++; ejecutarIteracion(false); });
+    lienzoCaja.addEventListener('click', () => { iteracion++; ejecutarIteracion(true); });
+
+    inputPalabra.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        iteracion++;
+        ejecutarIteracion(true);
+      }
+    });
+
+    btnSubirImg.addEventListener('click', () => inputImagen.click());
+    inputImagen.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          imagenCargada = img;
+          rasgosImagen.nombre = file.name.slice(0, 28);
+          iteracion++;
+          ejecutarIteracion(true);
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    btnGeo.addEventListener('click', () => {
+      if (!navigator.geolocation) return;
+      navigator.geolocation.getCurrentPosition((pos) => {
+        inputCoord.value = `${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)}`;
+        iteracion++;
+        ejecutarIteracion(true);
+      });
+    });
+
+    btnMic.addEventListener('click', async () => {
+      if (micStream) {
+        cancelAnimationFrame(rafMic);
+        micStream.getTracks().forEach(t => t.stop());
+        micStream = null;
+        btnMic.classList.remove('activo');
+        btnMic.setAttribute('aria-pressed', 'false');
+        estadoIter.textContent = 'Micrófono detenido.';
+        return;
+      }
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const src = audioCtx.createMediaStreamSource(micStream);
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 256;
+        src.connect(analyser);
+        const data = new Uint8Array(analyser.frequencyBinCount);
+        btnMic.classList.add('activo');
+        btnMic.setAttribute('aria-pressed', 'true');
+        estadoIter.textContent = 'Micrófono activo: habla para modular la siguiente iteración.';
+        const loop = () => {
+          if (!micStream) return;
+          analyser.getByteFrequencyData(data);
+          let sum = 0;
+          for (let i = 0; i < data.length; i++) sum += data[i];
+          energiaSonido = Math.min(1, (sum / data.length) / 90);
+          rafMic = requestAnimationFrame(loop);
+        };
+        loop();
+      } catch (err) {
+        estadoIter.textContent = 'No se pudo activar el micrófono en este navegador.';
+      }
+    });
+
+    // Descarga de imagen (PNG, JPG, TIFF, Print 2400px)
+    function generarTIFF(imgData) {
+      const w = imgData.width, h = imgData.height, rgba = imgData.data;
+      const rgbLen = w * h * 3;
+      const ifdOffset = 8 + rgbLen;
+      const numEntries = 10;
+      const extraOffset = ifdOffset + 2 + numEntries * 12 + 4;
+      const buf = new ArrayBuffer(extraOffset + 6);
+      const dv = new DataView(buf);
+      const u8 = new Uint8Array(buf);
+      dv.setUint16(0, 0x4949, true); dv.setUint16(2, 42, true); dv.setUint32(4, 8, true);
+      let p = 8;
+      for (let i = 0; i < rgba.length; i += 4) { u8[p++] = rgba[i]; u8[p++] = rgba[i + 1]; u8[p++] = rgba[i + 2]; }
+      dv.setUint16(ifdOffset, numEntries, true);
+      let e = ifdOffset + 2;
+      const tag = (id, type, count, val) => {
+        dv.setUint16(e, id, true); dv.setUint16(e + 2, type, true); dv.setUint32(e + 4, count, true); dv.setUint32(e + 8, val, true); e += 12;
+      };
+      tag(256, 4, 1, w); tag(257, 4, 1, h); tag(258, 3, 3, extraOffset);
+      tag(259, 3, 1, 1); tag(262, 3, 1, 2); tag(273, 4, 1, 8);
+      tag(277, 3, 1, 3); tag(278, 4, 1, h); tag(279, 4, 1, rgbLen); tag(284, 3, 1, 1);
+      dv.setUint32(e, 0, true);
+      dv.setUint16(extraOffset, 8, true); dv.setUint16(extraOffset + 2, 8, true); dv.setUint16(extraOffset + 4, 8, true);
+      return new Blob([buf], { type: 'image/tiff' });
+    }
+
+    btnDescImg.addEventListener('click', () => {
+      const fmt = formatoDesc.value;
+      const nombreBase = `iteracion-${iteracion}-${limpiarPalabra(inputPalabra.value).replace(/\s+/g, '-').toLowerCase()}`;
+      if (fmt === 'print') {
+        const tmp = document.createElement('canvas');
+        tmp.width = 2400; tmp.height = 2400;
+        const tctx = tmp.getContext('2d');
+        tctx.drawImage(canvas, 0, 0, 2400, 2400);
+        const a = document.createElement('a');
+        a.download = nombreBase + '-2400px.png';
+        a.href = tmp.toDataURL('image/png');
+        a.click();
+        return;
+      }
+      if (fmt === 'tiff') {
+        const blob = generarTIFF(ctx.getImageData(0, 0, canvas.width, canvas.height));
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.download = nombreBase + '.tif';
+        a.href = url;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        return;
+      }
+      const mime = fmt === 'jpg' ? 'image/jpeg' : 'image/png';
+      const a = document.createElement('a');
+      a.download = nombreBase + '.' + fmt;
+      a.href = canvas.toDataURL(mime, 0.95);
+      a.click();
+    });
+
+    btnCopiar.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(textoPlanoActual);
+        estadoIter.textContent = 'Texto copiado al portapapeles.';
+      } catch (e) {
+        estadoIter.textContent = 'No se pudo copiar automáticamente.';
+      }
+    });
+
+    btnTxt.addEventListener('click', () => {
+      const blob = new Blob([textoPlanoActual], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.download = `escritura-${generoActual}-${iteracion}.txt`;
+      a.href = url;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    });
+
+    btnDoc.addEventListener('click', () => {
+      const htmlDoc = `<html><head><meta charset="utf-8"></head><body><h1>${tituloActual}</h1><pre style="font-family:Georgia,serif;white-space:pre-wrap;">${textoPlanoActual}</pre></body></html>`;
+      const blob = new Blob([htmlDoc], { type: 'application/msword;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.download = `escritura-${generoActual}-${iteracion}.doc`;
+      a.href = url;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    });
+
+    ejecutarIteracion(true);
+  })();
+  </script>
+</body>
+</html>
