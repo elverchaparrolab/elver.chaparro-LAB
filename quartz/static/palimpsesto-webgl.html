@@ -6,33 +6,121 @@
   <title>Palimpsesto · Campo WebGL · Atlas Iconoclash</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;1,400&family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Source+Sans+3:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #070606;
-      --ink: #ebe4d8;
-      --muted: rgba(235, 228, 216, 0.56);
-      --gold: #c99754;
-      --line: rgba(235, 228, 216, 0.16);
+      --papel: #FAF7F2;
+      --suave: #F2ECE1;
+      --tinta: #161719;
+      --gris: #5A5C60;
+      --rojo: #A61C24;
+      --rojo-osc: #8C151B;
+      --filete: #DDD6CB;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%;
       min-height: 100%;
       overflow-x: hidden;
-      overflow-y: auto;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      background: var(--papel);
+      color: var(--tinta);
+      font-family: "Source Sans 3", system-ui, -apple-system, sans-serif;
+      font-size: 16.5px;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
+    a { color: var(--rojo); text-underline-offset: 4px; }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+
+    /* Cabecera editorial coherente con elverchaparro.com */
+    .cab {
+      padding: 20px 0 14px;
+      border-bottom: 1px solid var(--filete);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .eyebrow {
+      font-size: 13px;
+      color: var(--rojo);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    h1 {
+      font-family: "Alegreya", Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(30px, 3.6vw, 44px);
+      line-height: 1.04;
+      letter-spacing: -0.015em;
+      margin-bottom: 6px;
+    }
+    h1 em { color: var(--rojo); font-style: italic; font-weight: 700; }
+    .lede { font-size: 16.5px; color: var(--gris); max-width: 72ch; }
+
+    /* Escenario WebGL2 protagonista */
+    .taller-webgl { padding: 20px 0 30px; }
+    .barra-sup {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      border: 1px solid var(--filete);
+      border-bottom: 0;
+      background: var(--suave);
+    }
+    .hud-stat {
+      font-family: ui-monospace, monospace;
+      font-size: 12.5px;
+      color: var(--gris);
+    }
+    .hud-stat strong { color: var(--tinta); }
+
+    .barra-palabra {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .barra-palabra input[type="text"] {
+      min-height: 38px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 15px;
+      border: 1px solid var(--tinta);
+      background: #FFFFFF;
+      color: var(--tinta);
+      width: 210px;
+    }
+    .barra-palabra input[type="range"] {
+      width: 96px;
+      accent-color: var(--rojo);
+      cursor: pointer;
+    }
+    .lbl-mini { font-size: 13px; color: var(--gris); font-weight: 600; }
+
     .escena-campo {
       position: relative;
       width: 100%;
-      height: 100dvh;
-      min-height: 540px;
+      height: 74vh;
+      min-height: 480px;
+      max-height: 820px;
+      border: 1px solid var(--tinta);
+      background: #0d0c0c;
       overflow: hidden;
       user-select: none;
+    }
+    .escena-campo:fullscreen,
+    .escena-campo:-webkit-full-screen {
+      width: 100vw;
+      height: 100vh;
+      max-height: none;
+      border: 0;
     }
     #gl-campo {
       position: absolute;
@@ -41,24 +129,20 @@
       height: 100%;
       display: block;
       touch-action: none;
-      cursor: none;
-    }
-    @media (pointer: coarse) {
-      #gl-campo { cursor: crosshair; }
-      #reticula { display: none !important; }
+      cursor: crosshair;
     }
     #reticula {
-      position: fixed;
+      position: absolute;
       top: 0;
       left: 0;
-      width: 44px;
-      height: 44px;
-      margin: -22px 0 0 -22px;
-      border: 1px solid rgba(201, 151, 84, 0.55);
+      width: 38px;
+      height: 38px;
+      margin: -19px 0 0 -19px;
+      border: 1px solid rgba(250, 247, 242, 0.55);
       border-radius: 50%;
       pointer-events: none;
-      z-index: 30;
-      transition: opacity 0.25s ease, transform 0.08s linear;
+      z-index: 15;
+      transition: opacity 0.25s ease;
       opacity: 0;
     }
     #reticula::after {
@@ -69,47 +153,9 @@
       width: 4px;
       height: 4px;
       margin: -2px 0 0 -2px;
-      background: var(--gold);
+      background: #FAF7F2;
       border-radius: 50%;
     }
-
-    .hud {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 20;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 18px 24px;
-    }
-    .hud-top, .hud-bot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .hud-stat {
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .hud-stat strong {
-      color: var(--ink);
-      font-weight: 500;
-    }
-    .hud-titulo {
-      font-family: "Alegreya", Georgia, serif;
-      font-style: italic;
-      font-size: 16px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: rgba(235, 228, 216, 0.82);
-      text-align: center;
-    }
-
     .hud-centro {
       position: absolute;
       left: 50%;
@@ -117,134 +163,75 @@
       transform: translate(-50%, -50%);
       text-align: center;
       pointer-events: none;
-      z-index: 15;
+      z-index: 10;
       transition: opacity 0.8s ease;
-      max-width: 90vw;
+      max-width: 86%;
+      color: rgba(250, 247, 242, 0.72);
     }
-    .hud-centro h1 {
-      font-family: "Bebas Neue", Impact, sans-serif;
-      font-size: clamp(34px, 5.4vw, 68px);
-      line-height: 0.94;
-      letter-spacing: 0.02em;
-      font-weight: 400;
-      text-transform: uppercase;
-      background: linear-gradient(95deg, #ebe3d3 0%, #c6a56a 52%, #7c602e 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      margin-bottom: 10px;
+    .hud-centro strong {
+      display: block;
+      font-family: "Alegreya", Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(22px, 2.8vw, 32px);
+      line-height: 1.2;
+      margin-bottom: 6px;
+      color: #FAF7F2;
     }
     .hud-centro p {
-      font-size: 11px;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: rgba(235, 228, 216, 0.5);
-      line-height: 1.7;
-    }
-
-    .hud-ctrl {
-      pointer-events: auto;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .barra-palabra {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(12, 10, 9, 0.72);
-      border: 1px solid var(--line);
-      padding: 5px 8px;
-      backdrop-filter: blur(8px);
-    }
-    .barra-palabra input[type="text"] {
-      background: transparent;
-      border: none;
-      outline: none;
-      color: var(--ink);
-      font-family: "Alegreya", Georgia, serif;
-      font-size: 15px;
-      width: 150px;
-    }
-    .barra-palabra input[type="text"]::placeholder {
-      color: rgba(235, 228, 216, 0.36);
-    }
-    .barra-palabra input[type="range"] {
-      width: 72px;
-      accent-color: var(--gold);
-      cursor: pointer;
-    }
-    .lbl-mini {
-      font-size: 10px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .btn-hud {
-      pointer-events: auto;
-      background: rgba(12, 10, 9, 0.76);
-      color: var(--ink);
-      border: 1px solid var(--line);
-      padding: 8px 13px;
-      font-family: inherit;
-      font-size: 10.5px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: border-color 0.2s, color 0.2s, background 0.2s;
-      text-decoration: none;
-    }
-    .btn-hud:hover {
-      border-color: var(--gold);
-      color: #fff;
-    }
-    .btn-archivar {
-      border-color: rgba(201, 151, 84, 0.7);
-      box-shadow: 0 0 0 1px rgba(201, 151, 84, 0.22);
-    }
-    .btn-archivar:hover {
-      background: rgba(201, 151, 84, 0.16);
-    }
-    .btn-hud.activo {
-      border-color: var(--gold);
-      background: rgba(201, 151, 84, 0.22);
-      color: #fff;
-    }
-    .select-hud {
-      pointer-events: auto;
-      background: rgba(12, 10, 9, 0.78);
-      color: var(--ink);
-      border: 1px solid var(--line);
-      padding: 7px 9px;
-      font-family: inherit;
-      font-size: 10.5px;
+      font-size: 13px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
+      color: rgba(250, 247, 242, 0.6);
+    }
+
+    .barra-inf {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      border: 1px solid var(--filete);
+      border-top: 0;
+      background: var(--papel);
+    }
+    .ctrl-grupo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      background: var(--rojo);
+      color: #FFFFFF;
+      border: 1px solid var(--rojo);
+      padding: 8px 15px;
+      min-height: 40px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn:hover { background: var(--rojo-osc); border-color: var(--rojo-osc); }
+    .btn-sec { background: var(--papel); color: var(--tinta); border: 1px solid var(--tinta); font-weight: 600; }
+    .btn-sec:hover { background: var(--suave); }
+    .btn-sec.activo { background: var(--rojo); color: #FFFFFF; border-color: var(--rojo); }
+
+    .select-ui {
+      min-height: 40px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 14px;
+      border: 1px solid var(--tinta);
+      background: var(--papel);
+      color: var(--tinta);
       cursor: pointer;
     }
 
-    #aviso-fallback {
-      position: fixed;
-      inset: 0;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      text-align: center;
-      background: var(--bg);
-      z-index: 50;
-      font-family: "Alegreya", Georgia, serif;
-      font-size: 18px;
-    }
-
-    /* Galería generativa de instantes */
+    /* Galería de instantes + servidor de imágenes Hugging Face */
     .galeria-editorial {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 54px 24px 48px;
-      border-top: 1px solid var(--line);
+      padding: 32px 0 36px;
+      border-top: 1px solid var(--filete);
     }
     .galeria-head {
       display: flex;
@@ -252,41 +239,55 @@
       align-items: flex-end;
       gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 24px;
+      margin-bottom: 16px;
     }
     .galeria-head h2 {
-      font-family: "Bebas Neue", Impact, sans-serif;
-      font-size: clamp(28px, 3.6vw, 42px);
-      font-weight: 400;
-      letter-spacing: 0.04em;
-      line-height: 0.96;
-      background: linear-gradient(95deg, #ebe3d3 0%, #c6a56a 60%, #7c602e 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .galeria-sub {
       font-family: "Alegreya", Georgia, serif;
-      font-size: 17px;
-      color: var(--muted);
-      margin-top: 4px;
+      font-weight: 500;
+      font-size: 28px;
+      line-height: 1.1;
     }
+    .galeria-sub { font-size: 15.5px; color: var(--gris); margin-top: 4px; max-width: 72ch; }
+
+    .hf-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding: 12px 14px;
+      border: 1px solid var(--filete);
+      background: var(--suave);
+      margin-bottom: 20px;
+    }
+    .hf-bar input[type="url"] {
+      flex: 1 1 260px;
+      min-width: 0;
+      min-height: 40px;
+      background: #FFFFFF;
+      border: 1px solid var(--tinta);
+      color: var(--tinta);
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .hf-estado { width: 100%; font-size: 13.5px; color: var(--gris); }
+
     .galeria-vacia {
-      border: 1px dashed var(--line);
-      padding: 28px 20px;
+      border: 1px dashed var(--filete);
+      padding: 24px 18px;
       text-align: center;
-      font-family: "Alegreya", Georgia, serif;
-      font-size: 17.5px;
-      color: var(--muted);
+      font-size: 15.5px;
+      color: var(--gris);
+      background: var(--suave);
     }
     .galeria-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
       gap: 18px;
     }
     .lamina-card {
-      background: rgba(16, 13, 11, 0.85);
-      border: 1px solid var(--line);
+      background: var(--papel);
+      border: 1px solid var(--filete);
       display: flex;
       flex-direction: column;
     }
@@ -295,248 +296,147 @@
       aspect-ratio: 16 / 10;
       object-fit: cover;
       display: block;
-      background: #070606;
-      border-bottom: 1px solid var(--line);
+      background: #17181A;
+      border-bottom: 1px solid var(--filete);
     }
-    .lamina-body {
-      padding: 12px 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1;
-    }
-    .lamina-meta {
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-    .lamina-prompt {
-      font-family: "Alegreya", Georgia, serif;
-      font-size: 14.5px;
-      line-height: 1.42;
-      color: rgba(235, 228, 216, 0.78);
-    }
-    .lamina-acciones {
-      margin-top: auto;
-      padding-top: 6px;
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .lamina-acciones .btn-hud {
-      padding: 5px 9px;
-      font-size: 9.5px;
-    }
+    .lamina-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .lamina-meta { font-family: ui-monospace, monospace; font-size: 12px; color: var(--rojo); font-weight: 600; }
+    .lamina-prompt { font-size: 14px; line-height: 1.42; color: var(--gris); }
+    .lamina-acciones { margin-top: auto; padding-top: 6px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .lamina-acciones .btn { min-height: 34px; padding: 4px 10px; font-size: 13px; }
 
-    .hf-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      padding: 12px 14px;
-      border: 1px solid var(--line);
-      background: rgba(12, 10, 9, 0.7);
-      margin-bottom: 22px;
-    }
-    .hf-bar input[type="url"] {
-      flex: 1 1 260px;
-      min-width: 0;
-      background: transparent;
-      border: 1px solid var(--line);
-      color: var(--ink);
-      padding: 7px 10px;
-      font-family: inherit;
-      font-size: 11px;
-    }
-    .hf-bar input[type="url"]::placeholder {
-      color: rgba(235, 228, 216, 0.36);
-    }
-    .hf-estado {
-      width: 100%;
-      font-size: 10.5px;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-    }
-
-    /* Ficha editorial inferior (comportamiento como estructura) */
+    /* Pie con única cita APA 7 */
     .ficha-editorial {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 36px 24px 56px;
-      border-top: 1px solid var(--line);
-    }
-    .ficha-intro {
-      font-family: "Alegreya", Georgia, serif;
-      font-size: clamp(21px, 2.5vw, 27px);
-      line-height: 1.48;
-      color: var(--ink);
-      margin-bottom: 24px;
-    }
-    .etiqueta-estado {
-      display: inline-block;
-      border: 1px solid rgba(201, 151, 84, 0.45);
-      background: rgba(201, 151, 84, 0.08);
-      color: var(--gold);
-      padding: 7px 14px;
-      font-size: 11px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-    .ficha-nota-cursiva {
-      font-family: "Alegreya", Georgia, serif;
-      font-style: italic;
-      font-size: 19px;
-      line-height: 1.55;
-      color: rgba(235, 228, 216, 0.82);
-      margin-bottom: 34px;
-    }
-    .bloque-importa {
-      border-left: 2px solid rgba(201, 151, 84, 0.7);
-      padding-left: 22px;
-      margin-bottom: 40px;
-    }
-    .bloque-importa h2 {
-      font-family: "IBM Plex Mono", ui-monospace, monospace;
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 12px;
-    }
-    .bloque-importa p {
-      font-family: "Alegreya", Georgia, serif;
-      font-size: 19.5px;
-      line-height: 1.6;
-      color: rgba(235, 228, 216, 0.88);
-    }
-    .ficha-reglas {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-      padding: 24px 0;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 28px;
-    }
-    .ficha-reglas h3 {
-      font-size: 10.5px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 6px;
-      font-weight: 500;
-    }
-    .ficha-reglas p {
-      font-family: "Alegreya", Georgia, serif;
-      font-size: 17px;
-      line-height: 1.5;
-      color: var(--muted);
+      padding: 24px 0 48px;
+      border-top: 1px solid var(--filete);
     }
     .ficha-cita {
       font-family: "Alegreya", Georgia, serif;
-      font-size: 15.5px;
+      font-size: 16px;
       line-height: 1.55;
-      color: var(--muted);
+      color: var(--gris);
+      max-width: 78ch;
     }
-    .ficha-cita a {
-      color: var(--gold);
-      text-underline-offset: 4px;
+
+    #aviso-fallback {
+      display: none;
+      padding: 36px 24px;
+      text-align: center;
+      font-family: "Alegreya", Georgia, serif;
+      font-size: 19px;
+      color: var(--rojo);
     }
 
     @media (max-width: 720px) {
-      .hud { padding: 12px 14px; }
-      .hud-titulo { font-size: 13px; letter-spacing: 0.14em; width: 100%; order: -1; }
-      .barra-palabra input[type="text"] { width: 112px; font-size: 14px; }
-      .btn-hud { padding: 7px 10px; font-size: 10px; }
-      .ficha-editorial { padding: 42px 18px 64px; }
-      .ficha-reglas { grid-template-columns: 1fr; }
+      .wrap { padding: 0 14px; }
+      .escena-campo { height: 58vh; min-height: 360px; }
+      .barra-palabra input[type="text"] { width: 140px; }
     }
   </style>
 </head>
 <body>
-  <section class="escena-campo" id="escena-campo">
-    <canvas id="gl-campo" aria-label="Campo generativo WebGL de memoria e interferencia"></canvas>
-    <div id="reticula" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="cab">
+      <div>
+        <p class="eyebrow">Atlas Iconoclash · Laboratorio de creación artística algorítmica</p>
+        <h1>Palimpsesto · Campo <em>WebGL</em></h1>
+        <p class="lede">Crea tu propia composición con gestos, palabras y mapa sonoro en tiempo real. Archiva cada instante en tu galería local en formato PNG, JPG, TIFF o alta resolución para impresión, y exporta tu serie para guardarla en el servidor de imágenes y datasets de Hugging Face.</p>
+      </div>
+      <div class="ctrl-grupo">
+        <a class="btn btn-sec" href="tokens-imagen.html">Abrir consola 2D →</a>
+      </div>
+    </header>
 
-    <div class="hud-centro" id="hud-centro" aria-hidden="true">
-      <h1>Sistemas generativos<br>que responden a la presencia</h1>
-      <p>Mueve el cursor o activa el mapa sonoro · Cada gesto decae</p>
-    </div>
-
-    <div class="hud">
-      <header class="hud-top">
-        <div class="hud-stat">
-          HUELLAS: <strong id="val-huellas">0</strong> · ENTROPÍA: <strong id="val-entropia">0%</strong>
-        </div>
-        <div class="hud-titulo">Palimpsesto · Campo WebGL</div>
-        <div class="hud-ctrl">
+    <main>
+      <section class="taller-webgl" aria-label="Lienzo interactivo WebGL2">
+        <div class="barra-sup">
+          <div class="hud-stat">
+            HUELLAS: <strong id="val-huellas">0</strong> · ENTROPÍA: <strong id="val-entropia">0%</strong>
+          </div>
           <form class="barra-palabra" id="form-palabra" autocomplete="off">
             <input type="text" id="input-palabra" placeholder="Palabra o emoción…" aria-label="Palabra para modular el campo">
             <span class="lbl-mini" title="Temperatura cromática">T</span>
             <input type="range" id="input-temp" min="0" max="1" step="0.01" value="0.72" aria-label="Temperatura cromática">
-            <button type="submit" class="btn-hud" style="padding:4px 8px;">Fijar</button>
+            <button type="submit" class="btn btn-sec" style="min-height:36px;padding:4px 12px;">Fijar</button>
           </form>
         </div>
-      </header>
 
-      <footer class="hud-bot">
-        <div class="hud-ctrl">
-          <button type="button" class="btn-hud" id="btn-sonido" aria-pressed="false">Mapa sonoro: off</button>
-          <select class="select-hud" id="modo-sonido" aria-label="Paisaje sonoro">
-            <option value="auto">Iterar: Auto</option>
-            <option value="urbano">Urbano</option>
-            <option value="natural">Natural</option>
-            <option value="interestelar">Interestelar</option>
-          </select>
-          <button type="button" class="btn-hud" id="btn-audio-archivo" title="Cargar audio propio o CC0">Audio</button>
-          <input type="file" id="input-audio-archivo" accept="audio/*" hidden>
-          <button type="button" class="btn-hud" id="btn-reset">Reiniciar</button>
-          <a class="btn-hud" href="tokens-imagen.html">Consola 2D</a>
+        <div class="escena-campo" id="escena-campo">
+          <canvas id="gl-campo" aria-label="Campo generativo WebGL de memoria e interferencia"></canvas>
+          <div id="reticula" aria-hidden="true"></div>
+          <div class="hud-centro" id="hud-centro" aria-hidden="true">
+            <strong>Sistemas generativos que responden a la presencia</strong>
+            <p>Mueve el cursor o activa el mapa sonoro · Cada gesto decae</p>
+          </div>
         </div>
-        <button type="button" class="btn-hud btn-archivar" id="btn-archivar">Archivar instante (PNG)</button>
-        <button type="button" class="btn-hud" id="btn-ruptura">[ Espacio ] Ruptura</button>
+
+        <div id="aviso-fallback">Tu navegador no pudo inicializar WebGL2 para este campo generativo.</div>
+
+        <div class="barra-inf">
+          <div class="ctrl-grupo">
+            <button type="button" class="btn btn-sec" id="btn-sonido" aria-pressed="false">Mapa sonoro: off</button>
+            <select class="select-ui" id="modo-sonido" aria-label="Paisaje sonoro">
+              <option value="auto">Iterar: Auto</option>
+              <option value="urbano">Urbano</option>
+              <option value="natural">Natural</option>
+              <option value="interestelar">Interestelar</option>
+            </select>
+            <button type="button" class="btn btn-sec" id="btn-audio-archivo" title="Cargar audio propio o CC0">Audio</button>
+            <input type="file" id="input-audio-archivo" accept="audio/*" hidden>
+            <button type="button" class="btn btn-sec" id="btn-ruptura">[ Espacio ] Ruptura</button>
+            <button type="button" class="btn btn-sec" id="btn-reset">Reiniciar</button>
+            <button type="button" class="btn btn-sec" id="btn-pantalla">Pantalla completa</button>
+          </div>
+          <div class="ctrl-grupo">
+            <select class="select-ui" id="formato-descarga" aria-label="Formato y calidad de imagen">
+              <option value="png">PNG</option>
+              <option value="jpg">JPG (alta calidad)</option>
+              <option value="tiff">TIFF (.tif)</option>
+              <option value="print">Impresión (2400px · 300 DPI)</option>
+            </select>
+            <button type="button" class="btn" id="btn-archivar">Archivar y descargar</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="galeria-editorial" id="galeria-editorial" aria-label="Archivo de instantes y servidor Hugging Face">
+        <div class="galeria-head">
+          <div>
+            <h2>Archivo de instantes · <span id="galeria-total">0</span> láminas</h2>
+            <p class="galeria-sub">Cada obra que archivas se guarda en tu galería de sesión junto a su prompt para modelos de difusión (Img2Img / FLUX). Exporta la serie completa para alojar tus imágenes en tu repositorio de Hugging Face.</p>
+          </div>
+          <div class="ctrl-grupo">
+            <button type="button" class="btn btn-sec" id="btn-auto-captura" aria-pressed="false">Captura automática: off</button>
+            <button type="button" class="btn btn-sec" id="btn-exportar-json">Exportar serie para Hugging Face (.json)</button>
+            <button type="button" class="btn btn-sec" id="btn-limpiar-galeria">Limpiar galería</button>
+          </div>
+        </div>
+
+        <div class="hf-bar" aria-label="Conector con Hugging Face Datasets">
+          <span class="lbl-mini" style="color:var(--rojo);">Servidor de imágenes y audio (Hugging Face):</span>
+          <input type="url" id="hf-url" placeholder="https://huggingface.co/datasets/Elvervisual/.../resolve/main/audio.mp3" aria-label="URL directa de audio en Hugging Face Datasets">
+          <button type="button" class="btn btn-sec" id="btn-hf-cargar">Cargar audio remoto</button>
+          <a class="btn btn-sec" href="https://huggingface.co/Elvervisual" target="_blank" rel="noopener noreferrer">Repositorio Elvervisual ↗</a>
+          <span class="hf-estado" id="hf-estado">Las imágenes, audios pesados y series exportadas se alojan en Hugging Face para mantener la carga rápida en web.</span>
+        </div>
+
+        <div class="galeria-vacia" id="galeria-vacia">Aún no hay láminas archivadas en esta sesión. Pulsa <strong>Archivar y descargar</strong> sobre el campo o activa <strong>Captura automática</strong> para construir la serie.</div>
+        <div class="galeria-grid" id="galeria-grid"></div>
+      </section>
+
+      <footer class="ficha-editorial" aria-label="Referencia bibliográfica">
+        <p class="ficha-cita">Iglesias, A. (2026). <em>El comportamiento como estructura. Notas sobre sistemas generativos en contextos de exhibición</em> [Documento de trabajo, versión 1.0]. PROJEKTA2. <a href="https://projekta2.com/es/el-comportamiento-como-estructura/" target="_blank" rel="noopener noreferrer">https://projekta2.com/es/el-comportamiento-como-estructura/</a></p>
       </footer>
-    </div>
-  </section>
-
-  <section class="galeria-editorial" id="galeria-editorial" aria-label="Archivo vivo de instantes generados">
-    <div class="galeria-head">
-      <div>
-        <h2>Archivo de instantes · <span id="galeria-total">0</span> láminas</h2>
-        <p class="galeria-sub">Cada instante archivado guarda su imagen y un prompt listo para continuar en modelos de difusión (Img2Img / FLUX).</p>
-      </div>
-      <div class="hud-ctrl">
-        <button type="button" class="btn-hud" id="btn-auto-captura" aria-pressed="false">Captura automática: off</button>
-        <button type="button" class="btn-hud" id="btn-exportar-json">Exportar serie (.json)</button>
-        <button type="button" class="btn-hud" id="btn-limpiar-galeria">Limpiar galería</button>
-      </div>
-    </div>
-    <div class="hf-bar" aria-label="Conector con Hugging Face Datasets">
-      <span class="lbl-mini" style="color:var(--gold);">Hugging Face Dataset / Audio remoto:</span>
-      <input type="url" id="hf-url" placeholder="https://huggingface.co/datasets/Elvervisual/.../resolve/main/audio.mp3" aria-label="URL directa de audio en Hugging Face Datasets">
-      <button type="button" class="btn-hud" id="btn-hf-cargar">Cargar audio remoto</button>
-      <a class="btn-hud" href="https://huggingface.co/Elvervisual" target="_blank" rel="noopener noreferrer">Cuenta Elvervisual ↗</a>
-      <span class="hf-estado" id="hf-estado">GitHub Pages ejecuta el campo WebGL2 (ligero); usa un Dataset público en Hugging Face para alojar bancos pesados de audio/imagen sin saturar Git.</span>
-    </div>
-    <div class="galeria-vacia" id="galeria-vacia">Aún no hay láminas archivadas en esta sesión. Pulsa <strong>Archivar instante (PNG)</strong> sobre el campo o activa <strong>Captura automática</strong> para construir la serie.</div>
-    <div class="galeria-grid" id="galeria-grid"></div>
-  </section>
-
-  <section class="ficha-editorial" aria-label="Referencia bibliográfica">
-    <p class="ficha-cita">Iglesias, A. (2026). <em>El comportamiento como estructura. Notas sobre sistemas generativos en contextos de exhibición</em> [Documento de trabajo, versión 1.0]. PROJEKTA2. <a href="https://projekta2.com/es/el-comportamiento-como-estructura/" target="_blank" rel="noopener noreferrer">https://projekta2.com/es/el-comportamiento-como-estructura/</a></p>
-  </section>
-
-  <div id="aviso-fallback">Tu navegador no pudo inicializar WebGL2 para este campo generativo.</div>
+    </main>
+  </div>
 
   <script>
     (() => {
+      const escena = document.getElementById('escena-campo');
       const canvas = document.getElementById('gl-campo');
       const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, preserveDrawingBuffer: false });
       if (!gl) {
-        document.getElementById('aviso-fallback').style.display = 'flex';
+        document.getElementById('aviso-fallback').style.display = 'block';
         return;
       }
 
@@ -549,11 +449,21 @@
       const inputTemp = document.getElementById('input-temp');
       const btnReset = document.getElementById('btn-reset');
       const btnArchivar = document.getElementById('btn-archivar');
+      const formatoDescarga = document.getElementById('formato-descarga');
       const btnRuptura = document.getElementById('btn-ruptura');
+      const btnPantalla = document.getElementById('btn-pantalla');
       const btnSonido = document.getElementById('btn-sonido');
       const modoSonidoSel = document.getElementById('modo-sonido');
       const btnAudioArchivo = document.getElementById('btn-audio-archivo');
       const inputAudioArchivo = document.getElementById('input-audio-archivo');
+
+      btnPantalla.addEventListener('click', () => {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else if (escena.requestFullscreen) escena.requestFullscreen();
+      });
+      document.addEventListener('fullscreenchange', () => {
+        btnPantalla.textContent = document.fullscreenElement ? 'Salir pantalla completa' : 'Pantalla completa';
+      });
 
       const VS = `#version 300 es
       in vec2 aPos;
@@ -563,7 +473,6 @@
         gl_Position = vec4(aPos, 0.0, 1.0);
       }`;
 
-      // Simulación continua en GPU: advección por curl-noise + inyección de segmento + cicatriz + ruptura
       const SIM_FS = `#version 300 es
       precision highp float;
       in vec2 vUv;
@@ -623,7 +532,6 @@
         vec2 aspect = vec2(uRes.x / max(uRes.y, 1.0), 1.0);
         vec2 p = vUv * aspect;
 
-        // Campo de flujo orgánico (curl aproximado)
         float eps = 0.015;
         vec2 np = p * 2.6 + vec2(uTime * 0.045, -uTime * 0.032) + uSeed * 3.1;
         float n1 = fbm(np + vec2(0.0, eps));
@@ -636,7 +544,6 @@
         vec2 uvBack = clamp(vUv - curl * 0.0014 * (1.0 + uRupture * 5.5 + uAudioBass * 2.8), px, 1.0 - px);
         vec4 prev = texture(uState, uvBack);
 
-        // Difusión suave de 4 vecinos para dar cuerpo líquido sin bordes duros
         vec4 nUp = texture(uState, clamp(uvBack + vec2(0.0, px.y * 1.5), px, 1.0 - px));
         vec4 nDn = texture(uState, clamp(uvBack - vec2(0.0, px.y * 1.5), px, 1.0 - px));
         vec4 nLf = texture(uState, clamp(uvBack - vec2(px.x * 1.5, 0.0), px, 1.0 - px));
@@ -648,19 +555,16 @@
         float phase  = prev.b;
         float therm  = mix(prev.a, blur.a, 0.20);
 
-        // Decaimiento más lento para mayor solidez y presencia pictórica
         energy *= exp(-uDt * 0.22);
         scar   *= exp(-uDt * 0.009);
         phase  *= exp(-uDt * 0.72);
 
-        // Inyección continua del gesto entre uPrevMouse y uMouse
         float d = distSegmento(p, uPrevMouse * aspect, uMouse * aspect);
         float radio = 0.062 + uForce * 0.048;
         float brush = exp(-(d * d) / (radio * radio)) * uForce;
         float grano = fbm(p * 16.0 + uTime * 0.85);
         float inyeccion = brush * (0.65 + 0.75 * grano) * 0.62;
 
-        // Inyección sonora en el foco armónico móvil
         float dAud = length(p - uAudioPos * aspect);
         float rAud = 0.08 + uAudioMid * 0.14;
         float pulsoAud = exp(-(dAud * dAud) / (rAud * rAud)) * (uAudioMid * 0.22 + uAudioHigh * 0.18);
@@ -669,7 +573,6 @@
         scar   = clamp(scar + inyeccion * 0.38 + pulsoAud * 0.22, 0.0, 1.0);
         therm  = mix(therm, clamp(uTemp + (uAudioHigh - uAudioBass) * 0.25, 0.0, 1.0), clamp((inyeccion + pulsoAud) * 1.8, 0.0, 1.0));
 
-        // Onda de ruptura diagonal
         if (uRupture > 0.01) {
           float diag = sin((p.x * 1.4 + p.y * 0.95) * 32.0 - uTime * 9.0 + fbm(p * 6.0) * 3.0);
           float onda = smoothstep(0.32, 0.98, abs(diag)) * uRupture;
@@ -678,14 +581,12 @@
           phase  = clamp(phase + onda * 0.75, 0.0, 1.0);
         }
 
-        // Pulso latente perceptible para dar materia al fondo oscuro
         float latente = smoothstep(0.42, 0.88, fbm(p * 3.0 + vec2(uTime * 0.035, -uTime * 0.02))) * (0.0045 + uAudioBass * 0.008);
         energy = clamp(energy + latente, 0.0, 1.0);
 
         outColor = vec4(energy, scar, phase, therm);
       }`;
 
-      // Render final con relieve espacial, iluminación cálida/fría y grano de archivo
       const DISPLAY_FS = `#version 300 es
       precision highp float;
       in vec2 vUv;
@@ -703,7 +604,6 @@
       }
 
       vec3 paletaTermica(float t, float intensidad) {
-        // Frío abismal (azul/cian mineral) <-> Cálido (ámbar, cobre, carmín)
         vec3 frioBase = vec3(0.05, 0.14, 0.24);
         vec3 frioLuz  = vec3(0.35, 0.68, 0.82);
         vec3 calBase  = vec3(0.34, 0.11, 0.04);
@@ -722,7 +622,6 @@
         float ph = st.b;
         float tLocal = mix(uTemp, st.a, smoothstep(0.02, 0.35, e + s));
 
-        // Relieve por diferencias finitas sobre energía + cicatriz
         float hL = texture(uState, vUv - vec2(px.x * 2.0, 0.0)).r + texture(uState, vUv - vec2(px.x * 2.0, 0.0)).g * 0.8;
         float hR = texture(uState, vUv + vec2(px.x * 2.0, 0.0)).r + texture(uState, vUv + vec2(px.x * 2.0, 0.0)).g * 0.8;
         float hD = texture(uState, vUv - vec2(0.0, px.y * 2.0)).r + texture(uState, vUv - vec2(0.0, px.y * 2.0)).g * 0.8;
@@ -732,7 +631,6 @@
         float difusa = max(dot(normal, luzDir), 0.0);
         float especular = pow(max(dot(reflect(-luzDir, normal), vec3(0.0, 0.0, 1.0)), 0.0), 14.0);
 
-        // Fondo abismal con estrías verticales muy sutiles
         float estria = sin(vUv.x * 22.0 + uSeed * 6.28 + sin(vUv.y * 4.0 + uTime * 0.15)) * 0.5 + 0.5;
         vec3 fondo = vec3(0.024, 0.021, 0.020) + estria * vec3(0.016, 0.011, 0.007);
 
@@ -743,20 +641,16 @@
         col = mix(col, colCicatriz, smoothstep(0.015, 0.45, s) * 0.92);
         col += colEnergia * smoothstep(0.015, 0.72, e);
 
-        // Destello de interferencia en ruptura
         if (ph > 0.01) {
           col += vec3(0.75, 0.42, 0.18) * ph * 0.35;
         }
 
-        // Viñeta y grano fílmico sutil
         vec2 vc = vUv - 0.5;
         float vig = 1.0 - dot(vc, vc) * 0.95;
         col *= clamp(vig, 0.35, 1.0);
 
         float grano = (hash(gl_FragCoord.xy + fract(uTime * 17.3)) - 0.5) * 0.032;
         col = clamp(col + grano, 0.0, 1.0);
-
-        // Curva tonal suave
         col = pow(col, vec3(0.94));
         outColor = vec4(col, 1.0);
       }`;
@@ -765,9 +659,7 @@
         const sh = gl.createShader(type);
         gl.shaderSource(sh, src);
         gl.compileShader(sh);
-        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-          throw new Error(gl.getShaderInfoLog(sh));
-        }
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
         return sh;
       }
 
@@ -776,9 +668,7 @@
         gl.attachShader(p, compilar(gl.VERTEX_SHADER, vsSrc));
         gl.attachShader(p, compilar(gl.FRAGMENT_SHADER, fsSrc));
         gl.linkProgram(p);
-        if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
-          throw new Error(gl.getProgramInfoLog(p));
-        }
+        if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
         return p;
       }
 
@@ -823,7 +713,6 @@
         if (canvas.width === w && canvas.height === h) return;
         canvas.width = w;
         canvas.height = h;
-        // Simulación a resolución media-alta para fluidez constante a 60 fps
         simW = Math.min(1024, Math.max(512, Math.floor(w * 0.65)));
         simH = Math.min(1024, Math.max(512, Math.floor(h * 0.65)));
         for (let i = 0; i < 2; i++) {
@@ -841,15 +730,9 @@
 
       let mouse = { x: 0.5, y: 0.5 };
       let prevMouse = { x: 0.5, y: 0.5 };
-      let cursorVis = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.5 };
-      let targetVis = { x: cursorVis.x, y: cursorVis.y };
-      let force = 0;
-      let rupture = 0;
-      let huellas = 0;
-      let entropia = 0;
-      let wordSeed = 0.37;
-      let ultimoGestoMs = 0;
-      let primerGesto = false;
+      let cursorVis = { x: 0, y: 0 };
+      let targetVis = { x: 0, y: 0 };
+      let force = 0, rupture = 0, huellas = 0, entropia = 0, wordSeed = 0.37, ultimoGestoMs = 0, primerGesto = false;
 
       function actualizarHud() {
         valHuellas.textContent = String(huellas);
@@ -858,10 +741,7 @@
 
       function hashPalabra(txt) {
         let h = 2166136261;
-        for (let i = 0; i < txt.length; i++) {
-          h ^= txt.charCodeAt(i);
-          h = Math.imul(h, 16777619);
-        }
+        for (let i = 0; i < txt.length; i++) { h ^= txt.charCodeAt(i); h = Math.imul(h, 16777619); }
         return (h >>> 0) / 4294967295;
       }
 
@@ -897,10 +777,7 @@
           gl.clear(gl.COLOR_BUFFER_BIT);
         }
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-        huellas = 0;
-        entropia = 0;
-        rupture = 0;
-        force = 0;
+        huellas = 0; entropia = 0; rupture = 0; force = 0;
         actualizarHud();
       }
 
@@ -910,7 +787,7 @@
       window.addEventListener('keydown', e => {
         if (e.code !== 'Space') return;
         const tag = document.activeElement && document.activeElement.tagName;
-        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
         e.preventDefault();
         dispararRuptura();
       });
@@ -920,10 +797,9 @@
         const nx = (e.clientX - r.left) / r.width;
         const ny = 1.0 - (e.clientY - r.top) / r.height;
         const dist = Math.hypot(nx - mouse.x, ny - mouse.y);
-        mouse.x = nx;
-        mouse.y = ny;
-        targetVis.x = e.clientX;
-        targetVis.y = e.clientY;
+        mouse.x = nx; mouse.y = ny;
+        targetVis.x = e.clientX - r.left;
+        targetVis.y = e.clientY - r.top;
         reticula.style.opacity = '1';
         force = Math.min(1.0, Math.max(force, esClick ? 1.0 : Math.min(1.0, dist * 22.0 + 0.25)));
         if (!primerGesto) { primerGesto = true; hudCentro.style.opacity = '0'; }
@@ -939,19 +815,12 @@
       canvas.addEventListener('pointerdown', e => moverPuntero(e, true));
       canvas.addEventListener('pointermove', e => moverPuntero(e, false));
       canvas.addEventListener('dblclick', reiniciar);
-      document.addEventListener('pointerleave', () => { reticula.style.opacity = '0'; });
+      canvas.addEventListener('pointerleave', () => { reticula.style.opacity = '0'; });
 
-      // Mapa sonoro en Web Audio API (Urbano, Natural, Interestelar + audio propio)
-      let audioCtx = null;
-      let analyser = null;
-      let audioData = null;
-      let masterGain = null;
-      let sonidoActivo = false;
-      let nodosPaisaje = [];
-      let audioTimer = null;
-      let audioEl = null;
-      let audioBass = 0, audioMid = 0, audioHigh = 0;
-      let audioPos = { x: 0.5, y: 0.5 };
+      // Mapa sonoro en Web Audio API
+      let audioCtx = null, analyser = null, audioData = null, masterGain = null, sonidoActivo = false;
+      let nodosPaisaje = [], audioTimer = null, audioEl = null, rotacionTimer = null;
+      let audioBass = 0, audioMid = 0, audioHigh = 0, audioPos = { x: 0.5, y: 0.5 };
       const PAISAJES = ['urbano', 'natural', 'interestelar'];
       let idxPaisaje = 0;
 
@@ -962,20 +831,13 @@
         let b0 = 0, b1 = 0, b2 = 0, ultimo = 0;
         for (let i = 0; i < len; i++) {
           const w = Math.random() * 2 - 1;
-          if (tipo === 'brown') {
-            ultimo = (ultimo + 0.02 * w) / 1.02;
-            out[i] = ultimo * 3.2;
-          } else {
-            b0 = 0.997 * b0 + w * 0.029;
-            b1 = 0.985 * b1 + w * 0.032;
-            b2 = 0.950 * b2 + w * 0.048;
+          if (tipo === 'brown') { ultimo = (ultimo + 0.02 * w) / 1.02; out[i] = ultimo * 3.2; }
+          else {
+            b0 = 0.997 * b0 + w * 0.029; b1 = 0.985 * b1 + w * 0.032; b2 = 0.950 * b2 + w * 0.048;
             out[i] = (b0 + b1 + b2 + w * 0.18) * 0.5;
           }
         }
-        const src = ctx.createBufferSource();
-        src.buffer = buf;
-        src.loop = true;
-        return src;
+        const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true; return src;
       }
 
       function limpiarPaisaje() {
@@ -988,7 +850,6 @@
         if (!audioCtx || !masterGain) return;
         limpiarPaisaje();
         const ahora = audioCtx.currentTime;
-
         if (tipo === 'urbano') {
           const ruido = crearRuido(audioCtx, 'brown');
           const lp = audioCtx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 175;
@@ -999,13 +860,10 @@
           ruido.connect(lp); lp.connect(g); g.connect(masterGain);
           ruido.start(ahora); lfo.start(ahora);
           nodosPaisaje.push(ruido, lp, g, lfo, lfoG);
-
           audioTimer = setInterval(() => {
             if (!sonidoActivo || !audioCtx) return;
-            const osc = audioCtx.createOscillator();
-            const og = audioCtx.createGain();
-            osc.type = 'triangle';
-            osc.frequency.value = 260 + Math.random() * 140;
+            const osc = audioCtx.createOscillator(), og = audioCtx.createGain();
+            osc.type = 'triangle'; osc.frequency.value = 260 + Math.random() * 140;
             og.gain.setValueAtTime(0.0001, audioCtx.currentTime);
             og.gain.exponentialRampToValueAtTime(0.045, audioCtx.currentTime + 0.08);
             og.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.65);
@@ -1023,13 +881,10 @@
           ruido.connect(bp); bp.connect(g); g.connect(masterGain);
           ruido.start(ahora); lfo.start(ahora);
           nodosPaisaje.push(ruido, bp, g, lfo, lfoG);
-
           audioTimer = setInterval(() => {
             if (!sonidoActivo || !audioCtx) return;
-            const osc = audioCtx.createOscillator();
-            const og = audioCtx.createGain();
-            osc.type = 'sine';
-            osc.frequency.value = 680 + Math.random() * 520;
+            const osc = audioCtx.createOscillator(), og = audioCtx.createGain();
+            osc.type = 'sine'; osc.frequency.value = 680 + Math.random() * 520;
             og.gain.setValueAtTime(0.0001, audioCtx.currentTime);
             og.gain.exponentialRampToValueAtTime(0.03, audioCtx.currentTime + 0.05);
             og.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.45);
@@ -1039,21 +894,16 @@
           btnSonido.textContent = 'Mapa sonoro: Natural';
         } else {
           [48, 72.3, 108.5].forEach((f, idx) => {
-            const osc = audioCtx.createOscillator();
-            const og = audioCtx.createGain();
-            osc.type = idx === 0 ? 'sine' : 'triangle';
-            osc.frequency.value = f;
+            const osc = audioCtx.createOscillator(), og = audioCtx.createGain();
+            osc.type = idx === 0 ? 'sine' : 'triangle'; osc.frequency.value = f;
             og.gain.value = idx === 0 ? 0.16 : 0.06;
-            osc.connect(og); og.connect(masterGain);
-            osc.start(ahora);
+            osc.connect(og); og.connect(masterGain); osc.start(ahora);
             nodosPaisaje.push(osc, og);
           });
           audioTimer = setInterval(() => {
             if (!sonidoActivo || !audioCtx) return;
-            const osc = audioCtx.createOscillator();
-            const og = audioCtx.createGain();
-            osc.type = 'sine';
-            osc.frequency.value = 880 + Math.random() * 640;
+            const osc = audioCtx.createOscillator(), og = audioCtx.createGain();
+            osc.type = 'sine'; osc.frequency.value = 880 + Math.random() * 640;
             og.gain.setValueAtTime(0.0001, audioCtx.currentTime);
             og.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.03);
             og.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.1);
@@ -1064,17 +914,13 @@
         }
       }
 
-      let rotacionTimer = null;
       function activarMapaSonoro() {
         if (!audioCtx) {
           audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-          analyser = audioCtx.createAnalyser();
-          analyser.fftSize = 128;
+          analyser = audioCtx.createAnalyser(); analyser.fftSize = 128;
           audioData = new Uint8Array(analyser.frequencyBinCount);
-          masterGain = audioCtx.createGain();
-          masterGain.gain.value = 0.75;
-          masterGain.connect(analyser);
-          analyser.connect(audioCtx.destination);
+          masterGain = audioCtx.createGain(); masterGain.gain.value = 0.75;
+          masterGain.connect(analyser); analyser.connect(audioCtx.destination);
         }
         if (audioCtx.state === 'suspended') audioCtx.resume();
         if (audioEl && !audioEl.paused) audioEl.pause();
@@ -1082,7 +928,6 @@
         btnSonido.classList.add('activo');
         btnSonido.setAttribute('aria-pressed', 'true');
         if (!primerGesto) { primerGesto = true; hudCentro.style.opacity = '0'; }
-
         const modo = modoSonidoSel.value;
         if (rotacionTimer) { clearInterval(rotacionTimer); rotacionTimer = null; }
         if (modo === 'auto') {
@@ -1092,14 +937,11 @@
             idxPaisaje = (idxPaisaje + 1) % PAISAJES.length;
             iniciarPaisaje(PAISAJES[idxPaisaje]);
           }, 11000);
-        } else {
-          iniciarPaisaje(modo);
-        }
+        } else iniciarPaisaje(modo);
       }
 
       function desactivarMapaSonoro() {
-        sonidoActivo = false;
-        limpiarPaisaje();
+        sonidoActivo = false; limpiarPaisaje();
         if (rotacionTimer) { clearInterval(rotacionTimer); rotacionTimer = null; }
         if (audioEl && !audioEl.paused) audioEl.pause();
         audioBass = 0; audioMid = 0; audioHigh = 0;
@@ -1108,46 +950,31 @@
         btnSonido.textContent = 'Mapa sonoro: off';
       }
 
-      btnSonido.addEventListener('click', () => {
-        if (sonidoActivo) desactivarMapaSonoro();
-        else activarMapaSonoro();
-      });
-
-      modoSonidoSel.addEventListener('change', () => {
-        if (sonidoActivo) activarMapaSonoro();
-      });
-
+      btnSonido.addEventListener('click', () => { if (sonidoActivo) desactivarMapaSonoro(); else activarMapaSonoro(); });
+      modoSonidoSel.addEventListener('change', () => { if (sonidoActivo) activarMapaSonoro(); });
       btnAudioArchivo.addEventListener('click', () => inputAudioArchivo.click());
       inputAudioArchivo.addEventListener('change', e => {
-        const f = e.target.files && e.target.files[0];
-        if (!f) return;
+        const f = e.target.files && e.target.files[0]; if (!f) return;
         if (!audioCtx) activarMapaSonoro();
         limpiarPaisaje();
         if (rotacionTimer) { clearInterval(rotacionTimer); rotacionTimer = null; }
         if (audioEl) { audioEl.pause(); URL.revokeObjectURL(audioEl.src); }
-        audioEl = new Audio(URL.createObjectURL(f));
-        audioEl.loop = true;
-        const src = audioCtx.createMediaElementSource(audioEl);
-        src.connect(masterGain);
+        audioEl = new Audio(URL.createObjectURL(f)); audioEl.loop = true;
+        audioCtx.createMediaElementSource(audioEl).connect(masterGain);
         audioEl.play();
-        sonidoActivo = true;
-        btnSonido.classList.add('activo');
+        sonidoActivo = true; btnSonido.classList.add('activo');
         btnSonido.textContent = 'Audio: ' + f.name.slice(0, 14);
       });
 
       function actualizarAudioFrame(tSec) {
         if (!sonidoActivo || !analyser || !audioData) {
-          audioBass *= 0.9; audioMid *= 0.9; audioHigh *= 0.9;
-          return;
+          audioBass *= 0.9; audioMid *= 0.9; audioHigh *= 0.9; return;
         }
         analyser.getByteFrequencyData(audioData);
-        const n = audioData.length;
-        let b = 0, m = 0, h = 0;
+        const n = audioData.length; let b = 0, m = 0, h = 0;
         for (let i = 0; i < n; i++) {
           const v = audioData[i] / 255;
-          if (i < n * 0.22) b += v;
-          else if (i < n * 0.6) m += v;
-          else h += v;
+          if (i < n * 0.22) b += v; else if (i < n * 0.6) m += v; else h += v;
         }
         audioBass = b / Math.max(1, Math.floor(n * 0.22));
         audioMid  = m / Math.max(1, Math.floor(n * 0.38));
@@ -1158,15 +985,12 @@
 
       function renderFrame(tSec, dt) {
         actualizarAudioFrame(tSec);
-
-        // 1. Paso de simulación en FBO ping-pong
         const next = 1 - ping;
         gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[next]);
         gl.viewport(0, 0, simW, simH);
         gl.useProgram(simProg);
         gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
         bindQuad(simProg);
-
         gl.activeTexture(gl.TEXTURE0);
         gl.bindTexture(gl.TEXTURE_2D, texs[ping]);
         gl.uniform1i(gl.getUniformLocation(simProg, 'uState'), 0);
@@ -1186,12 +1010,10 @@
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         ping = next;
 
-        // 2. Render en pantalla
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
         gl.viewport(0, 0, canvas.width, canvas.height);
         gl.useProgram(dispProg);
         bindQuad(dispProg);
-
         gl.activeTexture(gl.TEXTURE0);
         gl.bindTexture(gl.TEXTURE_2D, texs[ping]);
         gl.uniform1i(gl.getUniformLocation(dispProg, 'uState'), 0);
@@ -1203,20 +1025,52 @@
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }
 
+      // Exportación en PNG, JPG, TIFF (.tif) e Impresión (2400px)
+      function crearTiffBlob(srcCanvas) {
+        const w = srcCanvas.width, h = srcCanvas.height;
+        const rgba = srcCanvas.getContext('2d').getImageData(0, 0, w, h).data;
+        const rgbLen = w * h * 3;
+        const ifdOffset = 8 + rgbLen;
+        const numTags = 10;
+        const extraOffset = ifdOffset + 2 + numTags * 12 + 4;
+        const buf = new ArrayBuffer(extraOffset + 22);
+        const dv = new DataView(buf);
+        const u8 = new Uint8Array(buf);
+        u8[0] = 73; u8[1] = 73; dv.setUint16(2, 42, true); dv.setUint32(4, 8, true);
+        for (let i = 0, j = 8; i < rgba.length; i += 4, j += 3) {
+          u8[j] = rgba[i]; u8[j + 1] = rgba[i + 1]; u8[j + 2] = rgba[i + 2];
+        }
+        let p = ifdOffset;
+        dv.setUint16(p, numTags, true); p += 2;
+        const tag = (id, type, count, val) => {
+          dv.setUint16(p, id, true); dv.setUint16(p + 2, type, true);
+          dv.setUint32(p + 4, count, true); dv.setUint32(p + 8, val, true); p += 12;
+        };
+        dv.setUint16(extraOffset, 8, true); dv.setUint16(extraOffset + 2, 8, true); dv.setUint16(extraOffset + 4, 8, true);
+        dv.setUint32(extraOffset + 6, 300, true); dv.setUint32(extraOffset + 10, 1, true);
+        dv.setUint32(extraOffset + 14, 300, true); dv.setUint32(extraOffset + 18, 1, true);
+        tag(256, 4, 1, w); tag(257, 4, 1, h); tag(258, 3, 3, extraOffset);
+        tag(259, 3, 1, 1); tag(262, 3, 1, 2); tag(273, 4, 1, 8);
+        tag(277, 3, 1, 3); tag(278, 4, 1, h); tag(279, 4, 1, rgbLen);
+        tag(282, 5, 1, extraOffset + 6);
+        dv.setUint32(p, 0, true);
+        return new Blob([buf], { type: 'image/tiff' });
+      }
+
       const CLAVE_GALERIA = 'atlas_palimpsesto_galeria_v1';
       const galeriaGrid = document.getElementById('galeria-grid');
       const galeriaVacia = document.getElementById('galeria-vacia');
       const galeriaTotal = document.getElementById('galeria-total');
       const btnAutoCaptura = document.getElementById('btn-auto-captura');
       const btnLimpiarGaleria = document.getElementById('btn-limpiar-galeria');
+      const btnExportarJson = document.getElementById('btn-exportar-json');
+      const hfUrlInput = document.getElementById('hf-url');
+      const btnHfCargar = document.getElementById('btn-hf-cargar');
+      const hfEstado = document.getElementById('hf-estado');
       let autoCapturaTimer = null;
 
-      function leerGaleria() {
-        try { return JSON.parse(localStorage.getItem(CLAVE_GALERIA)) || []; } catch (_) { return []; }
-      }
-      function guardarGaleria(items) {
-        try { localStorage.setItem(CLAVE_GALERIA, JSON.stringify(items.slice(0, 12))); } catch (_) {}
-      }
+      function leerGaleria() { try { return JSON.parse(localStorage.getItem(CLAVE_GALERIA)) || []; } catch (_) { return []; } }
+      function guardarGaleria(items) { try { localStorage.setItem(CLAVE_GALERIA, JSON.stringify(items.slice(0, 12))); } catch (_) {} }
 
       function construirPromptImg2Img(palabra, temp, sonidoTxt, nHuellas, nEntropia) {
         const clima = temp < 0.35 ? 'deep abyssal indigo and cold mineral cyan atmosphere'
@@ -1236,30 +1090,16 @@
         galeriaVacia.style.display = items.length ? 'none' : 'block';
         galeriaGrid.innerHTML = '';
         items.forEach((it, idx) => {
-          const card = document.createElement('article');
-          card.className = 'lamina-card';
-
-          const img = document.createElement('img');
-          img.src = it.thumb;
+          const card = document.createElement('article'); card.className = 'lamina-card';
+          const img = document.createElement('img'); img.src = it.thumb;
           img.alt = 'Instante ' + (items.length - idx) + (it.palabra ? ' · ' + it.palabra : '');
-
-          const body = document.createElement('div');
-          body.className = 'lamina-body';
-
-          const meta = document.createElement('div');
-          meta.className = 'lamina-meta';
+          const body = document.createElement('div'); body.className = 'lamina-body';
+          const meta = document.createElement('div'); meta.className = 'lamina-meta';
           meta.textContent = `#${String(items.length - idx).padStart(2, '0')} · T=${it.temp} · ${it.sonido} · ${it.huellas} huellas`;
+          const pr = document.createElement('p'); pr.className = 'lamina-prompt'; pr.textContent = it.prompt;
+          const acc = document.createElement('div'); acc.className = 'lamina-acciones';
 
-          const pr = document.createElement('p');
-          pr.className = 'lamina-prompt';
-          pr.textContent = it.prompt;
-
-          const acc = document.createElement('div');
-          acc.className = 'lamina-acciones';
-
-          const btnCop = document.createElement('button');
-          btnCop.type = 'button';
-          btnCop.className = 'btn-hud';
+          const btnCop = document.createElement('button'); btnCop.type = 'button'; btnCop.className = 'btn btn-sec';
           btnCop.textContent = 'Copiar prompt';
           btnCop.addEventListener('click', async () => {
             try {
@@ -1269,11 +1109,9 @@
             } catch (_) {}
           });
 
-          const btnBajar = document.createElement('a');
-          btnBajar.className = 'btn-hud';
-          btnBajar.href = it.thumb;
-          btnBajar.download = 'instante-palimpsesto-' + it.ts + '.jpg';
-          btnBajar.textContent = 'Descargar';
+          const btnBajar = document.createElement('a'); btnBajar.className = 'btn btn-sec';
+          btnBajar.href = it.thumb; btnBajar.download = 'instante-palimpsesto-' + it.ts + '.jpg';
+          btnBajar.textContent = 'Descargar JPG';
 
           acc.append(btnCop, btnBajar);
           body.append(meta, pr, acc);
@@ -1303,27 +1141,49 @@
 
       btnArchivar.addEventListener('click', () => {
         registrarInstanteEnGaleria();
-        const url = canvas.toDataURL('image/png');
+        const fmt = formatoDescarga.value;
+        const base = 'palimpsesto-webgl-' + Date.now();
         const a = document.createElement('a');
-        a.download = 'palimpsesto-webgl-' + Date.now() + '.png';
-        a.href = url;
-        a.click();
+        if (fmt === 'jpg') {
+          a.download = base + '.jpg';
+          a.href = canvas.toDataURL('image/jpeg', 0.94);
+          a.click();
+        } else if (fmt === 'tiff') {
+          const tmp = document.createElement('canvas');
+          tmp.width = canvas.width; tmp.height = canvas.height;
+          tmp.getContext('2d').drawImage(canvas, 0, 0);
+          const url = URL.createObjectURL(crearTiffBlob(tmp));
+          a.download = base + '.tif'; a.href = url; a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+        } else if (fmt === 'print') {
+          const pw = 2400;
+          const ph = Math.max(1200, Math.round(pw * (canvas.height / Math.max(1, canvas.width))));
+          const hi = document.createElement('canvas');
+          hi.width = pw; hi.height = ph;
+          const hctx = hi.getContext('2d');
+          hctx.imageSmoothingEnabled = true; hctx.imageSmoothingQuality = 'high';
+          hctx.drawImage(canvas, 0, 0, pw, ph);
+          a.download = base + '-impresion-2400px.png';
+          a.href = hi.toDataURL('image/png');
+          a.click();
+        } else {
+          a.download = base + '.png';
+          a.href = canvas.toDataURL('image/png');
+          a.click();
+        }
         btnArchivar.textContent = 'Archivado en galería';
-        setTimeout(() => { btnArchivar.textContent = 'Archivar instante (PNG)'; }, 1800);
+        setTimeout(() => { btnArchivar.textContent = 'Archivar y descargar'; }, 1800);
       });
 
       btnAutoCaptura.addEventListener('click', () => {
         if (autoCapturaTimer) {
-          clearInterval(autoCapturaTimer);
-          autoCapturaTimer = null;
-          btnAutoCaptura.classList.remove('activo');
-          btnAutoCaptura.setAttribute('aria-pressed', 'false');
+          clearInterval(autoCapturaTimer); autoCapturaTimer = null;
+          btnAutoCaptura.classList.remove('activo'); btnAutoCaptura.setAttribute('aria-pressed', 'false');
           btnAutoCaptura.textContent = 'Captura automática: off';
         } else {
           registrarInstanteEnGaleria();
           autoCapturaTimer = setInterval(registrarInstanteEnGaleria, 10000);
-          btnAutoCaptura.classList.add('activo');
-          btnAutoCaptura.setAttribute('aria-pressed', 'true');
+          btnAutoCaptura.classList.add('activo'); btnAutoCaptura.setAttribute('aria-pressed', 'true');
           btnAutoCaptura.textContent = 'Captura automática: 10s';
         }
       });
@@ -1332,11 +1192,6 @@
         try { localStorage.removeItem(CLAVE_GALERIA); } catch (_) {}
         renderGaleria();
       });
-
-      const btnExportarJson = document.getElementById('btn-exportar-json');
-      const hfUrlInput = document.getElementById('hf-url');
-      const btnHfCargar = document.getElementById('btn-hf-cargar');
-      const hfEstado = document.getElementById('hf-estado');
 
       btnExportarJson.addEventListener('click', () => {
         const items = leerGaleria();
@@ -1354,9 +1209,7 @@
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.download = 'palimpsesto-serie-' + Date.now() + '.json';
-        a.href = url;
-        a.click();
+        a.download = 'palimpsesto-serie-' + Date.now() + '.json'; a.href = url; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 4000);
         hfEstado.textContent = 'Serie JSON exportada (' + items.length + ' láminas) lista para subir a tu Dataset en Hugging Face.';
       });
@@ -1373,16 +1226,10 @@
           limpiarPaisaje();
           if (rotacionTimer) { clearInterval(rotacionTimer); rotacionTimer = null; }
           if (audioEl) { audioEl.pause(); URL.revokeObjectURL(audioEl.src); }
-          audioEl = new Audio();
-          audioEl.crossOrigin = 'anonymous';
-          audioEl.loop = true;
-          audioEl.src = urlFinal;
-          const src = audioCtx.createMediaElementSource(audioEl);
-          src.connect(masterGain);
+          audioEl = new Audio(); audioEl.crossOrigin = 'anonymous'; audioEl.loop = true; audioEl.src = urlFinal;
+          audioCtx.createMediaElementSource(audioEl).connect(masterGain);
           audioEl.play().then(() => {
-            sonidoActivo = true;
-            btnSonido.classList.add('activo');
-            btnSonido.textContent = 'Audio HF activo';
+            sonidoActivo = true; btnSonido.classList.add('activo'); btnSonido.textContent = 'Audio HF activo';
             hfEstado.textContent = 'Audio remoto conectado al campo WebGL2: ' + urlFinal;
           }).catch(() => {
             hfEstado.textContent = 'No se pudo reproducir el audio remoto (verifica CORS o que sea enlace directo /resolve/main/).';
@@ -1398,18 +1245,12 @@
       function loop(ahora) {
         const dt = Math.min(0.05, Math.max(0.001, (ahora - ultimoMs) * 0.001));
         ultimoMs = ahora;
-
         renderFrame(ahora * 0.001, dt);
-
-        prevMouse.x = mouse.x;
-        prevMouse.y = mouse.y;
-        force *= 0.86;
-        rupture *= 0.90;
-
+        prevMouse.x = mouse.x; prevMouse.y = mouse.y;
+        force *= 0.86; rupture *= 0.90;
         cursorVis.x += (targetVis.x - cursorVis.x) * 0.25;
         cursorVis.y += (targetVis.y - cursorVis.y) * 0.25;
         reticula.style.transform = `translate3d(${cursorVis.x}px, ${cursorVis.y}px, 0)`;
-
         requestAnimationFrame(loop);
       }
       requestAnimationFrame(loop);

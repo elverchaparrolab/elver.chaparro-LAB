@@ -49,10 +49,10 @@
   h1 em { color: var(--rojo); font-style: italic; font-weight: 700; }
   .lede { font-size: 17px; color: var(--gris); max-width: 72ch; }
 
-  /* Taller principal: controles a la izquierda, obra + escritura a la derecha */
+  /* Taller principal: controles a la izquierda, obra protagonista mucho más grande a la derecha */
   .lab {
     display: grid;
-    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+    grid-template-columns: minmax(340px, 0.72fr) minmax(0, 1.28fr);
     gap: 28px;
     padding: 22px 0 40px;
     align-items: start;
@@ -235,7 +235,7 @@
   .semilla { font-size: 13px; color: var(--gris); font-family: ui-monospace, monospace; }
   canvas {
     width: 100%;
-    max-height: 460px;
+    max-height: 76vh;
     object-fit: contain;
     height: auto;
     aspect-ratio: 1 / 1;
@@ -243,6 +243,33 @@
     background: #17181A;
     border: 1px solid var(--tinta);
     margin: 0 auto;
+  }
+  .lienzo-marco:fullscreen,
+  .lienzo-marco:-webkit-full-screen {
+    background: #0d0d0e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100vw;
+    height: 100vh;
+  }
+  .lienzo-marco:fullscreen canvas,
+  .lienzo-marco:-webkit-full-screen canvas {
+    width: auto;
+    height: 100vh;
+    max-width: 100vw;
+    max-height: 100vh;
+    border: 0;
+  }
+  .select-fmt {
+    min-height: 40px;
+    padding: 6px 10px;
+    font-family: inherit;
+    font-size: 13.5px;
+    border: 1px solid var(--tinta);
+    background: var(--papel);
+    color: var(--tinta);
+    cursor: pointer;
   }
   .lienzo-marco { position: relative; width: 100%; max-width: 100%; margin: 0 auto; }
   .lienzo-hud {
@@ -271,11 +298,6 @@
   }
   .lienzo-hud-bot { display: flex; justify-content: space-between; gap: 8px; font-size: 10px; color: rgba(244, 240, 234, 0.72); }
   canvas.campo-activo { cursor: crosshair; touch-action: none; }
-  @media (max-width: 520px) {
-    .lienzo-hud { padding: 8px 10px; font-size: 9.5px; letter-spacing: 0.06em; }
-    .lienzo-hud .hud-largo, .lienzo-hud-centro { display: none; }
-    .lienzo-hud-bot { font-size: 9px; }
-  }
   .btn-sec.activo { background: var(--rojo); color: #fff; border-color: var(--rojo); }
   .ficha-img { margin-top: 10px; font-size: 13.5px; color: var(--gris); }
   .visor-acciones { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -296,7 +318,7 @@
     border-top: 1px solid var(--filete);
     padding: 34px 0 56px;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 28px;
   }
   .critica h3 { font-family: "Alegreya", Georgia, serif; font-weight: 500; font-size: 22px; line-height: 1.15; margin-bottom: 8px; }
@@ -460,7 +482,7 @@
             <div class="lienzo-hud-centro" id="hud-centro">LO QUE RASPAS SE CIERRA, PERO NO DEL TODO</div>
             <div class="lienzo-hud-bot">
               <span id="hud-herramienta">HERRAMIENTA: RASPAR</span>
-              <span class="hud-largo">LA MEMORIA QUEDA EN ESTE NAVEGADOR</span>
+              <span>LA MEMORIA QUEDA EN ESTE NAVEGADOR</span>
             </div>
           </div>
         </div>
@@ -471,10 +493,17 @@
           <button type="button" class="btn btn-sec" id="btn-palimpsesto" aria-pressed="false">Palimpsesto vivo</button>
           <button type="button" class="btn btn-sec" id="btn-herramienta" style="display:none;">Cambiar a repintar</button>
           <button type="button" class="btn btn-sec" id="btn-olvidar" style="display:none;">Borrar memoria</button>
-          <button type="button" class="btn" id="descargar">Descargar PNG</button>
+          <button type="button" class="btn btn-sec" id="btn-pantalla">Pantalla completa</button>
+          <select class="select-fmt" id="formato-descarga" aria-label="Formato de descarga">
+            <option value="png">PNG</option>
+            <option value="jpg">JPG (alta calidad)</option>
+            <option value="tiff">TIFF (.tif)</option>
+            <option value="print">Impresión (2400px · 300 DPI)</option>
+          </select>
+          <button type="button" class="btn" id="descargar">Descargar</button>
           <button type="button" class="btn btn-sec" id="btn-grabar">Grabar video (.webm)</button>
         </div>
-        <p class="ficha-img" id="nota-palimpsesto" style="display:none;">Palimpsesto vivo: arrastra sobre la obra para raspar o repintar. La herida fresca se cierra en segundos, pero deja una cicatriz que no se borra y que se guarda solo en este navegador; al volver, encontrarás las marcas de tus visitas anteriores, incluso sobre obras nuevas. Las cicatrices más antiguas se vuelven difusas con cada visita, pero no desaparecen. Este modo dialoga con <a href="https://projekta2.com/consequence-field-irreversible-memory/" target="_blank" rel="noopener noreferrer"><em>Consequence Field — Irreversible Memory</em></a>, de PROJEKTA2; la mecánica y los textos son propios.</p>
+        <p class="ficha-img" id="nota-palimpsesto" style="display:none;">Palimpsesto vivo: arrastra sobre la obra para raspar o repintar. La herida fresca se cierra en segundos, pero deja una cicatriz que no se borra y que se guarda solo en este navegador; al volver, encontrarás las marcas de tus visitas anteriores, incluso sobre obras nuevas. Este modo dialoga con <a href="https://projekta2.com/consequence-field-irreversible-memory/" target="_blank" rel="noopener noreferrer"><em>Consequence Field — Irreversible Memory</em></a>, de PROJEKTA2; la mecánica y los textos son propios.</p>
 
         <div class="texto-gen-wrap" aria-label="Escritura creativa desde la imagen">
           <p class="texto-gen-titulo-sec">Escritura desde la imagen (poema, relato o cadáver exquisito)</p>
@@ -511,11 +540,7 @@
         <h3>3. Modelos neuronales reales y creación artística</h3>
         <p>En un modelo de difusión real, la imagen parte de ruido y se aclara paso a paso según las palabras que ingresas. Quien crea orienta ese proceso mediante prompts, guías, semillas o modelos afinados (<em>LoRA</em>), dentro de los sesgos propios de cada archivo de entrenamiento.</p>
         <p>Este lienzo funciona directo en tu navegador. Si quieres pasar a modelos abiertos de difusión (como <em>FLUX</em> o <em>Stable Diffusion</em>, en flujos de texto a imagen o <em>Img2Img</em> y con complementos como <em>ControlNet</em>), puedes descargarlos desde <a href="https://huggingface.co/models" target="_blank" rel="noopener noreferrer">Hugging Face</a> y correrlos en local con <code>Diffusers</code> o <code>ComfyUI</code>.</p>
-        <p><strong>Ejemplo de prompt:</strong> <em>“composición abstracta expresiva, formas orgánicas sinuosas, paleta cálida de ámbar y carmesí, textura de archivo”</em>.</p>
-      </div>
-      <div>
-        <h3>4. Memoria e irreversibilidad</h3>
-        <p>Bruno Latour llamó <em>iconoclash</em> al momento en que no sabemos si un gesto sobre una imagen la destruye o la crea. El modo Palimpsesto vivo pone a prueba esa duda: cada vez que raspas o repintas, la obra se recompone, pero no del todo; queda una cicatriz. Como en un palimpsesto, lo nuevo se escribe sobre lo anterior sin borrarlo por completo, y las marcas más antiguas se vuelven difusas sin desaparecer. Esa memoria vive solo en tu navegador: nadie más la ve y solo tú puedes borrarla.</p>
+        <p><strong>Ejemplo de prompt:</strong> <em>“expressive abstract composition, sinuous organic forms, warm amber and crimson palette, archival texture”</em>.</p>
       </div>
     </section>
   </main>
@@ -1570,11 +1595,86 @@
 
     btnIterar.addEventListener('click', () => { if (ultimoPrompt) ejecutar(ultimoPrompt, true, false); });
 
+    const formatoDescarga = document.getElementById('formato-descarga');
+    const btnPantalla = document.getElementById('btn-pantalla');
+    const lienzoMarco = document.getElementById('lienzo-marco');
+
+    btnPantalla.addEventListener('click', () => {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (lienzoMarco.requestFullscreen) lienzoMarco.requestFullscreen();
+    });
+    document.addEventListener('fullscreenchange', () => {
+      btnPantalla.textContent = document.fullscreenElement ? 'Salir pantalla completa' : 'Pantalla completa';
+    });
+
+    function crearTiffBlob(srcCanvas) {
+      const w = srcCanvas.width, h = srcCanvas.height;
+      const rgba = srcCanvas.getContext('2d').getImageData(0, 0, w, h).data;
+      const rgbLen = w * h * 3;
+      const ifdOffset = 8 + rgbLen;
+      const numTags = 10;
+      const extraOffset = ifdOffset + 2 + numTags * 12 + 4;
+      const buf = new ArrayBuffer(extraOffset + 22);
+      const dv = new DataView(buf);
+      const u8 = new Uint8Array(buf);
+      // Little-endian TIFF header ("II", 42, offset 8)
+      u8[0] = 73; u8[1] = 73; dv.setUint16(2, 42, true); dv.setUint32(4, 8, true);
+      for (let i = 0, j = 8; i < rgba.length; i += 4, j += 3) {
+        u8[j] = rgba[i]; u8[j + 1] = rgba[i + 1]; u8[j + 2] = rgba[i + 2];
+      }
+      let p = ifdOffset;
+      dv.setUint16(p, numTags, true); p += 2;
+      const tag = (id, type, count, val) => {
+        dv.setUint16(p, id, true); dv.setUint16(p + 2, type, true);
+        dv.setUint32(p + 4, count, true); dv.setUint32(p + 8, val, true); p += 12;
+      };
+      // Extra values: BitsPerSample (6 bytes) + XResolution (8 bytes) + YResolution (8 bytes)
+      dv.setUint16(extraOffset, 8, true); dv.setUint16(extraOffset + 2, 8, true); dv.setUint16(extraOffset + 4, 8, true);
+      dv.setUint32(extraOffset + 6, 300, true); dv.setUint32(extraOffset + 10, 1, true);
+      dv.setUint32(extraOffset + 14, 300, true); dv.setUint32(extraOffset + 18, 1, true);
+      tag(256, 4, 1, w);
+      tag(257, 4, 1, h);
+      tag(258, 3, 3, extraOffset);
+      tag(259, 3, 1, 1); // Uncompressed
+      tag(262, 3, 1, 2); // RGB
+      tag(273, 4, 1, 8); // StripOffsets
+      tag(277, 3, 1, 3); // SamplesPerPixel
+      tag(278, 4, 1, h); // RowsPerStrip
+      tag(279, 4, 1, rgbLen); // StripByteCounts
+      tag(282, 5, 1, extraOffset + 6); // XResolution 300 DPI
+      dv.setUint32(p, 0, true);
+      return new Blob([buf], { type: 'image/tiff' });
+    }
+
     btnDescargar.addEventListener('click', () => {
+      const fmt = formatoDescarga.value;
+      const base = 'atlas-iconoclash-' + formaActiva + '-' + ultimaSemilla;
       const a = document.createElement('a');
-      a.download = 'atlas-iconoclash-' + formaActiva + '-' + ultimaSemilla + '.png';
-      a.href = canvas.toDataURL('image/png');
-      a.click();
+      if (fmt === 'jpg') {
+        a.download = base + '.jpg';
+        a.href = canvas.toDataURL('image/jpeg', 0.94);
+        a.click();
+      } else if (fmt === 'tiff') {
+        const url = URL.createObjectURL(crearTiffBlob(canvas));
+        a.download = base + '.tif';
+        a.href = url;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      } else if (fmt === 'print') {
+        const hi = document.createElement('canvas');
+        hi.width = 2400; hi.height = 2400;
+        const hctx = hi.getContext('2d');
+        hctx.imageSmoothingEnabled = true;
+        hctx.imageSmoothingQuality = 'high';
+        hctx.drawImage(canvas, 0, 0, 2400, 2400);
+        a.download = base + '-impresion-2400px.png';
+        a.href = hi.toDataURL('image/png');
+        a.click();
+      } else {
+        a.download = base + '.png';
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+      }
     });
 
     // Audio reactivo + editor de sonido + video .webm
@@ -1904,8 +2004,6 @@
     let guardadoPendiente = null;
     let ultimoInputMs = 0;
     let trazando = false;
-    let ultimoCuadroMs = 0;
-    const movimientoReducido = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
 
     function leerMemoria() {
       try { return JSON.parse(localStorage.getItem(CLAVE_PALIMPSESTO)) || {}; } catch (e) { return {}; }
@@ -1947,9 +2045,9 @@
     }
 
     function actualizarHudPalimpsesto() {
-      hudCapas.innerHTML = 'GESTOS<span class="hud-largo"> INSCRITOS</span>: ' + gestosCount;
+      hudCapas.textContent = 'GESTOS INSCRITOS: ' + gestosCount;
       hudVisitas.textContent = 'VISITA ' + Math.max(1, visitasCount);
-      hudHerramienta.innerHTML = '<span class="hud-largo">HERRAMIENTA: </span>' + (herramienta === 'raspar' ? 'RASPAR' : 'REPINTAR');
+      hudHerramienta.textContent = herramienta === 'raspar' ? 'HERRAMIENTA: RASPAR' : 'HERRAMIENTA: REPINTAR';
     }
 
     function colorPigmento(alfa) {
@@ -1959,20 +2057,8 @@
       return `hsla(${(tono + 360) % 360}, ${Math.min(100, sat + 8)}%, ${Math.round(48 + Math.random() * 18)}%, ${alfa})`;
     }
 
-    // Luminancia de la obra base en un punto (0 oscuro, 1 claro)
-    function luminanciaBase(x, y) {
-      try {
-        const d = campoBaseCtx.getImageData(Math.max(0, Math.min(canvas.width - 1, x | 0)), Math.max(0, Math.min(canvas.height - 1, y | 0)), 1, 1).data;
-        return (0.2126 * d[0] + 0.7152 * d[1] + 0.0722 * d[2]) / 255;
-      } catch (e) { return 0.4; }
-    }
-
     // Un gesto entre dos puntos: varias líneas paralelas, como una espátula o un pincel seco
     function inscribirGesto(a, b, fuerza) {
-      // El raspado contrasta con lo que hay debajo: surco claro en zonas oscuras, oscuro en zonas claras
-      const claro = luminanciaBase((a.x + b.x) / 2, (a.y + b.y) / 2) > 0.62;
-      const rgbRaspado = claro ? '24, 18, 15' : '237, 230, 218';
-      const rgbSurco = claro ? '250, 246, 238' : '14, 12, 10';
       const dx = b.x - a.x, dy = b.y - a.y;
       const largo = Math.hypot(dx, dy) || 1;
       const nx = -dy / largo, ny = dx / largo;
@@ -1986,21 +2072,21 @@
         heridaCtx.lineCap = 'round';
         heridaCtx.lineWidth = grosor;
         heridaCtx.strokeStyle = herramienta === 'raspar'
-          ? `rgba(${rgbRaspado}, ${0.55 + Math.random() * 0.35})`
+          ? `rgba(237, 230, 218, ${0.55 + Math.random() * 0.35})`
           : colorPigmento(0.5 + Math.random() * 0.4);
         heridaCtx.beginPath(); heridaCtx.moveTo(x1, y1); heridaCtx.lineTo(x2, y2); heridaCtx.stroke();
         // Cicatriz: tenue, pero permanente; repetir el gesto la profundiza
         cicatrizCtx.lineCap = 'round';
         cicatrizCtx.lineWidth = grosor * 0.8;
         cicatrizCtx.strokeStyle = herramienta === 'raspar'
-          ? `rgba(${rgbRaspado}, ${0.11 + Math.random() * 0.06})`
+          ? `rgba(237, 230, 218, ${0.11 + Math.random() * 0.06})`
           : colorPigmento(0.10 + Math.random() * 0.06);
         cicatrizCtx.beginPath(); cicatrizCtx.moveTo(x1, y1); cicatrizCtx.lineTo(x2, y2); cicatrizCtx.stroke();
       }
       if (herramienta === 'raspar') {
         // Surco oscuro en el borde del raspado
         cicatrizCtx.lineWidth = 1;
-        cicatrizCtx.strokeStyle = `rgba(${rgbSurco}, 0.20)`;
+        cicatrizCtx.strokeStyle = 'rgba(14, 12, 10, 0.20)';
         cicatrizCtx.beginPath();
         cicatrizCtx.moveTo(a.x + nx * ancho * 0.55, a.y + ny * ancho * 0.55);
         cicatrizCtx.lineTo(b.x + nx * ancho * 0.55, b.y + ny * ancho * 0.55);
@@ -2011,15 +2097,11 @@
     function buclePalimpsesto(ahora) {
       if (!palimpsestoActivo) return;
       palimpsestoRaf = requestAnimationFrame(buclePalimpsesto);
-      // 30 cuadros por segundo bastan y ahorran batería
-      if (ahora - ultimoCuadroMs < 32) return;
-      ultimoCuadroMs = ahora;
       const W = canvas.width, H = canvas.height;
       const t = ahora / 1000;
-      // Respiración: en reposo la lámina ondula más; mientras alguien la toca, se contiene.
-      // Si la persona pidió reducir el movimiento en su sistema, la lámina queda quieta.
+      // Respiración: en reposo la lámina ondula más; mientras alguien la toca, se contiene
       const reposo = Math.min(1, (ahora - ultimoInputMs) / 4000);
-      const amp = movimientoReducido.matches ? 0 : 0.6 + reposo * 2.4;
+      const amp = 0.6 + reposo * 2.4;
       const franjas = 40, alto = H / franjas;
       ctx.save();
       ctx.globalCompositeOperation = 'source-over';
@@ -2036,7 +2118,7 @@
       // La herida se cierra poco a poco; la cicatriz no
       heridaCtx.save();
       heridaCtx.globalCompositeOperation = 'destination-out';
-      heridaCtx.fillStyle = 'rgba(0, 0, 0, 0.035)';
+      heridaCtx.fillStyle = 'rgba(0, 0, 0, 0.018)';
       heridaCtx.fillRect(0, 0, W, H);
       heridaCtx.restore();
       if (reposo >= 1 && !trazando) hudCentro.style.opacity = '1';
