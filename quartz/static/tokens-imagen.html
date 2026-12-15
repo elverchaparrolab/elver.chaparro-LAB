@@ -669,33 +669,176 @@
       ctx.closePath();
     }
 
-    // Miles de siluetas procedurales (armónicos de Fourier / biología / totémicas / Rorschach / anatómicas / arquitectónicas)
+    // Miles de siluetas procedurales (>10 000 combinaciones paramétricas): humanas, arquitectónicas, naturaleza, objetos cotidianos y biomórficas
     function trazarSiluetaProcedural(cx, cy, radioBase, rand, tokId) {
-      const k1 = 1 + Math.floor(rand() * 7);
-      const k2 = 2 + Math.floor(rand() * 11);
-      const a1 = 0.15 + rand() * 0.48;
-      const a2 = 0.08 + rand() * 0.35;
-      const fase1 = rand() * Math.PI * 2;
-      const fase2 = rand() * Math.PI * 2;
-      const simetria = (tokId + Math.floor(rand() * 3)) % 3 === 0;
-      const elongX = 0.55 + rand() * 0.95;
-      const elongY = 0.55 + rand() * 0.95;
-      const pasos = 36;
-      const pts = [];
-      for (let i = 0; i < pasos; i++) {
-        const theta = (Math.PI * 2 / pasos) * i;
-        const angSim = simetria ? Math.abs(Math.sin(theta)) : theta;
-        const mod = 1 + a1 * Math.cos(k1 * angSim + fase1) + a2 * Math.sin(k2 * angSim + fase2);
-        const r = Math.max(radioBase * 0.22, radioBase * mod);
-        pts.push({ x: cx + Math.cos(theta) * r * elongX, y: cy + Math.sin(theta) * r * elongY });
+      const familia = (tokId + Math.floor(rand() * 5)) % 5;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate((rand() - 0.5) * (familia === 1 ? 0.18 : 0.9));
+
+      if (familia === 0) {
+        // 1. Silueta humana en movimiento o gesto (cabeza, torso, brazos y piernas parametrizados)
+        const h = radioBase * (1.2 + rand() * 0.6);
+        const incl = (rand() - 0.5) * 0.35;
+        const brazoIzq = -Math.PI * (0.2 + rand() * 0.8);
+        const brazoDer = -Math.PI * (0.05 + rand() * 0.7);
+        const paso = 0.25 + rand() * 0.55;
+        ctx.beginPath();
+        ctx.arc(incl * h * 0.2, -h * 0.58, h * 0.14, 0, Math.PI * 2);
+        ctx.moveTo(incl * h * 0.1, -h * 0.42);
+        ctx.lineTo(0, h * 0.08);
+        ctx.lineTo(-h * paso * 0.7, h * 0.68);
+        ctx.moveTo(0, h * 0.08);
+        ctx.lineTo(h * paso * 0.7, h * 0.68);
+        ctx.moveTo(incl * h * 0.08, -h * 0.34);
+        ctx.lineTo(Math.cos(brazoIzq) * h * 0.52, -h * 0.34 + Math.sin(brazoIzq) * h * 0.45);
+        ctx.moveTo(incl * h * 0.08, -h * 0.34);
+        ctx.lineTo(Math.cos(brazoDer) * h * 0.52, -h * 0.34 + Math.sin(brazoDer) * h * 0.45);
+        ctx.lineWidth = Math.max(6, h * 0.16);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = ctx.fillStyle;
+        ctx.stroke();
+      } else if (familia === 1) {
+        // 2. Silueta arquitectónica (torres escalonadas, cúpulas, techos a dos aguas, puentes)
+        const w = radioBase * (1.1 + rand() * 0.9);
+        const h = radioBase * (1.1 + rand() * 0.9);
+        const tipoArq = Math.floor(rand() * 3);
+        ctx.beginPath();
+        if (tipoArq === 0) {
+          // Cúpula o arco monumental
+          ctx.moveTo(-w * 0.5, h * 0.5);
+          ctx.lineTo(-w * 0.5, -h * 0.1);
+          ctx.arc(0, -h * 0.1, w * 0.5, Math.PI, 0);
+          ctx.lineTo(w * 0.5, h * 0.5);
+          ctx.closePath();
+        } else if (tipoArq === 1) {
+          // Edificio escalonado / torre brutalista
+          const escalones = 2 + Math.floor(rand() * 4);
+          ctx.moveTo(-w * 0.5, h * 0.5);
+          for (let e = 0; e < escalones; e++) {
+            const ew = w * (0.5 - (e / escalones) * 0.35);
+            const ey = h * 0.5 - ((e + 1) / escalones) * h;
+            ctx.lineTo(-ew, ey);
+            ctx.lineTo(ew, ey);
+          }
+          ctx.lineTo(w * 0.5, h * 0.5);
+          ctx.closePath();
+        } else {
+          // Tejados / horizonte urbano
+          ctx.moveTo(-w * 0.6, h * 0.45);
+          ctx.lineTo(-w * 0.6, -h * 0.1);
+          ctx.lineTo(-w * 0.25, -h * (0.3 + rand() * 0.3));
+          ctx.lineTo(0, -h * 0.05);
+          ctx.lineTo(w * 0.3, -h * (0.35 + rand() * 0.3));
+          ctx.lineTo(w * 0.6, -h * 0.05);
+          ctx.lineTo(w * 0.6, h * 0.45);
+          ctx.closePath();
+        }
+      } else if (familia === 2) {
+        // 3. Naturaleza y fauna (ramificaciones de árbol/coral, ave en vuelo, cordillera)
+        const tipoNat = Math.floor(rand() * 3);
+        if (tipoNat === 0) {
+          // Ave en vuelo
+          const enverg = radioBase * (1.2 + rand() * 0.6);
+          const curva = radioBase * (0.3 + rand() * 0.4);
+          ctx.beginPath();
+          ctx.moveTo(-enverg, curva * 0.3);
+          ctx.quadraticCurveTo(-enverg * 0.45, -curva, 0, 0);
+          ctx.quadraticCurveTo(enverg * 0.45, -curva, enverg, curva * 0.3);
+          ctx.quadraticCurveTo(enverg * 0.4, -curva * 0.35, 0, curva * 0.25);
+          ctx.quadraticCurveTo(-enverg * 0.4, -curva * 0.35, -enverg, curva * 0.3);
+          ctx.closePath();
+        } else if (tipoNat === 1) {
+          // Árbol / coral ramificado
+          const ramas = 4 + Math.floor(rand() * 5);
+          ctx.beginPath();
+          for (let r = 0; r < ramas; r++) {
+            const ang = -Math.PI * 0.5 + (r - (ramas - 1) / 2) * (0.28 + rand() * 0.15);
+            const len = radioBase * (0.7 + rand() * 0.7);
+            ctx.moveTo(0, radioBase * 0.5);
+            ctx.quadraticCurveTo(Math.cos(ang) * len * 0.4, 0, Math.cos(ang) * len, Math.sin(ang) * len);
+          }
+          ctx.lineWidth = Math.max(4, radioBase * 0.08);
+          ctx.lineCap = 'round';
+          ctx.strokeStyle = ctx.fillStyle;
+          ctx.stroke();
+        } else {
+          // Cordillera / perfil montañoso
+          const picos = 3 + Math.floor(rand() * 4);
+          ctx.beginPath();
+          ctx.moveTo(-radioBase, radioBase * 0.45);
+          for (let p = 0; p < picos; p++) {
+            const px = -radioBase + ((p + 0.5) / picos) * radioBase * 2;
+            const py = -radioBase * (0.2 + rand() * 0.7);
+            ctx.lineTo(px, py);
+          }
+          ctx.lineTo(radioBase, radioBase * 0.45);
+          ctx.closePath();
+        }
+      } else if (familia === 3) {
+        // 4. Objetos cotidianos (ánfora/vasija, silla, escalera, lámpara)
+        const tipoObj = Math.floor(rand() * 3);
+        const h = radioBase * (1.0 + rand() * 0.5);
+        const w = radioBase * (0.55 + rand() * 0.45);
+        if (tipoObj === 0) {
+          // Vasija / ánfora por perfil Bézier simétrico
+          ctx.beginPath();
+          ctx.moveTo(-w * 0.35, -h * 0.6);
+          ctx.bezierCurveTo(-w * 0.9, -h * 0.1, -w * 0.75, h * 0.45, -w * 0.3, h * 0.6);
+          ctx.lineTo(w * 0.3, h * 0.6);
+          ctx.bezierCurveTo(w * 0.75, h * 0.45, w * 0.9, -h * 0.1, w * 0.35, -h * 0.6);
+          ctx.closePath();
+        } else if (tipoObj === 1) {
+          // Silla / objeto doméstico
+          ctx.beginPath();
+          ctx.moveTo(-w * 0.45, -h * 0.65);
+          ctx.lineTo(-w * 0.45, h * 0.65);
+          ctx.moveTo(-w * 0.45, h * 0.05);
+          ctx.lineTo(w * 0.45, h * 0.05);
+          ctx.lineTo(w * 0.45, h * 0.65);
+          ctx.lineWidth = Math.max(5, w * 0.14);
+          ctx.lineCap = 'square';
+          ctx.strokeStyle = ctx.fillStyle;
+          ctx.stroke();
+        } else {
+          // Escalera de mano
+          const peldanos = 4 + Math.floor(rand() * 4);
+          ctx.beginPath();
+          ctx.moveTo(-w * 0.35, -h * 0.65); ctx.lineTo(-w * 0.45, h * 0.65);
+          ctx.moveTo(w * 0.35, -h * 0.65); ctx.lineTo(w * 0.45, h * 0.65);
+          for (let k = 0; k < peldanos; k++) {
+            const py = -h * 0.45 + (k / (peldanos - 1)) * h * 0.9;
+            ctx.moveTo(-w * 0.38, py); ctx.lineTo(w * 0.38, py);
+          }
+          ctx.lineWidth = Math.max(4, w * 0.09);
+          ctx.strokeStyle = ctx.fillStyle;
+          ctx.stroke();
+        }
+      } else {
+        // 5. Siluetas biomórficas / Rorschach por armónicos de Fourier
+        const k1 = 1 + Math.floor(rand() * 7), k2 = 2 + Math.floor(rand() * 11);
+        const a1 = 0.15 + rand() * 0.48, a2 = 0.08 + rand() * 0.35;
+        const fase1 = rand() * Math.PI * 2, fase2 = rand() * Math.PI * 2;
+        const simetria = (tokId + Math.floor(rand() * 3)) % 2 === 0;
+        const elongX = 0.55 + rand() * 0.95, elongY = 0.55 + rand() * 0.95;
+        const pasos = 36, pts = [];
+        for (let i = 0; i < pasos; i++) {
+          const theta = (Math.PI * 2 / pasos) * i;
+          const angSim = simetria ? Math.abs(Math.sin(theta)) : theta;
+          const mod = 1 + a1 * Math.cos(k1 * angSim + fase1) + a2 * Math.sin(k2 * angSim + fase2);
+          const r = Math.max(radioBase * 0.22, radioBase * mod);
+          pts.push({ x: Math.cos(theta) * r * elongX, y: Math.sin(theta) * r * elongY });
+        }
+        ctx.beginPath();
+        ctx.moveTo((pts[pts.length - 1].x + pts[0].x) / 2, (pts[pts.length - 1].y + pts[0].y) / 2);
+        for (let i = 0; i < pts.length; i++) {
+          const p = pts[i], next = pts[(i + 1) % pts.length];
+          ctx.quadraticCurveTo(p.x, p.y, (p.x + next.x) / 2, (p.y + next.y) / 2);
+        }
+        ctx.closePath();
       }
-      ctx.beginPath();
-      ctx.moveTo((pts[pts.length - 1].x + pts[0].x) / 2, (pts[pts.length - 1].y + pts[0].y) / 2);
-      for (let i = 0; i < pts.length; i++) {
-        const p = pts[i], next = pts[(i + 1) % pts.length];
-        ctx.quadraticCurveTo(p.x, p.y, (p.x + next.x) / 2, (p.y + next.y) / 2);
-      }
-      ctx.closePath();
+      ctx.restore();
     }
 
     // Repertorio geométrico multidisciplinar (Bauhaus, Brutalismo, Biología, Arquitectura, Electrónica, líneas punteadas/paralelas/perpendiculares, figuras puras)
@@ -828,6 +971,140 @@
       }
     }
 
+    // Motor gestual (De Kooning / Pollock + texturas naturales de pasto, urbanas de asfalto/muro, liso/rugoso/transparente)
+    function dibujarGestualDeKooningPollock(W, H, tokens, rand, temp, sat, dens) {
+      const escala = Math.max(0.3, dens / 100);
+      // 1. Zonas lisas y transparentes (veladuras base)
+      const numVeladuras = Math.max(2, Math.round(4 * escala));
+      for (let i = 0; i < numVeladuras; i++) {
+        const tok = tokens[i % tokens.length];
+        ctx.save();
+        ctx.filter = `blur(${Math.round(18 + rand() * 28)}px)`;
+        ctx.globalCompositeOperation = rand() > 0.5 ? 'screen' : 'source-over';
+        ctx.fillStyle = colorCromatico(rand, temp, sat, 0.14 + rand() * 0.22, tok.id + i * 13);
+        trazarManchaOrganica(rand() * W, rand() * H, 110 + rand() * 220, 80 + rand() * 180, 8, rand);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 2. Texturas naturales irregulares (pasto / fibras orgánicas en matas)
+      const matas = Math.max(3, Math.round(10 * escala));
+      for (let m = 0; m < matas; m++) {
+        const tok = tokens[m % tokens.length];
+        const mx = rand() * W, my = rand() * H;
+        const radioMata = 50 + rand() * 140;
+        const hebras = Math.round(18 + rand() * 28);
+        ctx.save();
+        ctx.filter = 'none';
+        ctx.globalCompositeOperation = rand() > 0.5 ? 'multiply' : 'source-over';
+        for (let h = 0; h < hebras; h++) {
+          const hx = mx + (rand() - 0.5) * radioMata;
+          const hy = my + (rand() - 0.5) * radioMata;
+          const len = 8 + rand() * 34;
+          const ang = -Math.PI * 0.5 + (rand() - 0.5) * 1.6;
+          ctx.strokeStyle = colorCromatico(rand, temp, sat, 0.28 + rand() * 0.52, tok.id + h * 5);
+          ctx.lineWidth = 0.7 + rand() * 2.2;
+          ctx.beginPath();
+          ctx.moveTo(hx, hy);
+          ctx.quadraticCurveTo(hx + Math.cos(ang + 0.3) * len * 0.5, hy + Math.sin(ang + 0.3) * len * 0.5, hx + Math.cos(ang) * len, hy + Math.sin(ang) * len);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // 3. Texturas urbanas rugosas (asfalto, muro raspado, brocha seca interrumpida)
+      const raspados = Math.max(4, Math.round(14 * escala));
+      for (let r = 0; r < raspados; r++) {
+        const tok = tokens[r % tokens.length];
+        ctx.save();
+        ctx.filter = 'none';
+        ctx.globalCompositeOperation = rand() > 0.45 ? 'overlay' : 'source-over';
+        const rx = rand() * W, ry = rand() * H;
+        const ang = (rand() - 0.5) * Math.PI;
+        const ancho = 40 + rand() * 180;
+        const pasosSecos = 10 + Math.floor(rand() * 14);
+        for (let s = 0; s < pasosSecos; s++) {
+          const off = (s - pasosSecos / 2) * (1.8 + rand() * 3.5);
+          ctx.strokeStyle = colorCromatico(rand, temp, sat, 0.22 + rand() * 0.58, tok.id + s * 11);
+          ctx.lineWidth = 0.8 + rand() * 3.2;
+          ctx.setLineDash([2 + Math.round(rand() * 14), 2 + Math.round(rand() * 9), 1 + Math.round(rand() * 5)]);
+          ctx.beginPath();
+          ctx.moveTo(rx - Math.cos(ang) * ancho * 0.5 + off, ry - Math.sin(ang) * ancho * 0.5 + off);
+          ctx.lineTo(rx + Math.cos(ang) * ancho * 0.5 + off + (rand() - 0.5) * 18, ry + Math.sin(ang) * ancho * 0.5 + off + (rand() - 0.5) * 18);
+          ctx.stroke();
+        }
+        // Micro-grava urbana / porosidad
+        ctx.setLineDash([]);
+        ctx.fillStyle = colorCromatico(rand, temp, sat, 0.35 + rand() * 0.45, tok.id + 77);
+        for (let g = 0; g < 18; g++) {
+          ctx.fillRect(rx + (rand() - 0.5) * 130, ry + (rand() - 0.5) * 130, 1 + rand() * 3.5, 1 + rand() * 3.5);
+        }
+        ctx.restore();
+      }
+
+      // 4. Empaste gestual y barrido de espátula (Willem de Kooning)
+      const brochazos = Math.max(3, Math.round((7 + temp * 8) * escala));
+      for (let b = 0; b < brochazos; b++) {
+        const tok = tokens[b % tokens.length];
+        ctx.save();
+        ctx.filter = rand() > 0.65 ? 'blur(1.2px)' : 'none';
+        ctx.globalCompositeOperation = rand() > 0.35 ? 'source-over' : 'overlay';
+        let px = rand() * W, py = rand() * H;
+        const cerdas = 6 + Math.floor(rand() * 9);
+        const segs = 3 + Math.floor(rand() * 4);
+        const puntos = [[px, py]];
+        for (let s = 0; s < segs; s++) {
+          px += (rand() - 0.5) * 260;
+          py += (rand() - 0.5) * 260;
+          puntos.push([px, py]);
+        }
+        for (let c = 0; c < cerdas; c++) {
+          const off = (c - cerdas / 2) * (2.2 + rand() * 4.2);
+          ctx.strokeStyle = colorCromatico(rand, temp, sat, 0.26 + rand() * 0.68, tok.id + c * 9);
+          ctx.lineWidth = 1.5 + rand() * 9.5;
+          ctx.lineCap = rand() > 0.5 ? 'butt' : 'round';
+          ctx.beginPath();
+          ctx.moveTo(puntos[0][0] + off, puntos[0][1] + off);
+          for (let s = 1; s < puntos.length; s++) {
+            ctx.lineTo(puntos[s][0] + off + (rand() - 0.5) * 12, puntos[s][1] + off + (rand() - 0.5) * 12);
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // 5. Action dripping, hilos erráticos y salpicaduras (Jackson Pollock)
+      const hilos = Math.max(3, Math.round((8 + temp * 12) * escala));
+      for (let d = 0; d < hilos; d++) {
+        const tok = tokens[d % tokens.length];
+        ctx.save();
+        ctx.filter = 'none';
+        ctx.globalCompositeOperation = rand() > 0.3 ? 'source-over' : 'screen';
+        let dx = rand() * W, dy = rand() * H;
+        const tramos = 12 + Math.floor(rand() * 18);
+        const colDrip = colorCromatico(rand, temp, sat, 0.55 + rand() * 0.42, tok.id + d * 23);
+        ctx.strokeStyle = colDrip;
+        ctx.fillStyle = colDrip;
+        for (let t = 0; t < tramos; t++) {
+          const nx = dx + (rand() - 0.5) * 150;
+          const ny = dy + (rand() - 0.5) * 150;
+          ctx.lineWidth = 0.6 + rand() * 5.2;
+          ctx.beginPath();
+          ctx.moveTo(dx, dy);
+          ctx.quadraticCurveTo((dx + nx) / 2 + (rand() - 0.5) * 45, (dy + ny) / 2 + (rand() - 0.5) * 45, nx, ny);
+          ctx.stroke();
+          // Gota acumulada en el giro
+          if (rand() > 0.62) {
+            ctx.beginPath();
+            ctx.arc(nx, ny, 1.5 + rand() * 6.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          dx = nx; dy = ny;
+        }
+        ctx.restore();
+      }
+    }
+
     function dibujar(tokens, seed, promptTexto) {
       const rand = crearPRNG(seed);
       const W = canvas.width, H = canvas.height;
@@ -891,10 +1168,7 @@
             trazarSiluetaProcedural(rand() * W, rand() * H, 45 + rand() * 115, rand, tok.id + i);
             ctx.fill();
           } else {
-            ctx.filter = `blur(${(0.8 + rand() * 2).toFixed(1)}px)`;
-            ctx.strokeStyle = colorCromatico(rand, temp, sat, 0.45 + rand() * 0.45, tok.id + i * 7);
-            ctx.lineWidth = 3 + rand() * 12; ctx.lineCap = 'round';
-            ctx.beginPath(); ctx.moveTo(rand() * W, rand() * H); ctx.quadraticCurveTo(rand() * W, rand() * H, rand() * W, rand() * H); ctx.stroke();
+            dibujarGestualDeKooningPollock(W, H, [tok], rand, temp, sat, 22);
           }
         }
       } else if (formaActiva === 'figuras') {
@@ -951,33 +1225,7 @@
       } else if (formaActiva === 'geometrica') {
         dibujarGeometriaMultidisciplinar(W, H, tokens, rand, temp, sat, dens);
       } else {
-        for (let i = 0; i < intensidadCapas; i++) {
-          const tok = tokens[i % tokens.length];
-          ctx.filter = `blur(${Math.round(14 + rand() * 24)}px)`;
-          ctx.globalCompositeOperation = rand() > 0.5 ? 'screen' : 'source-over';
-          ctx.fillStyle = colorCromatico(rand, temp, sat, 0.25 + rand() * 0.35, tok.id);
-          trazarManchaOrganica(rand() * W, rand() * H, 100 + rand() * 190, 70 + rand() * 160, 7, rand);
-          ctx.fill();
-        }
-        for (let t = 0; t < Math.round(8 + temp * 14); t++) {
-          const tok = tokens[t % tokens.length];
-          ctx.filter = `blur(${(0.8 + rand() * 2.5).toFixed(1)}px)`;
-          ctx.globalCompositeOperation = rand() > 0.4 ? 'source-over' : 'overlay';
-          const x0 = rand() * W, y0 = rand() * H, x1 = rand() * W, y1 = rand() * H, x2 = rand() * W, y2 = rand() * H;
-          const cerdas = 4 + Math.floor(rand() * 5);
-          for (let c = 0; c < cerdas; c++) {
-            const off = (c - cerdas / 2) * (3 + rand() * 5);
-            ctx.strokeStyle = colorCromatico(rand, temp, sat, 0.35 + rand() * 0.5, tok.id + c * 7);
-            ctx.lineWidth = 2 + rand() * 10; ctx.lineCap = 'round';
-            ctx.beginPath(); ctx.moveTo(x0 + off, y0 + off); ctx.quadraticCurveTo(x1 + off * 1.3, y1 - off, x2 + off, y2 + off); ctx.stroke();
-          }
-          if (rand() > 0.45) {
-            ctx.fillStyle = colorCromatico(rand, temp, sat, 0.5 + rand() * 0.4, tok.id + 50);
-            for (let p = 0; p < 6; p++) {
-              ctx.beginPath(); ctx.arc(x1 + (rand() - 0.5) * 90, y1 + (rand() - 0.5) * 90, 1.2 + rand() * 4.5, 0, Math.PI * 2); ctx.fill();
-            }
-          }
-        }
+        dibujarGestualDeKooningPollock(W, H, tokens, rand, temp, sat, dens);
       }
 
       ctx.filter = 'none';
