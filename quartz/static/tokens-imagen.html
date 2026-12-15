@@ -1603,27 +1603,117 @@
           ctx.fill();
         }
       } else if (formaActiva === 'geometrica') {
-        // Abstracción geométrica pictórica: planos superpuestos con bordes ligeramente suaves y traslúcidos
-        for (let i = 0; i < intensidadCapas + 4; i++) {
+        // Repertorio geométrico completo y predictivo: puntos, líneas, rectas, triángulos, círculos, elipses, cuadriláteros, polígonos, estrellas y espirales
+        const pasosGeo = intensidadCapas + 10;
+        let prevX = W * 0.5, prevY = H * 0.5;
+        for (let i = 0; i < pasosGeo; i++) {
           const tok = tokens[i % tokens.length];
+          const tipo = (tok.id + i) % 8; // secuencia predictiva guiada por el token
           ctx.save();
-          ctx.filter = `blur(${Math.round(3 + rand() * 9)}px)`;
-          ctx.globalCompositeOperation = rand() > 0.5 ? 'overlay' : 'source-over';
-          ctx.fillStyle = colorCromatico(rand, temp, sat, 0.32 + rand() * 0.46, tok.id + i * 29);
+          ctx.filter = `blur(${(1 + rand() * 5).toFixed(1)}px)`;
+          ctx.globalCompositeOperation = rand() > 0.45 ? 'overlay' : (rand() > 0.5 ? 'screen' : 'source-over');
+          const fillC = colorCromatico(rand, temp, sat, 0.28 + rand() * 0.44, tok.id + i * 29);
+          const strokeC = colorCromatico(rand, temp, sat, 0.55 + rand() * 0.35, tok.id + i * 43);
+          ctx.fillStyle = fillC;
+          ctx.strokeStyle = strokeC;
+          ctx.lineWidth = 1.5 + rand() * 4.5;
+
           const cx = rand() * W;
           const cy = rand() * H;
-          const pw = 90 + rand() * 280;
-          const ph = 90 + rand() * 280;
-          ctx.translate(cx, cy);
-          ctx.rotate((rand() - 0.5) * (0.18 + temp * 0.4));
-          // Polígono de 4 lados ligeramente irregular como pincelada plana
-          ctx.beginPath();
-          ctx.moveTo(-pw / 2 + (rand() - 0.5) * 14, -ph / 2 + (rand() - 0.5) * 14);
-          ctx.lineTo(pw / 2 + (rand() - 0.5) * 14, -ph / 2 + (rand() - 0.5) * 14);
-          ctx.lineTo(pw / 2 + (rand() - 0.5) * 14, ph / 2 + (rand() - 0.5) * 14);
-          ctx.lineTo(-pw / 2 + (rand() - 0.5) * 14, ph / 2 + (rand() - 0.5) * 14);
-          ctx.closePath();
-          ctx.fill();
+          const rad = 45 + rand() * (145 + temp * 80);
+
+          if (tipo === 0) {
+            // Puntos y constelación conectada al nodo anterior
+            ctx.beginPath();
+            ctx.moveTo(prevX, prevY);
+            ctx.lineTo(cx, cy);
+            ctx.stroke();
+            for (let p = 0; p < 5; p++) {
+              ctx.beginPath();
+              ctx.arc(cx + (rand() - 0.5) * 90, cy + (rand() - 0.5) * 90, 3 + rand() * 9, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          } else if (tipo === 1) {
+            // Líneas y rectas secantes / paralelas
+            const ang = ((tok.id % 12) / 12) * Math.PI + (rand() - 0.5) * temp * 0.6;
+            const dx = Math.cos(ang) * W, dy = Math.sin(ang) * W;
+            for (let l = -1; l <= 1; l++) {
+              ctx.beginPath();
+              ctx.moveTo(cx - dx + l * 22, cy - dy + l * 22);
+              ctx.lineTo(cx + dx + l * 22, cy + dy + l * 22);
+              ctx.stroke();
+            }
+          } else if (tipo === 2) {
+            // Círculos, elipses y arcos concéntricos
+            ctx.beginPath();
+            ctx.ellipse(cx, cy, rad, rad * (0.55 + rand() * 0.55), rand() * Math.PI, 0, Math.PI * 2);
+            if (rand() > 0.35) ctx.fill();
+            ctx.beginPath();
+            ctx.arc(cx, cy, rad * 0.7, 0, Math.PI * (0.8 + rand() * 1.2));
+            ctx.stroke();
+          } else if (tipo === 3) {
+            // Triángulos (equiláteros, rectángulos o escalenos)
+            ctx.translate(cx, cy);
+            ctx.rotate(rand() * Math.PI * 2);
+            ctx.beginPath();
+            ctx.moveTo(0, -rad);
+            ctx.lineTo(rad * (0.6 + rand() * 0.6), rad * 0.75);
+            ctx.lineTo(-rad * (0.6 + rand() * 0.6), rad * 0.75);
+            ctx.closePath();
+            ctx.fill();
+            if (rand() > 0.4) ctx.stroke();
+          } else if (tipo === 4) {
+            // Cuadriláteros (cuadrado, rectángulo, rombo o trapecio)
+            ctx.translate(cx, cy);
+            ctx.rotate((rand() - 0.5) * (0.25 + temp * 0.8));
+            const pw = 70 + rand() * 210, ph = 70 + rand() * 210;
+            const sesgo = (rand() - 0.5) * 45;
+            ctx.beginPath();
+            ctx.moveTo(-pw / 2 + sesgo, -ph / 2);
+            ctx.lineTo(pw / 2, -ph / 2);
+            ctx.lineTo(pw / 2 - sesgo, ph / 2);
+            ctx.lineTo(-pw / 2, ph / 2);
+            ctx.closePath();
+            ctx.fill();
+          } else if (tipo === 5) {
+            // Polígonos regulares de 5 a 8 lados (pentágono, hexágono, octágono)
+            const lados = 5 + (tok.id % 4);
+            ctx.translate(cx, cy);
+            ctx.rotate(rand() * Math.PI);
+            ctx.beginPath();
+            for (let v = 0; v < lados; v++) {
+              const a = (Math.PI * 2 / lados) * v;
+              const px = Math.cos(a) * rad, py = Math.sin(a) * rad;
+              if (v === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+            ctx.fill();
+            if (rand() > 0.5) ctx.stroke();
+          } else if (tipo === 6) {
+            // Estrellas geométricas
+            const puntas = 5 + (tok.id % 4);
+            ctx.translate(cx, cy);
+            ctx.rotate(rand() * Math.PI);
+            ctx.beginPath();
+            for (let v = 0; v < puntas * 2; v++) {
+              const a = (Math.PI / puntas) * v;
+              const rEst = v % 2 === 0 ? rad : rad * 0.42;
+              const px = Math.cos(a) * rEst, py = Math.sin(a) * rEst;
+              if (v === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+            if (rand() > 0.4) ctx.fill(); else ctx.stroke();
+          } else {
+            // Espiral geométrica
+            ctx.beginPath();
+            for (let a = 0; a < Math.PI * 6; a += 0.2) {
+              const rEsp = (a / (Math.PI * 6)) * rad;
+              const px = cx + Math.cos(a) * rEsp, py = cy + Math.sin(a) * rEsp;
+              if (a === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.stroke();
+          }
+          prevX = cx; prevY = cy;
           ctx.restore();
         }
       } else {
