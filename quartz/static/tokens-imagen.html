@@ -244,6 +244,34 @@
     border: 1px solid var(--tinta);
     margin: 0 auto;
   }
+  .lienzo-marco { position: relative; width: 100%; max-width: 100%; margin: 0 auto; }
+  .lienzo-hud {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 12px 14px;
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(244, 240, 234, 0.85);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+  }
+  .lienzo-hud.visible { display: flex; }
+  .lienzo-hud-top { display: flex; justify-content: space-between; gap: 8px; }
+  .lienzo-hud-centro {
+    align-self: center;
+    font-size: 10.5px;
+    letter-spacing: 0.24em;
+    color: rgba(244, 240, 234, 0.52);
+    transition: opacity 0.4s ease;
+  }
+  .lienzo-hud-bot { display: flex; justify-content: space-between; gap: 8px; font-size: 10px; color: rgba(244, 240, 234, 0.72); }
+  canvas.campo-activo { cursor: crosshair; touch-action: none; }
+  .btn-sec.activo { background: var(--rojo); color: #fff; border-color: var(--rojo); }
   .ficha-img { margin-top: 10px; font-size: 13.5px; color: var(--gris); }
   .visor-acciones { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
 
@@ -417,11 +445,26 @@
           <h2>Obra generada</h2>
           <span class="semilla" id="semilla-txt">semilla: 41029</span>
         </div>
-        <canvas id="lienzo" width="800" height="800"></canvas>
+        <div class="lienzo-marco" id="lienzo-marco">
+          <canvas id="lienzo" width="800" height="800"></canvas>
+          <div class="lienzo-hud" id="lienzo-hud" aria-hidden="true">
+            <div class="lienzo-hud-top">
+              <span id="hud-huellas">HUELLAS: 0</span>
+              <span id="hud-degradacion">DEGRADACIÓN: 0%</span>
+            </div>
+            <div class="lienzo-hud-centro" id="hud-centro">CADA GESTO SE DESVANECE</div>
+            <div class="lienzo-hud-bot">
+              <span>DOBLE CLIC → REINICIAR</span>
+              <span>[ ESPACIO ] RUPTURA</span>
+            </div>
+          </div>
+        </div>
         <p class="ficha-img" id="ficha">Lenguaje: hibrido · T=0.85 · saturación 85% · semilla #41029</p>
         <div class="visor-acciones">
           <button type="button" class="btn btn-sec" id="iterar">Iterar variación</button>
           <button type="button" class="btn btn-sec" id="btn-animar">Animar</button>
+          <button type="button" class="btn btn-sec" id="btn-campo-vivo" aria-pressed="false">Campo vivo (memoria)</button>
+          <button type="button" class="btn btn-sec" id="btn-ruptura" style="display:none;">Ruptura</button>
           <button type="button" class="btn" id="descargar">Descargar PNG</button>
           <button type="button" class="btn btn-sec" id="btn-grabar">Grabar video (.webm)</button>
         </div>
@@ -496,6 +539,16 @@
     let texturaActiva = 'mixta';
     let imagenBase = null;
     let nombreImagenBase = '';
+    let campoVivoActivo = false;
+    let campoVivoRaf = null;
+    let huellasCount = 0;
+    let degradacionPct = 0;
+    let ultimoGestoMs = 0;
+    let ultimoPtr = null;
+    const campoBaseCanvas = document.createElement('canvas');
+    campoBaseCanvas.width = canvas.width;
+    campoBaseCanvas.height = canvas.height;
+    const campoBaseCtx = campoBaseCanvas.getContext('2d');
 
     // Pestañas multimodales
     document.querySelectorAll('.multi-tab').forEach(tab => {
@@ -1330,6 +1383,8 @@
       ctx.restore();
 
       ficha.textContent = 'Lenguaje: ' + formaActiva + ' · textura: ' + texturaActiva + ' · T=' + temp.toFixed(2) + ' · saturación ' + sat + '% · semilla #' + seed;
+      campoBaseCtx.clearRect(0, 0, W, H);
+      campoBaseCtx.drawImage(canvas, 0, 0);
     }
 
     // Texturas pictóricas materiales (lino/papel, empaste con relieve, marmolado fluido, tinta nerviosa y aguada, bruma y chispas)
@@ -1553,6 +1608,7 @@
     btnAnimar.addEventListener('click', () => {
       if (animando) detenerAnimacionLibre();
       else {
+        if (campoVivoActivo) desactivarCampoVivo();
         if (audioEl && !audioEl.paused) { audioEl.pause(); detenerBucleAudio(); btnAudioPlay.textContent = 'Reproducir'; }
         animando = true; btnAnimar.textContent = 'Pausar'; ultimoFrameMs = 0; animRaf = requestAnimationFrame(bucleAnimacionLibre);
       }
@@ -1561,7 +1617,7 @@
     btnGrabar.addEventListener('click', () => {
       if (recorder && recorder.state === 'recording') { recorder.stop(); return; }
       if (!canvas.captureStream || typeof MediaRecorder === 'undefined') { ficha.textContent = 'Tu navegador no soporta grabación directa de video desde canvas.'; return; }
-      if (!animando && (!audioEl || audioEl.paused)) {
+      if (!campoVivoActivo && !animando && (!audioEl || audioEl.paused)) {
         animando = true; btnAnimar.textContent = 'Pausar'; ultimoFrameMs = 0; animRaf = requestAnimationFrame(bucleAnimacionLibre);
       }
       chunksVideo = [];
@@ -1724,6 +1780,9 @@
       const tokStr = tokens.map(t => `${t.texto} (#${t.id})`).join(', ');
       const origenImg = imagenBase ? 'sobre la huella de una fotografía incorporada' : 'desde el lino vacío de la memoria digital';
       const origenAudio = (audioEl && !audioEl.paused) ? 'al pulso de un sonido que altera cada trazo' : 'en el silencio calculado de la máquina';
+      const huellaNota = huellasCount > 0
+        ? ` Quedaron ${huellasCount} huellas registradas en el campo (${degradacionPct}% de degradación) antes de fijar la lámina.`
+        : '';
 
       let titulo = '', texto = '';
       if (tipo === 'cadaver') {
@@ -1767,7 +1826,7 @@
           `Al acercarse al borde del cuadro, el grano revelaba zonas de indecisión: allí donde el ${c1} tocaba al ${c3}, la forma perdía contorno y se volvía atmósfera. Resultaba difícil decidir si aquel encuentro borraba la figura previa o daba paso a otra distinta.`
         ], rand);
         const p5 = `Antes de cerrar la sesión, el autor guardó aquella versión como quien sella un cuaderno de campo. Sabía que, si volvía a escribir "${ultimoPrompt}" al día siguiente, la máquina entregaría otra constelación irrepetible, otro cruce de ${c1} y ${c2}, otra manera de recordar que incluso dentro del cálculo habita una forma frágil de invención.`;
-        texto = [p1, p2, p3, p4, p5].join('\n\n');
+        texto = [p1, p2, p3, p4, p5].join('\n\n') + (huellaNota ? '\n\n' + huellaNota.trim() : '');
       }
 
       const palabras = texto.trim().split(/\s+/).filter(Boolean).length;
@@ -1796,6 +1855,198 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a'); a.download = 'atlas-iconoclash-texto-' + ultimaSemilla + '.txt'; a.href = url; a.click();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
+    });
+
+    // Campo vivo: memoria irreversible, huella y ruptura
+    const btnCampoVivo = document.getElementById('btn-campo-vivo');
+    const btnRuptura = document.getElementById('btn-ruptura');
+    const lienzoHud = document.getElementById('lienzo-hud');
+    const hudHuellas = document.getElementById('hud-huellas');
+    const hudDegradacion = document.getElementById('hud-degradacion');
+    const hudCentro = document.getElementById('hud-centro');
+
+    function actualizarHudCampo() {
+      hudHuellas.textContent = 'HUELLAS: ' + huellasCount;
+      hudDegradacion.textContent = 'DEGRADACIÓN: ' + degradacionPct + '%';
+    }
+
+    function obtenerColorCampo(alfa) {
+      const temp = parseFloat(tempInput.value);
+      const sat = parseInt(satInput.value, 10);
+      const tono = Math.round(215 - temp * 185 + (Math.random() - 0.5) * 34);
+      const lum = Math.round(52 + Math.random() * 22);
+      return `hsla(${(tono + 360) % 360}, ${Math.min(100, sat + 10)}%, ${lum}%, ${alfa})`;
+    }
+
+    function estamparHuella(x, y, fuerza) {
+      const W = canvas.width, H = canvas.height;
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      const radio = 22 + fuerza * 38;
+      const grad = ctx.createRadialGradient(x, y, 1, x, y, radio);
+      grad.addColorStop(0, obtenerColorCampo(0.32));
+      grad.addColorStop(0.45, obtenerColorCampo(0.14));
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(x, y, radio, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Grano y estela orgánica alrededor del gesto
+      const chispas = Math.round(6 + fuerza * 12);
+      for (let i = 0; i < chispas; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const dist = Math.random() * radio * 1.15;
+        const px = Math.max(0, Math.min(W, x + Math.cos(ang) * dist));
+        const py = Math.max(0, Math.min(H, y + Math.sin(ang) * dist));
+        ctx.fillStyle = obtenerColorCampo(0.28 + Math.random() * 0.35);
+        ctx.beginPath();
+        ctx.arc(px, py, 0.8 + Math.random() * 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function dispararRuptura() {
+      if (!campoVivoActivo) return;
+      const W = canvas.width, H = canvas.height;
+      huellasCount += 1;
+      degradacionPct = Math.min(100, degradacionPct + 4);
+      actualizarHudCampo();
+      hudCentro.style.opacity = '0.2';
+
+      // Desplazamiento de franjas y ondas de interferencia diagonales
+      const copia = document.createElement('canvas');
+      copia.width = W; copia.height = H;
+      copia.getContext('2d').drawImage(canvas, 0, 0);
+
+      ctx.save();
+      const franjas = 18;
+      for (let i = 0; i < franjas; i++) {
+        const y = Math.floor((H / franjas) * i);
+        const h = Math.ceil(H / franjas);
+        const dx = Math.round((Math.random() - 0.5) * 34);
+        ctx.drawImage(copia, 0, y, W, h, dx, y, W, h);
+      }
+      ctx.globalCompositeOperation = 'screen';
+      ctx.lineWidth = 1.1;
+      for (let d = -H; d < W + H; d += 18) {
+        ctx.strokeStyle = obtenerColorCampo(0.16);
+        ctx.beginPath();
+        ctx.moveTo(d, 0);
+        ctx.lineTo(d + H * 0.65, H);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function reiniciarCampoVivo() {
+      huellasCount = 0;
+      degradacionPct = 0;
+      ultimoPtr = null;
+      actualizarHudCampo();
+      hudCentro.style.opacity = '1';
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(campoBaseCanvas, 0, 0);
+    }
+
+    function bucleCampoVivo() {
+      if (!campoVivoActivo) return;
+      campoVivoRaf = requestAnimationFrame(bucleCampoVivo);
+      const W = canvas.width, H = canvas.height;
+      // Decaimiento gradual hacia el archivo base con velo de entropía
+      ctx.save();
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 0.022;
+      ctx.drawImage(campoBaseCanvas, 0, 0);
+      if (degradacionPct > 0) {
+        ctx.fillStyle = `rgba(12, 10, 9, ${Math.min(0.035, 0.006 + degradacionPct * 0.0003)})`;
+        ctx.fillRect(0, 0, W, H);
+      }
+      ctx.restore();
+    }
+
+    function activarCampoVivo() {
+      detenerAnimacionLibre();
+      if (audioEl && !audioEl.paused) { audioEl.pause(); detenerBucleAudio(); btnAudioPlay.textContent = 'Reproducir'; }
+      campoBaseCtx.clearRect(0, 0, canvas.width, canvas.height);
+      campoBaseCtx.drawImage(canvas, 0, 0);
+      campoVivoActivo = true;
+      btnCampoVivo.classList.add('activo');
+      btnCampoVivo.setAttribute('aria-pressed', 'true');
+      btnCampoVivo.textContent = 'Campo vivo: activo';
+      btnRuptura.style.display = 'inline-block';
+      canvas.classList.add('campo-activo');
+      lienzoHud.classList.add('visible');
+      actualizarHudCampo();
+      if (!campoVivoRaf) campoVivoRaf = requestAnimationFrame(bucleCampoVivo);
+    }
+
+    function desactivarCampoVivo() {
+      campoVivoActivo = false;
+      if (campoVivoRaf) { cancelAnimationFrame(campoVivoRaf); campoVivoRaf = null; }
+      btnCampoVivo.classList.remove('activo');
+      btnCampoVivo.setAttribute('aria-pressed', 'false');
+      btnCampoVivo.textContent = 'Campo vivo (memoria)';
+      btnRuptura.style.display = 'none';
+      canvas.classList.remove('campo-activo');
+      lienzoHud.classList.remove('visible');
+    }
+
+    btnCampoVivo.addEventListener('click', () => {
+      if (campoVivoActivo) desactivarCampoVivo();
+      else activarCampoVivo();
+    });
+
+    btnRuptura.addEventListener('click', dispararRuptura);
+
+    function coordsCanvas(e) {
+      const r = canvas.getBoundingClientRect();
+      return {
+        x: ((e.clientX - r.left) / r.width) * canvas.width,
+        y: ((e.clientY - r.top) / r.height) * canvas.height
+      };
+    }
+
+    canvas.addEventListener('pointerdown', e => {
+      if (!campoVivoActivo) return;
+      const p = coordsCanvas(e);
+      ultimoPtr = p;
+      huellasCount += 1;
+      degradacionPct = Math.min(100, degradacionPct + 1);
+      actualizarHudCampo();
+      hudCentro.style.opacity = '0.25';
+      estamparHuella(p.x, p.y, 0.9);
+    });
+
+    canvas.addEventListener('pointermove', e => {
+      if (!campoVivoActivo) return;
+      const ahora = performance.now();
+      const p = coordsCanvas(e);
+      const dx = ultimoPtr ? p.x - ultimoPtr.x : 0;
+      const dy = ultimoPtr ? p.y - ultimoPtr.y : 0;
+      const vel = Math.min(1, Math.hypot(dx, dy) / 38);
+      estamparHuella(p.x, p.y, 0.35 + vel * 0.65);
+      if (ahora - ultimoGestoMs > 550 && Math.hypot(dx, dy) > 12) {
+        ultimoGestoMs = ahora;
+        huellasCount += 1;
+        degradacionPct = Math.min(100, degradacionPct + 1);
+        actualizarHudCampo();
+        hudCentro.style.opacity = '0.25';
+      }
+      ultimoPtr = p;
+    });
+
+    canvas.addEventListener('dblclick', () => {
+      if (campoVivoActivo) reiniciarCampoVivo();
+    });
+
+    window.addEventListener('keydown', e => {
+      if (!campoVivoActivo || e.code !== 'Space') return;
+      const tag = document.activeElement && document.activeElement.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      e.preventDefault();
+      dispararRuptura();
     });
 
     actualizarEtiquetasPanel();
