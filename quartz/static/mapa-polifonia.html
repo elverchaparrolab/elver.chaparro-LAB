@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cartografías sonoras y derivas algorítmicas · Colombia · Art-Lab Algorítmico</title>
+  <title>Cartografías sonoras y derivas algorítmicas · Art-Lab Algorítmico · Elver Chaparro Cardozo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
@@ -327,11 +327,11 @@
   <div class="wrap">
     <header class="cab">
       <div>
-        <p class="eyebrow">04 / Atlas Iconoclash · Colombia · GitHub + Hugging Face</p>
+        <p class="eyebrow">04 / Atlas Iconoclash · GitHub + Hugging Face</p>
         <h1>Cartografías sonoras y <em>derivas algorítmicas</em></h1>
       </div>
       <div class="cab-lado">
-        <p class="lede">Cartografiar un territorio con sonidos e imágenes supone leer el espacio más allá de sus límites administrativos. Inspirado en la <em>deriva</em> y la <em>psicogeografía</em> de Guy Debord, este laboratorio explora cómo se construye la ciudad contemporánea entre el cuerpo que camina y las capas de datos de las ciudades algorítmicas: marca puntos en Colombia, adjunta registros visuales y sonoros, alterna o mezcla polifonías y genera cartografías y textos itinerantes.</p>
+        <p class="lede">Cartografiar un territorio con sonidos e imágenes supone leer el espacio más allá de sus límites administrativos. Inspirado en la <em>deriva</em> y la <em>psicogeografía</em> de Guy Debord, este laboratorio explora cómo se construye la ciudad contemporánea entre el cuerpo que camina y las capas de datos de las ciudades algorítmicas: marca puntos en cualquier lugar del mapa, adjunta registros visuales y sonoros, alterna o mezcla polifonías y genera cartografías y textos itinerantes.</p>
         <div class="ctrl-grupo">
           <a class="btn btn-sec" href="https://elverchaparro.com/">← Página principal</a>
           <a class="btn btn-sec" href="https://elverchaparro.com/laboratorio-creacion-artistica-algoritmica/">Sobre los laboratorios</a>
@@ -345,7 +345,7 @@
       <section class="zona-top" aria-label="Mapa de Colombia y ficha del punto">
         <div class="caja">
           <div class="caja-head">
-            <h2>1. Mapa de Colombia y recorrido</h2>
+            <h2>1. Mapa y recorrido</h2>
             <span class="meta-mono" id="lbl-ruta">0 puntos · 0.00 km</span>
           </div>
           <div class="gmaps-fila">
@@ -353,7 +353,7 @@
             <button type="button" class="btn btn-sec" id="btn-agregar-gmaps">Añadir punto</button>
             <button type="button" class="btn btn-sec" id="btn-gps">GPS</button>
           </div>
-          <div id="mapa" aria-label="Mapa interactivo de Colombia para marcar puntos sonoros y visuales"></div>
+          <div id="mapa" aria-label="Mapa interactivo para marcar puntos sonoros y visuales"></div>
           <div class="ctrl-grupo">
             <button type="button" class="btn" id="btn-recorrer">Generar cartografía y texto</button>
             <button type="button" class="btn btn-sec" id="btn-deshacer" disabled>Deshacer</button>
@@ -366,7 +366,7 @@
               <option value="#6B2D5C">Color: Violeta</option>
               <option value="#17181A">Color: Negro tinta</option>
             </select>
-            <button type="button" class="btn btn-sec" id="btn-vista-colombia">Ver Colombia</button>
+            <button type="button" class="btn btn-sec" id="btn-vista-colombia">Vista general</button>
             <button type="button" class="btn btn-sec" id="btn-ruta-azar">Deriva aleatoria</button>
             <button type="button" class="btn btn-sec" id="btn-limpiar-ruta">Limpiar</button>
           </div>
@@ -542,7 +542,7 @@
         </div>
         <div>
           <h2 style="font-family:'Alegreya',Georgia,serif;font-weight:500;font-size:23px;line-height:1.15;margin-bottom:8px;">3. La deriva algorítmica</h2>
-          <p style="font-size:15.5px;color:var(--gris);">Hablar de deriva algorítmica significa usar el propio cálculo, las coordenadas y la mezcla polifónica para interrumpir el trayecto previsible. Al combinar puntos de Colombia en capas de color, superponer sonidos y traducir ese recorrido en una imagen cartográfica y un texto aleatorio, el algoritmo deja de ordenar el paso y se convierte en un instrumento para desviar la mirada y reescribir el territorio.</p>
+          <p style="font-size:15.5px;color:var(--gris);">Hablar de deriva algorítmica significa usar el propio cálculo, las coordenadas y la mezcla polifónica para interrumpir el trayecto previsible. Al combinar puntos de cualquier territorio en capas de color, superponer sonidos y traducir ese recorrido en una imagen cartográfica y un texto aleatorio, el algoritmo deja de ordenar el paso y se convierte en un instrumento para desviar la mirada y reescribir el territorio.</p>
         </div>
       </section>
 
@@ -1051,7 +1051,7 @@
         return;
       }
 
-      tituloActual = `Crónica de deriva por Colombia (${km} km)`;
+      tituloActual = `Crónica de deriva (${km} km)`;
       const parrafos = estaciones.map((e, i) => {
         const inicio = i === 0 ? 'El recorrido comenzó en' : 'Más adelante, al llegar a';
         const notaTxt = e.nota ? ` Registro del lugar: ${e.nota}` : '';
@@ -1245,7 +1245,7 @@
     // Guardar y cargar mapa particular (.json) para local o Hugging Face
     btnExportarHf.addEventListener('click', () => {
       const payload = {
-        proyecto: 'Cartografías sonoras y derivas algorítmicas · Colombia',
+        proyecto: 'Cartografías sonoras y derivas algorítmicas',
         fecha: new Date().toISOString(),
         colorMapa,
         distanciaKm: Number(distanciaTotalKm().toFixed(3)),
@@ -1257,7 +1257,7 @@
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.download = `mapa-colombia-${iteracion}.json`;
+      a.download = `mapa-sonoro-${iteracion}.json`;
       a.href = url;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1500);
