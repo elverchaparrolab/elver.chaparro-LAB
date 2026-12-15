@@ -1194,24 +1194,67 @@
           ctx.restore();
         }
       } else if (formaActiva === 'rothko') {
-        const bandas = 2 + (tokens[0].id % 2);
-        const margenX = W * (0.07 + rand() * 0.04);
-        const anchoCampo = W - margenX * 2;
-        let yCursor = H * 0.07;
-        const altoDisp = H * 0.86 / bandas;
-        for (let b = 0; b < bandas; b++) {
-          const tok = tokens[b % tokens.length];
-          const hCampo = altoDisp * (0.76 + rand() * 0.22);
-          const x = margenX + (rand() - 0.5) * 18, y = yCursor + b * (altoDisp * 0.04);
-          const capas = Math.round(4 + (dens / 100) * 6);
-          for (let k = 0; k < capas; k++) {
-            ctx.filter = `blur(${18 + rand() * 26}px)`;
-            ctx.globalCompositeOperation = k === 0 ? 'source-over' : (rand() > 0.5 ? 'screen' : 'soft-light');
-            ctx.fillStyle = colorCromatico(rand, temp, sat, 0.26 + rand() * 0.32, tok.id + b * 47 + k * 11);
-            trazarManchaOrganica(x + anchoCampo / 2 + (rand() - 0.5) * 20, y + hCampo / 2 + (rand() - 0.5) * 16, anchoCampo * (0.46 + rand() * 0.08), hCampo * (0.45 + rand() * 0.1), 10, rand);
-            ctx.fill();
+        // Veladuras: telas transparentes superpuestas tomando todas las estructuras geométricas y pliegues posibles
+        const numTelas = Math.round(14 + (dens / 100) * 18);
+        const modosVelo = ['screen', 'multiply', 'overlay', 'soft-light', 'source-over'];
+        for (let t = 0; t < numTelas; t++) {
+          const tok = tokens[t % tokens.length];
+          const estructura = (tok.id + t + Math.floor(rand() * 4)) % 6;
+          ctx.save();
+          ctx.filter = `blur(${Math.round(3 + rand() * 12)}px)`;
+          ctx.globalCompositeOperation = modosVelo[Math.floor(rand() * modosVelo.length)];
+          ctx.fillStyle = colorCromatico(rand, temp, sat, 0.10 + rand() * 0.18, tok.id + t * 23);
+          const cx = rand() * W, cy = rand() * H;
+          const rw = 120 + rand() * 360, rh = 120 + rand() * 360;
+          ctx.translate(cx, cy);
+          ctx.rotate((rand() - 0.5) * Math.PI);
+
+          if (estructura === 0) {
+            // Tela rectangular / trapecio inclinado
+            const sesgo = (rand() - 0.5) * 90;
+            ctx.beginPath();
+            ctx.moveTo(-rw / 2 + sesgo, -rh / 2);
+            ctx.lineTo(rw / 2, -rh / 2);
+            ctx.lineTo(rw / 2 - sesgo, rh / 2);
+            ctx.lineTo(-rw / 2, rh / 2);
+            ctx.closePath();
+          } else if (estructura === 1) {
+            // Tela triangular amplia
+            ctx.beginPath();
+            ctx.moveTo(0, -rh * 0.6);
+            ctx.lineTo(rw * 0.6, rh * 0.5);
+            ctx.lineTo(-rw * 0.6, rh * 0.5);
+            ctx.closePath();
+          } else if (estructura === 2) {
+            // Velo elíptico / circular
+            ctx.beginPath();
+            ctx.ellipse(0, 0, rw * 0.55, rh * 0.42, 0, 0, Math.PI * 2);
+          } else if (estructura === 3) {
+            // Polígono traslúcido de 5 a 8 lados
+            const lados = 5 + (tok.id % 4);
+            ctx.beginPath();
+            for (let v = 0; v < lados; v++) {
+              const a = (Math.PI * 2 / lados) * v;
+              const rx = Math.cos(a) * rw * 0.5, ry = Math.sin(a) * rh * 0.5;
+              if (v === 0) ctx.moveTo(rx, ry); else ctx.lineTo(rx, ry);
+            }
+            ctx.closePath();
+          } else if (estructura === 4) {
+            // Tela plegada con caída orgánica (curvas Bézier)
+            ctx.beginPath();
+            ctx.moveTo(-rw * 0.5, -rh * 0.4);
+            ctx.quadraticCurveTo(0, -rh * (0.65 + rand() * 0.3), rw * 0.5, -rh * 0.3);
+            ctx.quadraticCurveTo(rw * 0.65, 0, rw * 0.45, rh * 0.45);
+            ctx.quadraticCurveTo(0, rh * (0.2 + rand() * 0.4), -rw * 0.5, rh * 0.4);
+            ctx.closePath();
+          } else {
+            // Banda diagonal traslúcida de extremo a extremo
+            ctx.fillRect(-W, -rh * 0.28, W * 2, rh * 0.56);
+            ctx.restore();
+            continue;
           }
-          yCursor += altoDisp;
+          ctx.fill();
+          ctx.restore();
         }
       } else if (formaActiva === 'organica') {
         for (let i = 0; i < intensidadCapas * 2; i++) {
