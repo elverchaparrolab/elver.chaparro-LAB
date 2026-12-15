@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cartografías sonoras y derivas algorítmicas · Art-Lab Algorítmico · Elver Chaparro Cardozo</title>
+  <title>Cartografías sonoras y derivas algorítmicas · Colombia · Art-Lab Algorítmico</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
@@ -55,7 +55,7 @@
       letter-spacing: -0.02em;
     }
     h1 em { color: var(--rojo); font-style: italic; }
-    .cab-lado { max-width: 54ch; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+    .cab-lado { max-width: 56ch; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
     .lede { font-size: 16.5px; color: var(--gris); line-height: 1.5; }
     .ctrl-grupo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
@@ -86,7 +86,7 @@
     .btn-sec:hover { background: var(--tinta); color: #FFFFFF; }
     .btn-sec.activo { background: var(--rojo); color: #FFFFFF; border-color: var(--rojo); font-weight: 700; }
 
-    input[type="text"], input[type="url"], select {
+    input[type="text"], input[type="url"], select, textarea {
       min-height: 44px;
       padding: 8px 12px;
       border: 1.5px solid var(--tinta);
@@ -94,17 +94,19 @@
       color: var(--tinta);
       font-family: inherit;
       font-size: 15px;
+      width: 100%;
     }
-    input[type="text"]:focus, input[type="url"]:focus, select:focus {
+    textarea { min-height: 68px; resize: vertical; }
+    input[type="text"]:focus, input[type="url"]:focus, select:focus, textarea:focus {
       outline: 2px solid var(--rojo);
       outline-offset: 1px;
     }
 
-    /* Bloque superior: Mapa de recorrido + Mezclador polifónico */
+    /* Zona superior: Mapa de Colombia + Editor de punto (imagen y audio) */
     .zona-top {
       margin-top: 22px;
       display: grid;
-      grid-template-columns: 1.25fr 1fr;
+      grid-template-columns: 1.3fr 1fr;
       gap: 20px;
       align-items: stretch;
     }
@@ -141,28 +143,84 @@
     }
 
     .gmaps-fila { display: flex; gap: 8px; flex-wrap: wrap; }
-    .gmaps-fila input[type="text"] { flex: 1 1 220px; min-width: 0; }
+    .gmaps-fila input[type="text"] { flex: 1 1 220px; width: auto; min-width: 0; }
 
     #mapa {
       width: 100%;
-      height: 330px;
+      height: 380px;
       border: 1.5px solid var(--tinta);
       background: #F4F4F2;
       z-index: 1;
     }
     #mapa .leaflet-tile-pane { filter: grayscale(100%) contrast(1.04); }
-    .estaciones-lista {
-      font-family: ui-monospace, monospace;
-      font-size: 11.5px;
-      color: var(--gris);
-      line-height: 1.5;
-      max-height: 76px;
-      overflow-y: auto;
-      border-top: 1px solid var(--filete-suave);
-      padding-top: 8px;
-    }
 
-    /* Mezclador polifónico */
+    /* Editor de punto seleccionado */
+    .campo-ui { display: flex; flex-direction: column; gap: 4px; }
+    .campo-ui label {
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gris);
+      font-weight: 700;
+    }
+    .fila-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .fila-adjunto { display: flex; gap: 6px; align-items: center; }
+    .fila-adjunto input[type="url"] { flex: 1 1 160px; min-width: 0; }
+    .preview-punto {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      border: 1px solid var(--filete-suave);
+      padding: 8px;
+      min-height: 64px;
+    }
+    .preview-punto img {
+      width: 56px;
+      height: 56px;
+      object-fit: cover;
+      border: 1px solid var(--tinta);
+      flex: 0 0 auto;
+    }
+    .preview-punto audio { flex: 1 1 180px; height: 38px; min-width: 0; }
+
+    /* Bloque medio: Alternador de puntos de Colombia + Mezclador polifónico */
+    .zona-media {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .lista-puntos {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 310px;
+      overflow-y: auto;
+    }
+    .item-punto {
+      border: 1.5px solid var(--tinta);
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--blanco);
+    }
+    .item-punto.activo { border-left: 6px solid var(--rojo); }
+    .item-info { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 200px; }
+    .item-thumb {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      border: 1px solid var(--tinta);
+      flex: 0 0 auto;
+    }
+    .item-titulo { font-weight: 700; font-size: 15.5px; line-height: 1.25; }
+    .item-meta { font-family: ui-monospace, monospace; font-size: 11px; color: var(--gris); }
+
     .poli-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -173,7 +231,7 @@
       padding: 10px 12px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
     .capa-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .capa-top label {
@@ -196,17 +254,7 @@
       cursor: pointer;
     }
 
-    .hf-conector {
-      border-top: 1px solid var(--filete-suave);
-      padding-top: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .hf-fila { display: flex; gap: 8px; flex-wrap: wrap; }
-    .hf-fila input[type="url"] { flex: 1 1 200px; min-width: 0; }
-
-    /* Zona inferior: Imagen cartográfica + Texto del recorrido */
+    /* Zona inferior: Cartografía generada + Texto del recorrido */
     .zona-obra {
       margin-top: 20px;
       margin-bottom: 44px;
@@ -228,7 +276,7 @@
       font-size: 19.5px;
       line-height: 1.65;
       color: var(--tinta);
-      min-height: 360px;
+      min-height: 340px;
       padding: 8px 4px 16px;
     }
     .texto-cuerpo h3 {
@@ -264,14 +312,13 @@
     .pie-visitas { margin-top: 12px; }
 
     @media (max-width: 1040px) {
-      .zona-top { grid-template-columns: 1fr; }
-      .zona-obra { grid-template-columns: 1fr; }
-      #mapa { height: 290px; }
+      .zona-top, .zona-media, .zona-obra { grid-template-columns: 1fr; }
+      #mapa { height: 300px; }
     }
     @media (max-width: 640px) {
       .wrap { padding: 0 14px; }
-      .poli-grid { grid-template-columns: 1fr; }
-      #mapa { height: 250px; }
+      .poli-grid, .fila-dos { grid-template-columns: 1fr; }
+      #mapa { height: 260px; }
       .texto-cuerpo { font-size: 18px; }
     }
   </style>
@@ -280,11 +327,11 @@
   <div class="wrap">
     <header class="cab">
       <div>
-        <p class="eyebrow">04 / Atlas Iconoclash · GitHub + Hugging Face</p>
+        <p class="eyebrow">04 / Atlas Iconoclash · Colombia · GitHub + Hugging Face</p>
         <h1>Cartografías sonoras y <em>derivas algorítmicas</em></h1>
       </div>
       <div class="cab-lado">
-        <p class="lede">Traza un recorrido sobre el mapa o pega un enlace de Google Maps, mezcla varias capas sonoras en polifonía (síntesis local o audios alojados en Hugging Face) y genera una cartografía algorítmica junto con un relato o poema de deriva.</p>
+        <p class="lede">Mapa sonoro y visual de Colombia. Marca puntos o pega enlaces de Google Maps, adjunta fotografías y audios en cada estación (alojados en Hugging Face o en tu mapa particular local), alterna entre registros y genera cartografías y textos de deriva.</p>
         <div class="ctrl-grupo">
           <a class="btn btn-sec" href="https://elverchaparro.com/">← Página principal</a>
           <a class="btn btn-sec" href="https://elverchaparro.com/laboratorio-creacion-artistica-algoritmica/">Sobre los laboratorios</a>
@@ -295,29 +342,110 @@
     </header>
 
     <main>
-      <section class="zona-top" aria-label="Mapa de recorrido y mezclador polifónico">
+      <section class="zona-top" aria-label="Mapa de Colombia y ficha del punto">
         <div class="caja">
           <div class="caja-head">
-            <h2>1. Recorrido geográfico</h2>
-            <span class="meta-mono" id="lbl-ruta">0 estaciones · 0.00 km</span>
+            <h2>1. Mapa de Colombia y recorrido</h2>
+            <span class="meta-mono" id="lbl-ruta">0 puntos · 0.00 km</span>
           </div>
           <div class="gmaps-fila">
             <input type="text" id="input-gmaps" placeholder="Pega enlace de Google Maps o lat, lon (ej. 5.5353, -73.3678)…" aria-label="Enlace de Google Maps o coordenada">
             <button type="button" class="btn btn-sec" id="btn-agregar-gmaps">Añadir punto</button>
             <button type="button" class="btn btn-sec" id="btn-gps">GPS</button>
           </div>
-          <div id="mapa" aria-label="Mapa interactivo para marcar estaciones del recorrido"></div>
+          <div id="mapa" aria-label="Mapa interactivo de Colombia para marcar puntos sonoros y visuales"></div>
           <div class="ctrl-grupo">
-            <button type="button" class="btn" id="btn-recorrer">Recorrer ruta y generar</button>
+            <button type="button" class="btn" id="btn-recorrer">Generar cartografía y texto</button>
+            <button type="button" class="btn btn-sec" id="btn-vista-colombia">Ver Colombia</button>
             <button type="button" class="btn btn-sec" id="btn-ruta-azar">Deriva aleatoria</button>
             <button type="button" class="btn btn-sec" id="btn-limpiar-ruta">Limpiar</button>
           </div>
-          <div class="estaciones-lista" id="estaciones-lista">Haz clic en el mapa para marcar paradas del recorrido, o pulsa “Deriva aleatoria”.</div>
+        </div>
+
+        <div class="caja" aria-label="Adjuntar imagen y audio al punto seleccionado">
+          <div class="caja-head">
+            <h2>2. Adjuntar imagen y audio al punto</h2>
+            <span class="meta-mono" id="lbl-punto-activo">Sin selección</span>
+          </div>
+
+          <div class="fila-dos">
+            <div class="campo-ui">
+              <label for="pt-nombre">Nombre del lugar / punto</label>
+              <input type="text" id="pt-nombre" placeholder="Ej. Plaza de Bolívar, Tunja">
+            </div>
+            <div class="campo-ui">
+              <label for="pt-categoria">Categoría sonora</label>
+              <select id="pt-categoria">
+                <option value="Urbano">Urbano</option>
+                <option value="Natural">Natural</option>
+                <option value="Cultural / Archivo">Cultural / Archivo</option>
+                <option value="Rural">Rural</option>
+                <option value="Experimental">Experimental</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="campo-ui">
+            <label for="pt-img-url">Imagen del punto (archivo local o URL Hugging Face)</label>
+            <div class="fila-adjunto">
+              <input type="url" id="pt-img-url" placeholder="https://huggingface.co/datasets/Elvervisual/.../foto.jpg">
+              <button type="button" class="btn btn-sec" id="btn-pt-img-file">Subir foto</button>
+              <input type="file" id="pt-img-file" accept="image/*" hidden>
+            </div>
+          </div>
+
+          <div class="campo-ui">
+            <label for="pt-aud-url">Audio del punto (archivo local o URL Hugging Face)</label>
+            <div class="fila-adjunto">
+              <input type="url" id="pt-aud-url" placeholder="https://huggingface.co/datasets/Elvervisual/.../audio.mp3">
+              <button type="button" class="btn btn-sec" id="btn-pt-aud-file">Subir audio</button>
+              <input type="file" id="pt-aud-file" accept="audio/*" hidden>
+            </div>
+          </div>
+
+          <div class="campo-ui">
+            <label for="pt-nota">Nota o relato breve del lugar</label>
+            <textarea id="pt-nota" placeholder="Describe lo que suena o se ve en este punto…"></textarea>
+          </div>
+
+          <div class="preview-punto" id="preview-punto">
+            <span class="meta-mono">Selecciona un punto o haz clic en el mapa para adjuntarle foto y audio.</span>
+          </div>
+
+          <div class="ctrl-grupo">
+            <button type="button" class="btn" id="btn-guardar-punto">Guardar en punto</button>
+            <button type="button" class="btn btn-sec" id="btn-copiar-link">Copiar link del punto</button>
+            <button type="button" class="btn btn-sec" id="btn-borrar-punto">Eliminar</button>
+          </div>
+          <span class="meta-mono" id="estado-punto" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <section class="zona-media" aria-label="Alternador de puntos, mapa particular y polifonía">
+        <div class="caja">
+          <div class="caja-head">
+            <h2>Puntos registrados · Alternar audios</h2>
+            <select id="filtro-cat" aria-label="Filtrar puntos por categoría" style="width:auto;min-width:150px;">
+              <option value="Todos">Todas las categorías</option>
+              <option value="Urbano">Urbano</option>
+              <option value="Natural">Natural</option>
+              <option value="Cultural / Archivo">Cultural / Archivo</option>
+              <option value="Rural">Rural</option>
+              <option value="Experimental">Experimental</option>
+            </select>
+          </div>
+          <div class="lista-puntos" id="lista-puntos"></div>
+          <div class="ctrl-grupo" style="border-top:1px solid var(--filete-suave);padding-top:10px;">
+            <button type="button" class="btn btn-sec" id="btn-exportar-hf">Guardar mapa particular (.json)</button>
+            <button type="button" class="btn btn-sec" id="btn-cargar-mapa">Cargar mapa (.json)</button>
+            <input type="file" id="input-cargar-mapa" accept=".json,application/json" hidden>
+            <a class="btn btn-sec" href="https://huggingface.co/Elvervisual" target="_blank" rel="noopener noreferrer">Dataset Elvervisual (HF) ↗</a>
+          </div>
         </div>
 
         <div class="caja">
           <div class="caja-head">
-            <h2>2. Polifonía sonora</h2>
+            <h2>Polifonía sonora (mezcla simultánea)</h2>
             <button type="button" class="btn btn-sec" id="btn-audio-maestro" aria-pressed="false">Polifonía: off</button>
           </div>
           <div class="poli-grid">
@@ -350,18 +478,8 @@
               <input type="range" class="vol-capa" data-capa="voces" min="0" max="1" step="0.05" value="0.40" aria-label="Volumen capa pulso y eco">
             </div>
           </div>
-
-          <div class="hf-conector">
-            <span class="meta-mono" style="color:var(--rojo);">Puente híbrido · Hugging Face Datasets (Elvervisual)</span>
-            <div class="hf-fila">
-              <input type="url" id="hf-audio-url" placeholder="https://huggingface.co/datasets/Elvervisual/.../resolve/main/paisaje.mp3" aria-label="URL de audio en Hugging Face">
-              <button type="button" class="btn btn-sec" id="btn-hf-audio">Mezclar audio HF</button>
-            </div>
-            <div class="ctrl-grupo">
-              <a class="btn btn-sec" href="https://huggingface.co/Elvervisual" target="_blank" rel="noopener noreferrer">Repositorio Elvervisual ↗</a>
-              <button type="button" class="btn btn-sec" id="btn-exportar-hf">Exportar recorrido + serie (.json)</button>
-            </div>
-          </div>
+          <p class="meta-mono" id="estado-repro">Pulsa “Escuchar” en cualquier punto del mapa para alternar sus audios, o activa la polifonía para superponer capas.</p>
+          <audio id="reproductor-unico" controls style="width:100%;height:40px;"></audio>
         </div>
       </section>
 
@@ -375,7 +493,7 @@
             <canvas id="lienzo-ruta" width="680" height="680" aria-label="Imagen algorítmica generada desde el recorrido y la polifonía"></canvas>
           </div>
           <div class="ctrl-grupo">
-            <select id="formato-img" aria-label="Formato de descarga de imagen" style="flex:1 1 120px;">
+            <select id="formato-img" aria-label="Formato de descarga de imagen" style="flex:1 1 120px;width:auto;">
               <option value="png">PNG</option>
               <option value="jpg">JPG</option>
               <option value="tiff">TIFF (.tif)</option>
@@ -408,7 +526,7 @@
   <footer class="pie-sitio" aria-label="Información legal y licencias">
     <div class="wrap">
       <p><a href="https://elverchaparro.com/">Inicio</a> · <a href="https://elverchaparrolab.github.io/elver.chaparro-LAB/" target="_blank" rel="noreferrer noopener">Mi Jardín digital ↗</a> · <a href="https://elverchaparro.com/mapa-del-sitio/">Mapa del sitio y ayuda</a> · <a href="https://elverchaparro.com/politica-de-privacidad/">Política de privacidad y cookies</a></p>
-      <p>Tratamiento de datos y cookies: la interfaz se ejecuta en GitHub Pages y tu navegador (Leaflet, Web Audio API y Canvas) sin guardar datos personales ni instalar cookies publicitarias; los archivos exportados quedan bajo tu control para alojarlos en Hugging Face.</p>
+      <p>Tratamiento de datos y cookies: la aplicación funciona en GitHub Pages y en tu navegador (Leaflet, Web Audio API y Canvas) sin instalar cookies publicitarias; los mapas particulares exportados quedan en tu equipo o en Hugging Face Datasets bajo tu decisión.</p>
       <p>© 2026 Elver Chaparro Cardozo · Investigación cualitativa · Estudios visuales · Contenidos bajo licencia <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noreferrer noopener">CC BY-NC-SA 4.0</a></p>
       <p class="pie-visitas"><img src="https://hits.sh/elverchaparro.com.svg?style=flat-square&amp;label=Visitas&amp;color=2E6B47&amp;labelColor=1E1F22" alt="Contador de visitas de elverchaparro.com" height="20" style="vertical-align:middle"></p>
     </div>
@@ -418,20 +536,41 @@
   <script>
   (() => {
     const lblRuta = document.getElementById('lbl-ruta');
-    const listaEstaciones = document.getElementById('estaciones-lista');
     const inputGmaps = document.getElementById('input-gmaps');
     const btnAddGmaps = document.getElementById('btn-agregar-gmaps');
     const btnGps = document.getElementById('btn-gps');
     const btnRecorrer = document.getElementById('btn-recorrer');
+    const btnVistaCol = document.getElementById('btn-vista-colombia');
     const btnRutaAzar = document.getElementById('btn-ruta-azar');
     const btnLimpiar = document.getElementById('btn-limpiar-ruta');
+
+    const lblPuntoActivo = document.getElementById('lbl-punto-activo');
+    const ptNombre = document.getElementById('pt-nombre');
+    const ptCategoria = document.getElementById('pt-categoria');
+    const ptImgUrl = document.getElementById('pt-img-url');
+    const btnPtImgFile = document.getElementById('btn-pt-img-file');
+    const ptImgFile = document.getElementById('pt-img-file');
+    const ptAudUrl = document.getElementById('pt-aud-url');
+    const btnPtAudFile = document.getElementById('btn-pt-aud-file');
+    const ptAudFile = document.getElementById('pt-aud-file');
+    const ptNota = document.getElementById('pt-nota');
+    const previewPunto = document.getElementById('preview-punto');
+    const btnGuardarPunto = document.getElementById('btn-guardar-punto');
+    const btnCopiarLink = document.getElementById('btn-copiar-link');
+    const btnBorrarPunto = document.getElementById('btn-borrar-punto');
+    const estadoPunto = document.getElementById('estado-punto');
+
+    const filtroCat = document.getElementById('filtro-cat');
+    const listaPuntos = document.getElementById('lista-puntos');
+    const btnExportarHf = document.getElementById('btn-exportar-hf');
+    const btnCargarMapa = document.getElementById('btn-cargar-mapa');
+    const inputCargarMapa = document.getElementById('input-cargar-mapa');
 
     const btnAudioMaestro = document.getElementById('btn-audio-maestro');
     const chksCapa = [...document.querySelectorAll('.chk-capa')];
     const volsCapa = [...document.querySelectorAll('.vol-capa')];
-    const hfUrlInput = document.getElementById('hf-audio-url');
-    const btnHfAudio = document.getElementById('btn-hf-audio');
-    const btnExportarHf = document.getElementById('btn-exportar-hf');
+    const reproductorUnico = document.getElementById('reproductor-unico');
+    const estadoRepro = document.getElementById('estado-repro');
 
     const canvas = document.getElementById('lienzo-ruta');
     const ctx = canvas.getContext('2d');
@@ -446,32 +585,71 @@
     const btnDoc = document.getElementById('btn-doc');
 
     let estaciones = [
-      { lat: 5.5353, lon: -73.3678, nombre: 'Estación 1 · Plaza central' },
-      { lat: 5.5395, lon: -73.3612, nombre: 'Estación 2 · Borde norte' },
-      { lat: 5.5321, lon: -73.3564, nombre: 'Estación 3 · Mirador' }
+      {
+        id: 'tunja-01',
+        lat: 5.5353,
+        lon: -73.3678,
+        nombre: 'Tunja · Plaza de Bolívar',
+        categoria: 'Urbano',
+        imagen: 'https://elverchaparrolab.wordpress.com/wp-content/uploads/2026/12/exposicion-pedestal.jpg',
+        audio: '',
+        nota: 'Campanas, viento de páramo y paso peatonal en el centro histórico.'
+      },
+      {
+        id: 'bogota-02',
+        lat: 4.5981,
+        lon: -74.0758,
+        nombre: 'Bogotá · La Candelaria',
+        categoria: 'Cultural / Archivo',
+        imagen: 'https://elverchaparrolab.wordpress.com/wp-content/uploads/2026/12/archivo-coleccion-tapies.jpg',
+        audio: '',
+        nota: 'Voces de calle, tráfico cercano y lectura en sala de archivo.'
+      },
+      {
+        id: 'medellin-03',
+        lat: 6.2442,
+        lon: -75.5812,
+        nombre: 'Medellín · Valle de Aburrá',
+        categoria: 'Natural',
+        imagen: '',
+        audio: '',
+        nota: 'Quebrada urbana y follaje tras lluvia de tarde.'
+      }
     ];
+
+    let puntoActivoIdx = 0;
+    let puntoSonandoId = null;
     let iteracion = 1;
     let generoActual = 'cronica';
     let textoPlano = '';
     let tituloActual = '';
     let mapa = null;
     let capaRuta = null;
+    let marcadores = {};
 
-    // Inicializar Leaflet si está disponible
     if (typeof L !== 'undefined') {
-      mapa = L.map('mapa').setView([5.5353, -73.3678], 14);
+      mapa = L.map('mapa').setView([4.5709, -74.2973], 6);
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
         attribution: '© OpenStreetMap'
       }).addTo(mapa);
       capaRuta = L.layerGroup().addTo(mapa);
       mapa.on('click', (e) => {
-        estaciones.push({
+        const nuevo = {
+          id: 'punto-' + Date.now().toString(36),
           lat: Number(e.latlng.lat.toFixed(5)),
           lon: Number(e.latlng.lng.toFixed(5)),
-          nombre: `Estación ${estaciones.length + 1}`
-        });
-        actualizarTodo();
+          nombre: `Punto ${estaciones.length + 1}`,
+          categoria: 'Urbano',
+          imagen: '',
+          audio: '',
+          nota: ''
+        };
+        estaciones.push(nuevo);
+        puntoActivoIdx = estaciones.length - 1;
+        iteracion++;
+        actualizarTodo(false);
+        estadoPunto.textContent = 'Punto creado. Adjunta foto y audio en el panel y pulsa “Guardar en punto”.';
       });
     }
 
@@ -498,31 +676,141 @@
       return null;
     }
 
-    function dibujarMapa() {
-      if (capaRuta && mapa) {
-        capaRuta.clearLayers();
-        const coords = estaciones.map(e => [e.lat, e.lon]);
-        if (coords.length > 1) {
-          L.polyline(coords, { color: '#992B25', weight: 3 }).addTo(capaRuta);
-        }
-        estaciones.forEach((e, idx) => {
-          L.circleMarker([e.lat, e.lon], {
-            radius: 6, color: '#17181A', weight: 2, fillColor: '#992B25', fillOpacity: 1
-          }).bindPopup(`${idx + 1}. ${e.nombre} (${e.lat}, ${e.lon})`).addTo(capaRuta);
-        });
-        if (coords.length) mapa.fitBounds(coords, { padding: [24, 24], maxZoom: 15 });
+    function cargarEditorPunto() {
+      const p = estaciones[puntoActivoIdx];
+      if (!p) {
+        lblPuntoActivo.textContent = 'Sin selección';
+        ptNombre.value = '';
+        ptImgUrl.value = '';
+        ptAudUrl.value = '';
+        ptNota.value = '';
+        previewPunto.innerHTML = '<span class="meta-mono">Haz clic en el mapa para crear un punto.</span>';
+        return;
       }
-      lblRuta.textContent = `${estaciones.length} estaciones · ${distanciaTotalKm().toFixed(2)} km`;
-      listaEstaciones.innerHTML = estaciones.length
-        ? estaciones.map((e, i) => `${i + 1}. ${e.nombre} (${e.lat.toFixed(4)}, ${e.lon.toFixed(4)})`).join('<br>')
-        : 'Sin estaciones marcadas.';
+      lblPuntoActivo.textContent = `${p.id} · ${p.lat.toFixed(3)}, ${p.lon.toFixed(3)}`;
+      ptNombre.value = p.nombre || '';
+      ptCategoria.value = p.categoria || 'Urbano';
+      ptImgUrl.value = p.imagen || '';
+      ptAudUrl.value = p.audio || '';
+      ptNota.value = p.nota || '';
+
+      let html = '';
+      if (p.imagen) html += `<img src="${p.imagen}" alt="${p.nombre}">`;
+      if (p.audio) html += `<audio controls src="${p.audio}"></audio>`;
+      if (!p.imagen && !p.audio) {
+        html = '<span class="meta-mono">Sin imagen ni audio adjuntos todavía en este punto.</span>';
+      }
+      previewPunto.innerHTML = html;
     }
 
-    // Polifonía Web Audio API (4 capas simultáneas + audio HF opcional)
+    function reproducirPunto(idx) {
+      const p = estaciones[idx];
+      if (!p) return;
+      puntoActivoIdx = idx;
+      cargarEditorPunto();
+      if (p.audio) {
+        puntoSonandoId = p.id;
+        reproductorUnico.src = p.audio;
+        reproductorUnico.play().catch(() => {});
+        estadoRepro.textContent = `Reproduciendo: ${p.nombre} (${p.categoria})`;
+      } else {
+        puntoSonandoId = p.id;
+        reproductorUnico.removeAttribute('src');
+        reproductorUnico.load();
+        estadoRepro.textContent = `${p.nombre} no tiene archivo de audio adjunto aún; puedes subirlo o usar la polifonía.`;
+      }
+      renderizarListaPuntos();
+      if (mapa && marcadores[p.id]) {
+        mapa.setView([p.lat, p.lon], Math.max(mapa.getZoom(), 11));
+        marcadores[p.id].openPopup();
+      }
+    }
+
+    function popupHtml(p, idx) {
+      const imgTag = p.imagen
+        ? `<img src="${p.imagen}" alt="${p.nombre}" style="width:100%;max-height:130px;object-fit:cover;margin:6px 0;border:1px solid #17181A;display:block;">`
+        : '';
+      const audTag = p.audio
+        ? `<audio controls src="${p.audio}" style="width:100%;height:34px;margin-top:6px;"></audio>`
+        : '<p style="font-size:12px;color:#55585E;margin-top:4px;">Sin audio adjunto</p>';
+      return `<div style="min-width:210px;max-width:250px;font-family:'Alegreya Sans',sans-serif;">
+        <div style="font-size:11px;text-transform:uppercase;color:#992B25;font-weight:700;">${p.categoria}</div>
+        <strong style="font-size:15px;color:#17181A;">${idx + 1}. ${p.nombre}</strong>
+        ${imgTag}
+        ${p.nota ? `<p style="font-size:13px;color:#55585E;margin:4px 0;">${p.nota}</p>` : ''}
+        ${audTag}
+      </div>`;
+    }
+
+    function dibujarMapa(ajustarVista = false) {
+      if (capaRuta && mapa) {
+        capaRuta.clearLayers();
+        marcadores = {};
+        const coords = estaciones.map(e => [e.lat, e.lon]);
+        if (coords.length > 1) {
+          L.polyline(coords, { color: '#992B25', weight: 2.5, dashArray: '5,5' }).addTo(capaRuta);
+        }
+        estaciones.forEach((e, idx) => {
+          const esActivo = idx === puntoActivoIdx;
+          const m = L.circleMarker([e.lat, e.lon], {
+            radius: esActivo ? 8 : 6,
+            color: '#17181A',
+            weight: 2,
+            fillColor: esActivo ? '#17181A' : '#992B25',
+            fillOpacity: 1
+          }).bindPopup(popupHtml(e, idx)).addTo(capaRuta);
+          m.on('click', () => {
+            puntoActivoIdx = idx;
+            cargarEditorPunto();
+            renderizarListaPuntos();
+          });
+          marcadores[e.id] = m;
+        });
+        if (ajustarVista && coords.length) {
+          mapa.fitBounds(coords, { padding: [36, 36], maxZoom: 12 });
+        }
+      }
+      lblRuta.textContent = `${estaciones.length} puntos · ${distanciaTotalKm().toFixed(2)} km`;
+    }
+
+    function renderizarListaPuntos() {
+      const cat = filtroCat.value;
+      const filtrados = estaciones
+        .map((p, idx) => ({ p, idx }))
+        .filter(({ p }) => cat === 'Todos' || p.categoria === cat);
+
+      if (!filtrados.length) {
+        listaPuntos.innerHTML = '<span class="meta-mono">No hay puntos en esta categoría.</span>';
+        return;
+      }
+
+      listaPuntos.innerHTML = '';
+      filtrados.forEach(({ p, idx }) => {
+        const div = document.createElement('div');
+        div.className = 'item-punto' + (idx === puntoActivoIdx ? ' activo' : '');
+        const thumb = p.imagen ? `<img class="item-thumb" src="${p.imagen}" alt="">` : '';
+        const estadoAud = p.audio ? 'con audio' : 'sin audio';
+        div.innerHTML = `
+          <div class="item-info">
+            ${thumb}
+            <div>
+              <div class="item-titulo">${idx + 1}. ${p.nombre}</div>
+              <div class="item-meta">${p.categoria} · ${p.lat.toFixed(3)}, ${p.lon.toFixed(3)} · ${estadoAud}</div>
+            </div>
+          </div>
+          <div class="ctrl-grupo">
+            <button type="button" class="btn btn-sec ${puntoSonandoId === p.id ? 'activo' : ''}" data-escuchar="${idx}">Escuchar</button>
+          </div>
+        `;
+        div.querySelector('[data-escuchar]').addEventListener('click', () => reproducirPunto(idx));
+        listaPuntos.appendChild(div);
+      });
+    }
+
+    // Polifonía Web Audio API (4 capas simultáneas)
     let audioCtx = null;
     let nodosCapa = {};
     let audioActivo = false;
-    let audioHfEl = null;
 
     function estadoPolifonia() {
       const res = {};
@@ -537,7 +825,6 @@
     function iniciarPolifonia() {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === 'suspended') audioCtx.resume();
-
       const freqs = { urbano: 140, natural: 320, interestelar: 88, voces: 528 };
       const tipos = { urbano: 'sawtooth', natural: 'sine', interestelar: 'triangle', voces: 'sine' };
       const est = estadoPolifonia();
@@ -564,23 +851,12 @@
       });
     }
 
-    function actualizarFrecuenciasDesdeRuta() {
-      if (!audioCtx || !estaciones.length) return;
-      const ultima = estaciones[estaciones.length - 1];
-      const mod = (Math.abs(ultima.lat) + Math.abs(ultima.lon)) % 1;
-      Object.keys(nodosCapa).forEach((k, idx) => {
-        const n = nodosCapa[k];
-        n.osc.frequency.setTargetAtTime(n.baseFreq * (0.85 + mod * (0.3 + idx * 0.08)), audioCtx.currentTime, 0.25);
-      });
-    }
-
     btnAudioMaestro.addEventListener('click', () => {
       audioActivo = !audioActivo;
       btnAudioMaestro.classList.toggle('activo', audioActivo);
       btnAudioMaestro.setAttribute('aria-pressed', String(audioActivo));
       btnAudioMaestro.textContent = audioActivo ? 'Polifonía: on' : 'Polifonía: off';
       iniciarPolifonia();
-      actualizarFrecuenciasDesdeRuta();
     });
 
     [...chksCapa, ...volsCapa].forEach(el => {
@@ -588,16 +864,6 @@
         if (audioActivo) iniciarPolifonia();
         dibujarCartografia();
       });
-    });
-
-    btnHfAudio.addEventListener('click', () => {
-      const url = (hfUrlInput.value || '').trim();
-      if (!url) return;
-      if (audioHfEl) { audioHfEl.pause(); audioHfEl = null; }
-      audioHfEl = new Audio(url);
-      audioHfEl.crossOrigin = 'anonymous';
-      audioHfEl.loop = true;
-      audioHfEl.play().catch(() => {});
     });
 
     function crearRNG(seed) {
@@ -622,13 +888,12 @@
     function dibujarCartografia() {
       const W = canvas.width, H = canvas.height;
       const poli = estadoPolifonia();
-      const seed = hashNum(JSON.stringify(estaciones) + '|' + JSON.stringify(poli) + '|' + iteracion);
+      const seed = hashNum(estaciones.map(e => e.id + e.lat + e.lon).join('|') + '|' + iteracion);
       const rng = crearRNG(seed);
 
       ctx.fillStyle = '#FFFFFF';
       ctx.fillRect(0, 0, W, H);
 
-      // Retícula geográfica de base
       ctx.strokeStyle = '#E5E2DA';
       ctx.lineWidth = 1;
       for (let i = 1; i < 8; i++) {
@@ -642,15 +907,14 @@
       const lons = estaciones.map(e => e.lon);
       const minLat = Math.min(...lats), maxLat = Math.max(...lats);
       const minLon = Math.min(...lons), maxLon = Math.max(...lons);
-      const spanLat = Math.max(0.004, maxLat - minLat);
-      const spanLon = Math.max(0.004, maxLon - minLon);
+      const spanLat = Math.max(0.05, maxLat - minLat);
+      const spanLon = Math.max(0.05, maxLon - minLon);
 
       const pts = estaciones.map((e) => ({
         x: 80 + ((e.lon - minLon) / spanLon) * (W - 160),
         y: H - 80 - ((e.lat - minLat) / spanLat) * (H - 160)
       }));
 
-      // Ondas polifónicas por cada capa activa alrededor de cada parada
       Object.keys(poli).forEach((k, idx) => {
         if (!poli[k].activa) return;
         const radioBase = 24 + poli[k].vol * 90;
@@ -666,7 +930,6 @@
         });
       });
 
-      // Trazo del recorrido
       ctx.strokeStyle = '#17181A';
       ctx.lineWidth = 2.5;
       ctx.beginPath();
@@ -687,33 +950,28 @@
     function generarTextoRecorrido() {
       const poli = estadoPolifonia();
       const capasActivas = Object.keys(poli).filter(k => poli[k].activa);
-      const seed = hashNum(JSON.stringify(estaciones) + '|' + generoActual + '|' + iteracion);
+      const seed = hashNum(estaciones.map(e => e.nombre).join('|') + '|' + generoActual + '|' + iteracion);
       const rng = crearRNG(seed);
       const km = distanciaTotalKm().toFixed(2);
       const pick = (arr) => arr[Math.floor(rng() * arr.length)];
 
       const detalles = {
         urbano: ['el roce de llantas sobre asfalto húmedo', 'una esquina con semáforos descoordinados', 'pasos apresurados bajo un alero'],
-        natural: ['viento entre ramas altas', 'un hilo de agua junto al borde de piedra', 'hojas secas girando en la acera'],
+        natural: ['viento entre ramas altas', 'un hilo de agua junto al borde de piedra', 'hojas secas girando en el sendero'],
         interestelar: ['un zumbido continuo de antena', 'la estática lenta de la tarde', 'un eco metálico suspendido'],
         voces: ['fragmentos de conversación sin destinatario', 'un pulso breve repetido cada diez metros', 'el murmullo del barrio al caer la luz']
       };
-
-      const sonidoTexto = () => {
-        if (!capasActivas.length) return 'el silencio de la calle vacía';
-        const c = pick(capasActivas);
-        return pick(detalles[c]);
-      };
+      const sonidoTexto = () => (!capasActivas.length ? 'el silencio del lugar' : pick(detalles[pick(capasActivas)]));
 
       if (generoActual === 'poema') {
-        tituloActual = `Poema itinerante (${estaciones.length} paradas · ${km} km)`;
+        tituloActual = `Poema itinerante (${estaciones.length} puntos · ${km} km)`;
         const versos = [];
         estaciones.forEach((e, i) => {
-          versos.push(`Parada ${i + 1} en ${e.lat.toFixed(3)}, ${e.lon.toFixed(3)}:`);
+          versos.push(`Punto ${i + 1} en ${e.nombre} (${e.lat.toFixed(3)}, ${e.lon.toFixed(3)}):`);
           versos.push(`alguien escucha ${sonidoTexto()}`);
-          versos.push(`y anota el giro de la calle sobre el mapa.`);
+          versos.push(e.nota ? `y anota: “${e.nota}”.` : `y anota el giro del camino sobre el mapa.`);
         });
-        textoSalida.innerHTML = `<h3>${tituloActual}</h3><p class="texto-sub">Polifonía activa: ${capasActivas.join(' + ') || 'silencio'} · Iteración #${iteracion}</p>` +
+        textoSalida.innerHTML = `<h3>${tituloActual}</h3><p class="texto-sub">Polifonía: ${capasActivas.join(' + ') || 'silencio'} · Iteración #${iteracion}</p>` +
           `<p class="parrafo">${versos.map(v => `<span class="verso">${v}</span>`).join('')}</p>`;
         textoPlano = `${tituloActual}\n\n` + versos.join('\n');
         return;
@@ -721,7 +979,7 @@
 
       if (generoActual === 'cadaver') {
         tituloActual = `Cadáver exquisito del trayecto #${iteracion}`;
-        const lineas = estaciones.map((e, i) => {
+        const lineas = estaciones.map((e) => {
           const sujeto = pick(['Un mapa doblado', 'La sombra del poste', 'Una bicicleta sin timbre', 'El reloj de la esquina']);
           const accion = pick(['recuerda', 'atraviesa', 'intercambia', 'guarda']);
           return `[${e.nombre}] ${sujeto} ${accion} ${sonidoTexto()} en ${e.lat.toFixed(3)}, ${e.lon.toFixed(3)}.`;
@@ -732,62 +990,152 @@
         return;
       }
 
-      tituloActual = `Crónica de deriva (${km} km)`;
+      tituloActual = `Crónica de deriva por Colombia (${km} km)`;
       const parrafos = estaciones.map((e, i) => {
         const inicio = i === 0 ? 'El recorrido comenzó en' : 'Más adelante, al llegar a';
-        return `${inicio} ${e.nombre} (${e.lat.toFixed(4)}, ${e.lon.toFixed(4)}), donde se cruzaban ${sonidoTexto()} y ${sonidoTexto()}. Cada desplazamiento modificaba la mezcla sonora y dejaba una nueva marca sobre la cartografía de esta sesión.`;
+        const notaTxt = e.nota ? ` Registro del lugar: ${e.nota}` : '';
+        return `${inicio} ${e.nombre} (${e.lat.toFixed(4)}, ${e.lon.toFixed(4)}), donde se cruzaban ${sonidoTexto()} y ${sonidoTexto()}.${notaTxt}`;
       });
-      textoSalida.innerHTML = `<h3>${tituloActual}</h3><p class="texto-sub">Polifonía: ${capasActivas.join(', ') || 'ninguna'} · ${estaciones.length} estaciones</p>` +
+      textoSalida.innerHTML = `<h3>${tituloActual}</h3><p class="texto-sub">Polifonía: ${capasActivas.join(', ') || 'ninguna'} · ${estaciones.length} puntos</p>` +
         parrafos.map(p => `<p class="parrafo">${p}</p>`).join('');
       textoPlano = `${tituloActual}\n\n` + parrafos.join('\n\n');
     }
 
-    function actualizarTodo() {
-      dibujarMapa();
+    function actualizarTodo(ajustarVista = false) {
+      dibujarMapa(ajustarVista);
+      cargarEditorPunto();
+      renderizarListaPuntos();
       dibujarCartografia();
       generarTextoRecorrido();
-      actualizarFrecuenciasDesdeRuta();
     }
+
+    // Eventos del editor de puntos (imagen y audio)
+    btnPtImgFile.addEventListener('click', () => ptImgFile.click());
+    ptImgFile.addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { ptImgUrl.value = r.result; estadoPunto.textContent = `Foto cargada (${f.name}). Pulsa “Guardar en punto”.`; };
+      r.readAsDataURL(f);
+    });
+
+    btnPtAudFile.addEventListener('click', () => ptAudFile.click());
+    ptAudFile.addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { ptAudUrl.value = r.result; estadoPunto.textContent = `Audio cargado (${f.name}). Pulsa “Guardar en punto”.`; };
+      r.readAsDataURL(f);
+    });
+
+    btnGuardarPunto.addEventListener('click', () => {
+      const p = estaciones[puntoActivoIdx];
+      if (!p) return;
+      p.nombre = (ptNombre.value || '').trim() || p.nombre;
+      p.categoria = ptCategoria.value;
+      p.imagen = (ptImgUrl.value || '').trim();
+      p.audio = (ptAudUrl.value || '').trim();
+      p.nota = (ptNota.value || '').trim();
+      iteracion++;
+      actualizarTodo(false);
+      estadoPunto.textContent = `Cambios guardados en “${p.nombre}”.`;
+    });
+
+    btnBorrarPunto.addEventListener('click', () => {
+      if (!estaciones.length) return;
+      estaciones.splice(puntoActivoIdx, 1);
+      puntoActivoIdx = Math.max(0, estaciones.length - 1);
+      iteracion++;
+      actualizarTodo(false);
+      estadoPunto.textContent = 'Punto eliminado del mapa.';
+    });
+
+    btnCopiarLink.addEventListener('click', async () => {
+      const p = estaciones[puntoActivoIdx];
+      if (!p) return;
+      const url = `${location.origin}${location.pathname}?punto=${encodeURIComponent(p.id)}`;
+      try {
+        await navigator.clipboard.writeText(url);
+        estadoPunto.textContent = `Enlace copiado: ?punto=${p.id}`;
+      } catch (_) {
+        estadoPunto.textContent = `Enlace del punto: ${url}`;
+      }
+    });
+
+    filtroCat.addEventListener('change', renderizarListaPuntos);
 
     btnAddGmaps.addEventListener('click', () => {
       const p = parseGoogleMapsOLatLon(inputGmaps.value || '');
       if (!p) return;
-      estaciones.push({ lat: p.lat, lon: p.lon, nombre: `Punto ${estaciones.length + 1}` });
+      estaciones.push({
+        id: 'punto-' + Date.now().toString(36),
+        lat: p.lat,
+        lon: p.lon,
+        nombre: `Punto ${estaciones.length + 1}`,
+        categoria: 'Urbano',
+        imagen: '',
+        audio: '',
+        nota: ''
+      });
+      puntoActivoIdx = estaciones.length - 1;
       inputGmaps.value = '';
       iteracion++;
-      actualizarTodo();
+      actualizarTodo(true);
     });
 
     btnGps.addEventListener('click', () => {
       if (!navigator.geolocation) return;
       navigator.geolocation.getCurrentPosition((pos) => {
         estaciones.push({
+          id: 'gps-' + Date.now().toString(36),
           lat: Number(pos.coords.latitude.toFixed(5)),
           lon: Number(pos.coords.longitude.toFixed(5)),
-          nombre: `GPS ${estaciones.length + 1}`
+          nombre: `GPS ${estaciones.length + 1}`,
+          categoria: 'Urbano',
+          imagen: '',
+          audio: '',
+          nota: ''
         });
+        puntoActivoIdx = estaciones.length - 1;
         iteracion++;
-        actualizarTodo();
+        actualizarTodo(true);
       });
     });
 
-    btnRutaAzar.addEventListener('click', () => {
-      const base = estaciones.length ? estaciones[0] : { lat: 5.5353, lon: -73.3678 };
-      const rng = crearRNG(Date.now());
-      estaciones = [];
-      let lat = base.lat, lon = base.lon;
-      const n = 4 + Math.floor(rng() * 4);
-      for (let i = 0; i < n; i++) {
-        estaciones.push({ lat: Number(lat.toFixed(5)), lon: Number(lon.toFixed(5)), nombre: `Deriva ${i + 1}` });
-        lat += (rng() - 0.5) * 0.015;
-        lon += (rng() - 0.5) * 0.015;
-      }
-      iteracion++;
-      actualizarTodo();
+    btnVistaCol.addEventListener('click', () => {
+      if (mapa) mapa.setView([4.5709, -74.2973], 6);
     });
 
-    btnRecorrer.addEventListener('click', () => { iteracion++; actualizarTodo(); });
-    btnLimpiar.addEventListener('click', () => { estaciones = []; iteracion++; actualizarTodo(); });
+    btnRutaAzar.addEventListener('click', () => {
+      const rng = crearRNG(Date.now());
+      const ciudades = [
+        { lat: 5.5353, lon: -73.3678, nombre: 'Tunja', categoria: 'Urbano' },
+        { lat: 4.5981, lon: -74.0758, nombre: 'Bogotá', categoria: 'Cultural / Archivo' },
+        { lat: 6.2442, lon: -75.5812, nombre: 'Medellín', categoria: 'Natural' },
+        { lat: 3.4516, lon: -76.5320, nombre: 'Cali', categoria: 'Urbano' },
+        { lat: 10.3910, lon: -75.4794, nombre: 'Cartagena', categoria: 'Natural' },
+        { lat: 7.1193, lon: -73.1227, nombre: 'Bucaramanga', categoria: 'Rural' }
+      ];
+      estaciones = ciudades
+        .sort(() => rng() - 0.5)
+        .slice(0, 4)
+        .map((c, i) => ({
+          id: `col-${i + 1}`,
+          lat: Number((c.lat + (rng() - 0.5) * 0.04).toFixed(5)),
+          lon: Number((c.lon + (rng() - 0.5) * 0.04).toFixed(5)),
+          nombre: c.nombre,
+          categoria: c.categoria,
+          imagen: '',
+          audio: '',
+          nota: ''
+        }));
+      puntoActivoIdx = 0;
+      iteracion++;
+      actualizarTodo(true);
+    });
+
+    btnRecorrer.addEventListener('click', () => { iteracion++; actualizarTodo(false); });
+    btnLimpiar.addEventListener('click', () => { estaciones = []; puntoActivoIdx = -1; iteracion++; actualizarTodo(false); });
 
     btnsGen.forEach(b => b.addEventListener('click', () => {
       generoActual = b.dataset.gen;
@@ -796,9 +1144,10 @@
       generarTextoRecorrido();
     }));
 
+    // Guardar y cargar mapa particular (.json) para local o Hugging Face
     btnExportarHf.addEventListener('click', () => {
       const payload = {
-        proyecto: 'Art-Lab Algorítmico · Mapa sonoro y polifonía',
+        proyecto: 'Cartografías sonoras y derivas algorítmicas · Colombia',
         fecha: new Date().toISOString(),
         distanciaKm: Number(distanciaTotalKm().toFixed(3)),
         estaciones,
@@ -809,10 +1158,32 @@
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.download = `deriva-polifonia-${iteracion}.json`;
+      a.download = `mapa-colombia-${iteracion}.json`;
       a.href = url;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1500);
+    });
+
+    btnCargarMapa.addEventListener('click', () => inputCargarMapa.click());
+    inputCargarMapa.addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const data = JSON.parse(r.result);
+          if (Array.isArray(data.estaciones)) {
+            estaciones = data.estaciones;
+            puntoActivoIdx = estaciones.length ? 0 : -1;
+            iteracion++;
+            actualizarTodo(true);
+            estadoPunto.textContent = `Mapa cargado (${estaciones.length} puntos).`;
+          }
+        } catch (_) {
+          estadoPunto.textContent = 'El archivo no tiene un formato de mapa .json válido.';
+        }
+      };
+      r.readAsText(f);
     });
 
     btnDescImg.addEventListener('click', () => {
@@ -847,7 +1218,14 @@
       setTimeout(() => URL.revokeObjectURL(url), 1500);
     });
 
-    actualizarTodo();
+    // Abrir punto directo si llega ?punto=... o ?audio=...
+    const params = new URLSearchParams(location.search);
+    const idParam = params.get('punto') || params.get('audio');
+    actualizarTodo(false);
+    if (idParam) {
+      const idx = estaciones.findIndex(e => e.id === idParam);
+      if (idx >= 0) reproducirPunto(idx);
+    }
   })();
   </script>
 </body>
