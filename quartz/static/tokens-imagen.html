@@ -359,6 +359,17 @@
               <button type="button" class="forma-btn" data-forma="figuras">Figuras / siluetas</button>
             </div>
           </div>
+          <div class="formas-wrap">
+            <span class="formas-lbl">Textura y materia (soporte):</span>
+            <div class="formas-grupo" role="group" aria-label="Selector de textura y materia">
+              <button type="button" class="forma-btn tex-btn activo" data-tex="mixta">Mixta (azar)</button>
+              <button type="button" class="forma-btn tex-btn" data-tex="lienzo">Lino / papel</button>
+              <button type="button" class="forma-btn tex-btn" data-tex="empaste">Empaste / espátula</button>
+              <button type="button" class="forma-btn tex-btn" data-tex="marmolado">Fluido / marmolado</button>
+              <button type="button" class="forma-btn tex-btn" data-tex="tinta">Tinta y aguada</button>
+              <button type="button" class="forma-btn tex-btn" data-tex="bruma">Bruma y chispas</button>
+            </div>
+          </div>
         </div>
 
         <div class="multi-box" aria-label="Entradas opcionales: imagen, sonido y lugar">
@@ -492,6 +503,7 @@
     let ultimoPrompt = 'alegría';
     let ultimaSemilla = 41029;
     let formaActiva = 'hibrido';
+    let texturaActiva = 'mixta';
     let imagenBase = null;
     let nombreImagenBase = '';
 
@@ -548,11 +560,20 @@
       });
     });
 
-    document.querySelectorAll('.forma-btn').forEach(btn => {
+    document.querySelectorAll('.forma-btn:not(.tex-btn)').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.forma-btn').forEach(b => b.classList.remove('activo'));
+        document.querySelectorAll('.forma-btn:not(.tex-btn)').forEach(b => b.classList.remove('activo'));
         btn.classList.add('activo');
         formaActiva = btn.dataset.forma;
+        if (ultimoPrompt) dibujar(tokenizar(ultimoPrompt), ultimaSemilla, ultimoPrompt);
+      });
+    });
+
+    document.querySelectorAll('.tex-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tex-btn').forEach(b => b.classList.remove('activo'));
+        btn.classList.add('activo');
+        texturaActiva = btn.dataset.tex;
         if (ultimoPrompt) dibujar(tokenizar(ultimoPrompt), ultimaSemilla, ultimoPrompt);
       });
     });
@@ -1271,6 +1292,8 @@
         dibujarGestualDeKooningPollock(W, H, tokens, rand, temp, sat, dens);
       }
 
+      aplicarTexturaMateria(W, H, tokens, rand, temp, sat, dens);
+
       ctx.filter = 'none';
       ctx.globalCompositeOperation = 'overlay';
       ctx.globalAlpha = 0.36;
@@ -1278,7 +1301,97 @@
       if (pat) { ctx.fillStyle = pat; ctx.fillRect(0, 0, W, H); }
       ctx.restore();
 
-      ficha.textContent = 'Lenguaje: ' + formaActiva + ' · T=' + temp.toFixed(2) + ' · saturación ' + sat + '% · semilla #' + seed;
+      ficha.textContent = 'Lenguaje: ' + formaActiva + ' · textura: ' + texturaActiva + ' · T=' + temp.toFixed(2) + ' · saturación ' + sat + '% · semilla #' + seed;
+    }
+
+    // Texturas pictóricas materiales (lino/papel, empaste con relieve, marmolado fluido, tinta nerviosa y aguada, bruma y chispas)
+    function aplicarTexturaMateria(W, H, tokens, rand, temp, sat, dens) {
+      const modosTex = ['lienzo', 'empaste', 'marmolado', 'tinta', 'bruma'];
+      const tex = texturaActiva === 'mixta' ? modosTex[(tokens[0].id + Math.floor(rand() * 5)) % 5] : texturaActiva;
+      ctx.save();
+      ctx.filter = 'none';
+
+      if (tex === 'lienzo') {
+        // Trama de lino tejido visible (urdimbre y trama)
+        ctx.globalCompositeOperation = 'overlay';
+        ctx.lineWidth = 1;
+        for (let x = 0; x < W; x += 6) {
+          ctx.strokeStyle = x % 12 === 0 ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.09)';
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+        }
+        for (let y = 0; y < H; y += 6) {
+          ctx.strokeStyle = y % 12 === 0 ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.08)';
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+        }
+      } else if (tex === 'empaste') {
+        // Relieve de espátula e impasto (borde iluminado + sombra proyectada)
+        const bloques = Math.round(12 + (dens / 100) * 18);
+        for (let i = 0; i < bloques; i++) {
+          const tok = tokens[i % tokens.length];
+          const ex = rand() * W, ey = rand() * H;
+          const ew = 28 + rand() * 90, eh = 18 + rand() * 60;
+          ctx.save();
+          ctx.translate(ex, ey);
+          ctx.rotate((rand() - 0.5) * 1.1);
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.fillStyle = 'rgba(0,0,0,0.28)';
+          ctx.fillRect(-ew / 2 + 3, -eh / 2 + 3, ew, eh);
+          ctx.fillStyle = colorCromatico(rand, temp, sat, 0.72, tok.id + i * 19);
+          ctx.fillRect(-ew / 2, -eh / 2, ew, eh);
+          ctx.strokeStyle = 'rgba(255,255,255,0.32)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(-ew / 2, eh / 2); ctx.lineTo(-ew / 2, -eh / 2); ctx.lineTo(ew / 2, -eh / 2); ctx.stroke();
+          ctx.restore();
+        }
+      } else if (tex === 'marmolado') {
+        // Vetas fluidas de acrílico / marmolado
+        ctx.globalCompositeOperation = 'overlay';
+        const vetas = Math.round(12 + (dens / 100) * 16);
+        for (let v = 0; v < vetas; v++) {
+          const tok = tokens[v % tokens.length];
+          ctx.strokeStyle = colorCromatico(rand, temp, sat, 0.25 + rand() * 0.35, tok.id + v * 17);
+          ctx.lineWidth = 2 + rand() * 11;
+          ctx.beginPath();
+          let vx = 0, vy = rand() * H;
+          ctx.moveTo(vx, vy);
+          for (let s = 1; s <= 8; s++) {
+            const nx = (W / 8) * s;
+            const ny = vy + Math.sin(s * 1.3 + v + rand()) * (35 + rand() * 55);
+            ctx.quadraticCurveTo((vx + nx) / 2, vy + (rand() - 0.5) * 40, nx, ny);
+            vx = nx; vy = ny;
+          }
+          ctx.stroke();
+        }
+      } else if (tex === 'tinta') {
+        // Tinta nerviosa en contorno sobre aguada
+        ctx.globalCompositeOperation = 'source-over';
+        const trazos = Math.round(10 + (dens / 100) * 14);
+        for (let t = 0; t < trazos; t++) {
+          ctx.strokeStyle = rand() > 0.25 ? 'rgba(20, 20, 22, 0.58)' : 'rgba(255, 255, 255, 0.5)';
+          ctx.lineWidth = 0.8 + rand() * 1.4;
+          let tx = rand() * W, ty = rand() * H;
+          ctx.beginPath(); ctx.moveTo(tx, ty);
+          const pasosT = 4 + Math.floor(rand() * 6);
+          for (let p = 0; p < pasosT; p++) {
+            tx += (rand() - 0.5) * 140;
+            ty += (rand() - 0.5) * 140;
+            ctx.lineTo(tx, ty);
+          }
+          ctx.stroke();
+        }
+      } else {
+        // Bruma atmosférica y chispas luminosas (nocturno)
+        ctx.globalCompositeOperation = 'screen';
+        const chispas = Math.round(28 + (dens / 100) * 45);
+        for (let c = 0; c < chispas; c++) {
+          const tok = tokens[c % tokens.length];
+          ctx.fillStyle = colorCromatico(rand, Math.min(1, temp + 0.25), sat, 0.45 + rand() * 0.5, tok.id + c * 7);
+          ctx.beginPath();
+          ctx.arc(rand() * W, rand() * H, 0.8 + rand() * 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.restore();
     }
 
     function ejecutar(texto, forzarNuevaSemilla = true, aplicarDiccionario = true) {
