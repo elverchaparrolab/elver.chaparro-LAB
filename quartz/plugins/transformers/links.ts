@@ -102,7 +102,10 @@ export const CrawlLinks: QuartzTransformerPlugin<Partial<Options>> = (userOpts) 
                 const isInternal = !(
                   isAbsoluteUrl(dest, { httpOnly: false }) || dest.startsWith("#")
                 )
-                if (isInternal) {
+                // Las etiquetas en línea (#etiqueta) ya llegan con la ruta correcta desde ofm.ts
+                // (pathToRoot + /tags/…); volver a transformarlas agregaba un "../" de más y daban 404.
+                const isInlineTag = classes.includes("tag-link")
+                if (isInternal && !isInlineTag) {
                   dest = node.properties.href = transformLink(
                     file.data.slug!,
                     dest,
